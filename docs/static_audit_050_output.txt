@@ -1,0 +1,4 @@
+PASS: 19 R modules; 99 exported functions match source and Rd aliases.
+PASS: lexical delimiter scan; no DRIS/CND-specific function in R source.
+LIMIT: no R parser, package build, Rd parser or R execution performed.
+PASS: 16 prior R modules byte-identical; all 80 prior exports preserved.

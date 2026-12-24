@@ -1,0 +1,803 @@
+---
+title: "Bootstrap, Bayesian inference, uncertainty and sensitivity"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Bootstrap, Bayesian inference, uncertainty and sensitivity}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, error = FALSE, collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.5)
+run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false")), "true")
+```
+
+> **Execution status.** Written for agriCoDA 1.0.0 RC. R/Rscript were unavailable during preparation. Teaching chunks and help examples are supplied for local evaluation, not represented as executed R results. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines may be absent. No specialized DRIS/CND diagnosis is included.
+
+**Learning level:** Advanced.
+
+**Learning objectives**
+
+- Choose a resampling unit and distinguish confidence, credibility and prediction.
+- Derive the conjugate posterior and understand the joint random-intercept model.
+- Compare relevant posterior contrasts, equivalence and sensitivity scenarios.
+- Report Monte Carlo accuracy and limitations of each uncertainty source.
+
+## 1. What exactly is uncertain?
+
+A composition estimated from a sample is not a population composition. Different sources of uncertainty arise from sampling experimental units, measurement and censoring, parameters estimated from data, and future observations. A single interval cannot represent all of them unless the procedure explicitly propagates each source. In an agricultural block experiment the unit of resampling might be a complete independent block, whereas repeated records on the same plant cannot generally be sampled as independent rows. A confidence interval describes repeated-sampling performance; a Bayesian credible interval is conditional on the model, prior and observed data. Predictive intervals include future variability and are usually wider than intervals for a population center.
+
+Use the native bootstrap interfaces to estimate sampling distributions of explicit statistics. The default statistic is the vector of mean ILR coordinates, not the componentwise arithmetic mean. This default is convenient for an Aitchison center but does not define uncertainty on an absolute mass. A valid custom statistic should have a fixed numeric output dimension and names across replicates. If a replicate is not estimable, record its failure and check whether failures compromise the interpretation rather than using only successful fits without disclosure.
+
+## 2. Bootstrap choices and experimental units
+
+For independent observations, draw $n$ indices with replacement. For stratified resampling draw within each prespecified stratum, keeping its sample size. For a cluster bootstrap, resample independent groups as complete sets of rows; repeated copies of one group receive new identifiers. A time-series circular block bootstrap samples contiguous runs of length $l$ on a circular index; it is appropriate only under a defensible stationarity and dependence assumption. Too-short blocks lose correlation, while too-long blocks reduce the effective number of independent resampling units. A parametric bootstrap instead generates data from an estimated probability model and refits or recomputes the statistic. It is conditional on the model class and is not a cure for misspecification.
+
+For $B_v$ valid replicates $t_b^*$, the sample standard deviation is the bootstrap standard error. The bias estimate is $\overline t^*-\widehat t$. A percentile interval uses empirical quantiles; a basic interval reflects quantiles around the observed estimate; a normal interval uses the estimated standard error and bias. The native interface does not offer BCa, studentized or simultaneous simplex regions. For a custom nonlinear estimand, percentile intervals may be asymmetric. Inverse-transforming unrelated marginal ILR endpoints does not guarantee simultaneous coverage or valid bounds for each component.
+
+```{r teaching-01, eval=run_teaching}
+library(agriCoDA)
+set.seed(505)
+V <- coda_basis(c("A","B","C"))
+z <- matrix(rnorm(72),36,2,dimnames=list(NULL,colnames(V)))
+x <- coda_ilr_inv(z,V)
+d <- data.frame(group=factor(rep(1:12,each=3)),trt=factor(rep(c("a","b","c"),12)))
+b <- coda_bootstrap(x,B=100,seed=11,keep_indices=TRUE)
+print(coda_bootstrap_ci(b,method="percentile"))
+bs <- coda_bootstrap(x,data=d,strata=d$trt,B=100,seed=11)
+cb <- coda_clustered_bootstrap(x,d$group,data=d,B=100,seed=12,keep_indices=TRUE)
+print(coda_bootstrap_ci(cb))
+mb <- coda_block_bootstrap(x,block_length=4,B=100,seed=13)
+print(coda_bootstrap_ci(mb))
+pb <- coda_parametric_bootstrap(coda_logistic_normal(x),x,B=100,seed=13)
+print(coda_bootstrap_ci(pb))
+```
+
+The time bootstrap in this demonstration only illustrates syntax on a regularly indexed sequence; it does not establish that these rows form a stationary temporal process. The group labels identify teaching units, not a real experimental layout. For a real block experiment define a statistic that refits the treatment comparison with sampled block identifiers. Resampling rows within treatment strata alone does not retain the pairing of a randomized complete block. For inference-scale calculations increase B after monitoring Monte Carlo stability, rather than treating 100 as sufficient by default.
+
+The earlier independent simulation used 300 experiments with 20 groups of five observations and 399 bootstrap repetitions. Coverage for a mean ILR coordinate was 61.7% with row resampling and 93.7% with whole-group resampling at nominal 95%, in that specific dependence scenario. These figures are frozen independent Python results; they do not certify the R implementations. The mechanism explains the difference: row bootstrap counts within-group information as if it were independent. Its precision estimate can be too optimistic when within-group correlations are positive.
+
+## 3. Conjugate Bayesian regression
+
+Assume $Z=XB+E$ with independent Gaussian residual rows and common $q\times q$ covariance $\Sigma$. Let $B\mid\Sigma\sim MN(M_0,V_0,\Sigma)$ and $\Sigma\sim IW(S_0,\nu_0)$. The matrix-normal prior couples coefficient uncertainty with residual covariance. The default $M_0=0$, $V_0=10I$, $S_0=I$, $\nu_0=q+2$ is configurable. These are not universal biological priors. Scale ordinary predictors appropriately and check the implied prior variation in ratios. A diffuse prior on a logratio can imply extreme proportions near the boundary.
+
+The posterior parameters are
+
+$$V_n=(V_0^{-1}+X^\top X)^{-1},\qquad M_n=V_n(V_0^{-1}M_0+X^\top Z),$$
+
+$$S_n=S_0+(Z-XM_n)^\top(Z-XM_n)+(M_n-M_0)^\top V_0^{-1}(M_n-M_0),\qquad \nu_n=\nu_0+n.$$
+
+The posterior is again MNIW: draw $\Sigma$ from $IW(S_n,\nu_n)$ then $B$ from the conditional matrix-normal. These direct draws are independent, so convergence of a Markov chain is not an issue. Numerical conditioning, prior sensitivity and adequacy of the likelihood remain issues. Under a rotation of ILR basis, coherent prior transformations preserve the model; an anisotropic covariance prior held fixed numerically in a new basis changes the prior.
+
+![Figure 1. Independent univariate Gaussian conjugate illustration with known variance, not the multivariate MNIW model fit.](figures/05b-posterior.png)
+
+```{r teaching-02, eval=run_teaching}
+f <- read.csv(system.file("extdata","reference_050.csv",package="agriCoDA"))
+Y <- as.matrix(f[c("A","B","C")]); dd <- data.frame(dose=f$dose)
+fit <- coda_bayes_regression(Y,dd,~dose,draws=200,chains=2,seed=123)
+print(fit$posterior$M)
+print(coda_posterior(fit)$summary)
+print(coda_bayes_diagnostics(fit))
+new <- data.frame(dose=c(-.5,.5))
+pr <- coda_posterior_predict(fit,new,type="center")
+pp <- coda_posterior_predict(fit,new,type="predictive",seed=14)
+print(coda_uncertainty(pr))
+print(coda_uncertainty(pp))
+stopifnot(all(abs(apply(pr,c(1,2),sum)-1)<1e-10))
+```
+
+For `type="center"`, each draw gives the inverse ILR fixed linear predictor. For `type="predictive"`, add a residual vector before inversion. In a mixed model this also includes a new group intercept when requested. The array has dimensions draw by row by part; the same draw across prediction rows shares the same parameters. Never independently shuffle the posterior samples of two treatments when estimating their difference. That would discard posterior covariance. Coordinatewise or partwise quantile summaries are marginal, not a jointly calibrated set of possible compositions.
+
+## 4. Joint random intercepts and diagnostics
+
+For grouped data the Bayesian mixed model uses $z_{ig}=x_{ig}^\top B+u_g+\epsilon_{ig}$ with $u_g\sim N_q(0,\Psi)$ and $\epsilon_{ig}\sim N_q(0,\Sigma)$. Both covariance matrices allow association between ILR coordinates. Given parameters, the conditional group covariance is $C_g=(\Psi^{-1}+n_g\Sigma^{-1})^{-1}$ and its mean is $C_g\Sigma^{-1}\sum_{i\in g}(z_i-x_i^\top B)$. Gibbs updates group effects, then the joint fixed coefficients and residual covariance, then the group covariance. The retained draws contain B, Sigma and Psi, not the original random intercepts. This is a single grouping-level random-intercept model. It does not implement cross-classified, nested or slope structures, AR1 residual correlation, non-Gaussian likelihoods or conditional prediction for already observed groups. It cannot automatically replace the split-plot coordinate-wise mixed fit.
+
+```{r teaching-03, eval=run_teaching}
+mix <- coda_bayes_mixed(x,d,"group",~trt,draws=100,chains=2,warmup=100,seed=10)
+print(coda_posterior(mix)$summary)
+if(requireNamespace("posterior",quietly=TRUE)) print(coda_bayes_diagnostics(mix)) else message("SKIP: posterior diagnostics unavailable")
+newd <- data.frame(trt=factor(c("a","b"),levels=levels(d$trt)))
+mp <- coda_posterior_predict(mix,newd,type="predictive",new_group=c("new","new"),seed=12)
+print(coda_uncertainty(mp))
+ps <- coda_prior_sensitivity(x,priors=list(default=list(),tighter=list(V0=matrix(2,1,1))),draws=100,chains=2,seed=11)
+print(ps$summaries)
+```
+
+Short chains are a syntax demonstration only. An analysis-scale fit requires multiple chains, enough effective samples, inspection of traces, R-hat, bulk and tail ESS, MCSE, prior and posterior predictive behavior, and sensitivity to priors. R-hat near one is not proof of model adequacy. The current optional `posterior` adapter supplies quantitative diagnostics, not a complete graphical convergence and model-checking suite. New rows sharing a `new_group` label share a simulated group effect; different labels draw independent effects conditional on covariance. Clarify whether the predictive estimand refers to a new plant, new group, or population center.
+
+## 5. Practical relevance and equivalence
+
+For paired posterior composition draws $x_s,y_s$, calculate $d_s=d_A(x_s,y_s)$. The fraction with $d_s\ge\delta$ estimates posterior probability of exceeding the scientific threshold if the draws are posterior draws. The same calculation from bootstrap draws is a bootstrap frequency, not a posterior probability or a p-value. An independent-draw MCSE is appropriate only for independent draws, not an autocorrelated Gibbs chain. The threshold must be justified for the particular parts and metric; there is no universal agronomic cutoff.
+
+```{r teaching-04, eval=run_teaching}
+A <- matrix(pr[,1,],ncol=3,dimnames=list(NULL,colnames(Y)))
+B <- matrix(pr[,2,],ncol=3,dimnames=list(NULL,colnames(Y)))
+print(coda_probability_relevance(A,B,.3,source="posterior",iid=TRUE)$table)
+print(coda_equivalence(.15,.5,se=.1,df=30))
+print(coda_equivalence(c(.12,-.05),.5,covariance=matrix(c(.004,.001,.001,.008),2),df=28))
+```
+
+Scalar TOST tests both sides of a prespecified interval $(-\delta,\delta)$; equivalence requires rejection of both nulls. For a vector of ILR effects, the package uses a conservative upper bound $U=\|\widehat d\|+\sqrt{r^2\lambda_{\max}(C)}$, where $C$ is the contrast covariance and $r^2=q\nu F_{q,\nu-q+1;1-\alpha}/(\nu-q+1)$. If $U<\delta$, the entire confidence ellipsoid is within the equivalence ball. Failure to establish equivalence is inconclusive; it does not prove an important difference. With many dimensions and small samples the bound may be very wide.
+
+![Figure 2. Independent frozen RC equivalence simulation, true distance 0.25, margin 0.50. Error bars are Wilson intervals for the simulated declaration rate.](figures/05-equivalence.png)
+
+In the earlier 48,000-repetition study, 2,000 replicates per scenario, the six-part scenario with n=300 and true distance 0.25 declared equivalence only 10.45% of the time, compared with 88.05% for three parts. No false equivalence declarations were observed in 24,000 null repetitions across different scenarios; this does not imply zero risk or uniform control beyond the assumed Gaussian setting. The simulated power depends on the covariance, margin, contrast and sample design. Do not reuse these numbers for arbitrary sample-size calculations.
+
+## 6. Sensitivity and uncertainty propagation
+
+The uncertainty propagation interface accepts a generator of jointly distributed uncertain inputs and a statistic computed from each generated input. This makes dependence an explicit responsibility. A deterministic replacement grid is a sensitivity analysis; it becomes a probability calculation only when a scientifically defensible probability distribution on the inputs is specified. For multiverse analysis, define scenarios with the same estimand and output names, retain failure messages, and compare changes relative to a designated reference. Do not select a scenario simply because its p-value is smaller. Report whether the conclusion is stable across scientifically defensible alternatives.
+
+```{r teaching-05, eval=run_teaching}
+u <- coda_uncertainty_propagate(function() rnorm(3),function(z)c(sum=sum(z)),B=100,seed=4)
+print(u$draws[1:5,,drop=FALSE])
+raw <- rbind(c(A=2,B=0,C=3),c(A=4,B=1,C=3),c(A=1,B=4,C=8))
+scenarios <- list(small=.001,medium=.01,large=.05)
+anal <- function(x,data,spec) {
+  a <- coda_zero_replace(x,spec,"rounded")
+  c(log_AC=mean(log(a$composition[,"A"]/a$composition[,"C"])), log_AB=mean(log(a$composition[,"A"]/a$composition[,"B"])))
+}
+ss <- coda_multiverse(raw,scenarios,anal,seed=1)
+print(ss$estimates)
+print(ss$status)
+print(coda_assumption_audit(raw,sensitivity=ss))
+```
+
+**Exercises.** (1) A block contains three treatment plots. Describe the resampling unit if blocks are independently sampled. Answer: keep the complete block; treatment stratification alone would break pairing. (2) Why does a credible interval not imply repeated-sampling coverage at every fixed parameter? Its probability statement conditions on the prior and observed data. (3) Contrast predictions for new groups with fixed-center estimates. (4) Explain why a bootstrap relevance fraction and posterior probability cannot be pooled. (5) If equivalence is not established, report the estimated distance, bound, margin and uncertainty rather than claiming dissimilarity. (6) Vary the prior scale and replacement delta separately, then jointly; define a common estimand and register failures. The appropriate conclusion is a statement about sensitivity, not an automated selection of a favorable result.
+
+## Function reference and independent practice recipes
+
+The reference cards reproduce the actual RC interfaces, documented returns, and restrictions. Each example is independent. Reference signatures are not calls, and local runtime validation is pending. Cross-module recipes are identified explicitly.
+
+### `coda_assumption_audit()` | Audit compositional assumptions
+
+**Interface (reference, not a call):**
+
+```r
+coda_assumption_audit(x, data = NULL, design = NULL, sensitivity = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `design` | Optional validated coda_design object aligned with x. |
+| `sensitivity` | Optional sensitivity result. |
+
+**What comes back.** List containing estimates, draws or scenario results and audit metadata.
+
+**Interpretation and restrictions.** Screens zeros, invalid values, sample dimension and experimental structure. Supply a coda_design object; if data also supplied it must match the validated design metadata. Cannot certify independence, model fit or causal interpretation.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_assumption_audit(x)
+```
+
+### `coda_bayes()` | Conjugate Bayesian compositional center model
+
+**Interface (reference, not a call):**
+
+```r
+coda_bayes(y, basis = NULL, total = 1, prior = list(), draws = 1000L,
+  chains = 4L, seed = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `y` | Positive compositional responses aligned with metadata; for relevance, paired draws matched to x. |
+| `basis` | Optional named orthonormal ILR basis. |
+| `total` | Positive closure total for predictions. |
+| `prior` | Named list of M0 (p by q), V0 (p by p SPD), S0 (q by q SPD), nu0 (integer at least q+2), and for mixed models T0 and eta0 (same constraints as S0 and nu0). |
+| `draws` | Retained draws per chain for Bayesian fits; numeric draw matrix/array or supported result for uncertainty summaries. |
+| `chains` | Number of chains or independent direct-draw batches. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+
+**What comes back.** Bayesian fit with frozen design, prior, transform and posterior arrays.
+
+**Interpretation and restrictions.** Intercept-only joint Gaussian ILR model using direct posterior draws. Inverse ILR of mean coordinates is a compositional center, not the arithmetic expectation.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_bayes(x, draws = 20, chains = 1, seed = 1)
+```
+
+### `coda_bayes_diagnostics()` | Bayesian sampling diagnostics
+
+**Interface (reference, not a call):**
+
+```r
+coda_bayes_diagnostics(object)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `object` | Compatible fitted model or bootstrap result, as described below. |
+
+**What comes back.** List containing estimates, draws or scenario results and audit metadata.
+
+**Interpretation and restrictions.** For Gibbs sampling, optional posterior package computes rank-normalized split Rhat, bulk/tail ESS and MCSE for stored parameters. Thresholds are screening only. Direct independent conjugate draws do not require MCMC convergence diagnostics. No automatic model adequacy or posterior predictive checks.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_bayes_diagnostics(coda_bayes(x, draws = 20, chains = 1, seed = 1))
+```
+
+### `coda_bayes_mixed()` | Bayesian multivariate random-intercept model
+
+**Interface (reference, not a call):**
+
+```r
+coda_bayes_mixed(y, data, group, rhs = ~1, basis = NULL, total = 1,
+  prior = list(), draws = 1000L, chains = 4L, warmup = 1000L, seed = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `y` | Positive compositional responses aligned with metadata; for relevance, paired draws matched to x. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `group` | Name of one grouping column, or NULL for independent model. |
+| `rhs` | Explicit one-sided model formula referencing metadata columns. |
+| `basis` | Optional named orthonormal ILR basis. |
+| `total` | Positive closure total for predictions. |
+| `prior` | Named list of M0 (p by q), V0 (p by p SPD), S0 (q by q SPD), nu0 (integer at least q+2), and for mixed models T0 and eta0 (same constraints as S0 and nu0). |
+| `draws` | Retained draws per chain for Bayesian fits; numeric draw matrix/array or supported result for uncertainty summaries. |
+| `chains` | Number of chains or independent direct-draw batches. |
+| `warmup` | Discarded Gibbs iterations per chain. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+
+**What comes back.** Bayesian fit with posterior fixed coefficients, residual and group covariance arrays.
+
+**Interpretation and restrictions.** One grouping level, joint Gaussian ILR random intercepts and residual covariance. Gibbs sampling with proper conjugate priors and separate inverse-Wishart scale T0 and df eta0 for group covariance. No crossed or nested effects, slopes, AR1, non-Gaussian likelihoods, or prediction conditional on existing group effects. At least three groups, each with two or more rows, are required. This minimum is not a sample-size recommendation.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_bayes_mixed(x, d, "group", ~ dose, draws = 20, chains = 2, warmup = 20, seed = 1)
+```
+
+### `coda_bayes_regression()` | Conjugate Bayesian joint logistic-normal regression
+
+**Interface (reference, not a call):**
+
+```r
+coda_bayes_regression(y, data = NULL, rhs = ~1, basis = NULL, total = 1,
+  prior = list(), draws = 1000L, chains = 4L, seed = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `y` | Positive compositional responses aligned with metadata; for relevance, paired draws matched to x. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `rhs` | Explicit one-sided model formula referencing metadata columns. |
+| `basis` | Optional named orthonormal ILR basis. |
+| `total` | Positive closure total for predictions. |
+| `prior` | Named list of M0 (p by q), V0 (p by p SPD), S0 (q by q SPD), nu0 (integer at least q+2), and for mixed models T0 and eta0 (same constraints as S0 and nu0). |
+| `draws` | Retained draws per chain for Bayesian fits; numeric draw matrix/array or supported result for uncertainty summaries. |
+| `chains` | Number of chains or independent direct-draw batches. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+
+**What comes back.** Bayesian fit with frozen design, exact posterior parameters and posterior arrays.
+
+**Interpretation and restrictions.** Gaussian multivariate regression in fixed ILR coordinates. Matrix-normal inverse-Wishart conjugate prior, independent direct posterior draws (not MCMC). Defaults M0=0, V0=10 I, S0=I, nu0=q+2. Priors are on the ILR scale and must be justified; for custom priors rotation requires consistent transformation. Full rank design required.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_bayes_regression(x, d, ~ dose, draws = 20, chains = 1, seed = 1)
+```
+
+### `coda_block_bootstrap()` | Circular moving-block bootstrap
+
+**Interface (reference, not a call):**
+
+```r
+coda_block_bootstrap(x, block_length, statistic = .unc_default, data = NULL,
+  B = 999L, seed = NULL, min_success = 1, keep_indices = FALSE)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `block_length` | Integer block length, less than number of ordered rows. |
+| `statistic` | Function(x, data, index) returning a finite fixed-length named numeric vector for bootstrap; for propagation, function(draw). index contains source row and resampled group IDs. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `B` | Number of bootstrap or Monte Carlo repetitions, at least two. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+| `min_success` | Minimum successful replicate fraction in (0,1]; default requires all successes. |
+| `keep_indices` | Retain source and resampling group identifiers for each successful replicate. |
+
+**What comes back.** Bootstrap object with observed statistic, replicate matrix, failure status, warnings, seed and optionally indices.
+
+**Interpretation and restrictions.** For a single stationary ordered series, circular blocks are sampled and concatenated, truncating the last block. Not the same as resampling agricultural experimental blocks. Use whole-cluster bootstrap for independent experimental blocks. No automatic block length selection.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_block_bootstrap(x, 3, B = 20, seed = 1)
+```
+
+### `coda_bootstrap()` | Row and stratified compositional bootstrap
+
+**Interface (reference, not a call):**
+
+```r
+coda_bootstrap(x, statistic = .unc_default, data = NULL, B = 999L,
+  strata = NULL, seed = NULL, min_success = 1, keep_indices = FALSE)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `statistic` | Function(x, data, index) returning a finite fixed-length named numeric vector for bootstrap; for propagation, function(draw). index contains source row and resampled group IDs. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `B` | Number of bootstrap or Monte Carlo repetitions, at least two. |
+| `strata` | Optional stratum label per original row. Clusters cannot span strata. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+| `min_success` | Minimum successful replicate fraction in (0,1]; default requires all successes. |
+| `keep_indices` | Retain source and resampling group identifiers for each successful replicate. |
+
+**What comes back.** Bootstrap object with observed statistic, replicate matrix, failure status, warnings, seed and optionally indices.
+
+**Interpretation and restrictions.** Row resampling is appropriate only for independent units within strata. The default statistic is the mean ILR vector, not the arithmetic mean of parts.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_bootstrap(x, B = 20, seed = 1)
+```
+
+### `coda_bootstrap_ci()` | Pointwise bootstrap confidence intervals
+
+**Interface (reference, not a call):**
+
+```r
+coda_bootstrap_ci(object, level = 0.95, method = c("percentile", "basic", "normal"))
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `object` | Compatible fitted model or bootstrap result, as described below. |
+| `level` | Marginal confidence or credible level strictly between zero and one. |
+| `method` | Interval method. |
+
+**What comes back.** Data frame with point estimates, bias, standard errors and pointwise interval endpoints.
+
+**Interpretation and restrictions.** Quantile, basic or bias-corrected normal approximation, based on successful replicates. No BCa, studentized, simultaneous or compositional confidence region. Inverse-transforming marginal bounds does not construct a joint interval.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_bootstrap_ci(coda_bootstrap(x, B = 30, seed = 1))
+```
+
+### `coda_clustered_bootstrap()` | Whole-cluster compositional bootstrap
+
+**Interface (reference, not a call):**
+
+```r
+coda_clustered_bootstrap(x, cluster, statistic = .unc_default, data = NULL, B = 999L,
+  strata = NULL, seed = NULL, min_success = 1, keep_indices = FALSE)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `cluster` | Cluster identifier per row; independent clusters are sampled with replacement. |
+| `statistic` | Function(x, data, index) returning a finite fixed-length named numeric vector for bootstrap; for propagation, function(draw). index contains source row and resampled group IDs. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `B` | Number of bootstrap or Monte Carlo repetitions, at least two. |
+| `strata` | Optional stratum label per original row. Clusters cannot span strata. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+| `min_success` | Minimum successful replicate fraction in (0,1]; default requires all successes. |
+| `keep_indices` | Retain source and resampling group identifiers for each successful replicate. |
+
+**What comes back.** Bootstrap object with observed statistic, replicate matrix, failure status, warnings, seed and optionally indices.
+
+**Interpretation and restrictions.** Samples independent clusters within strata, preserving all rows in each sampled cluster. Duplicate copies have distinct index$group IDs. A refit callback must use these IDs rather than merge repeated original cluster labels. Default row-weighted estimand may be inappropriate for informative cluster size.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_clustered_bootstrap(x, d$group, B = 20, seed = 1)
+```
+
+### `coda_equivalence()` | Scalar and joint ILR equivalence
+
+**Interface (reference, not a call):**
+
+```r
+coda_equivalence(estimate, margin, se = NULL, df = Inf, alpha = 0.05, covariance = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `estimate` | Scalar effect or vector of ILR contrast estimates. |
+| `margin` | Positive pre-specified equivalence margin. |
+| `se` | Positive scalar standard error for TOST. |
+| `df` | Residual degrees of freedom or Inf for normal/known covariance approximation. |
+| `alpha` | Test significance in (0,0.5). |
+| `covariance` | Symmetric positive-definite covariance of joint contrast estimate, mutually exclusive with se. |
+
+**What comes back.** List with equivalence decision, margin, interval or upper bound and method.
+
+**Interpretation and restrictions.** Scalar TOST tests equivalence in (-margin, margin). Joint ILR procedure uses a conservative upper bound for norm over a confidence ellipsoid. For finite df the covariance is h times the independent Gaussian regression residual covariance; df must be residual degrees of freedom. Infinite df uses a known/asymptotic covariance. Failure to establish equivalence does not demonstrate difference.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_equivalence(c(0.01, 0.02), 0.5, covariance = diag(0.001, 2), df = 30)
+```
+
+### `coda_multiverse()` | Compositional multiverse analysis
+
+**Interface (reference, not a call):**
+
+```r
+coda_multiverse(x, scenarios, analysis, data = NULL, baseline = NULL, seed = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `scenarios` | At least two named scientifically admissible scenario specifications. |
+| `analysis` | Function(x, data, spec) returning a common finite named numeric vector. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `baseline` | Name of reference scenario; defaults to first. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+
+**What comes back.** List containing estimates, draws or scenario results and audit metadata.
+
+**Interpretation and restrictions.** Alias for explicit sensitivity scenarios. Predefine scientifically admissible alternatives and compare common estimands, preferably on frozen data splits.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_multiverse(x, list(a = 1, b = 2), function(x, data, spec) c(value = spec * mean(coda_ilr(x))))
+```
+
+### `coda_parametric_bootstrap()` | Parametric compositional bootstrap
+
+**Interface (reference, not a call):**
+
+```r
+coda_parametric_bootstrap(object, x = NULL, statistic = .unc_default, B = 999L,
+  seed = NULL, min_success = 1)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `object` | Compatible fitted model or bootstrap result, as described below. |
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `statistic` | Function(x, data, index) returning a finite fixed-length named numeric vector for bootstrap; for propagation, function(draw). index contains source row and resampled group IDs. |
+| `B` | Number of bootstrap or Monte Carlo repetitions, at least two. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+| `min_success` | Minimum successful replicate fraction in (0,1]; default requires all successes. |
+
+**What comes back.** Bootstrap object with observed statistic, replicate matrix, failure status, warnings, seed and optionally indices.
+
+**Interpretation and restrictions.** Supports fitted compositional distributions or independent Gaussian ILR regression. For distributions, supply original fitting rows, which cannot be independently verified from the fit; closure is to one. Regression preserves fixed covariates and the model total. Refitting within callback is required for estimator uncertainty.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_parametric_bootstrap(coda_logistic_normal(x), x, B = 20, seed = 1)
+```
+
+### `coda_posterior()` | Summarize Bayesian parameter draws
+
+**Interface (reference, not a call):**
+
+```r
+coda_posterior(object, level = 0.95, keep_draws = FALSE)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `object` | Compatible fitted model or bootstrap result, as described below. |
+| `level` | Marginal confidence or credible level strictly between zero and one. |
+| `keep_draws` | Return raw parameter draws in addition to summaries. |
+
+**What comes back.** List with summary, optional draws, chain and iteration identifiers.
+
+**Interpretation and restrictions.** Marginal equal-tail credible intervals, chain and iteration IDs. Includes fixed effects and lower triangles of residual and (if present) group covariance. Random intercepts are not retained.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_posterior(coda_bayes(x, draws = 20, chains = 1, seed = 1))
+```
+
+### `coda_posterior_predict()` | Joint posterior predictions
+
+**Interface (reference, not a call):**
+
+```r
+coda_posterior_predict(object, newdata = NULL, type = c("center", "predictive", "ilr_center"),
+  new_group = NULL, seed = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `object` | Compatible fitted model or bootstrap result, as described below. |
+| `newdata` | Prediction metadata; NULL uses training design matrix. |
+| `type` | Population compositional center, predictive composition, or ILR center. |
+| `new_group` | Labels for new groups, required for mixed predictive draws; matching labels share a simulated random intercept. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+
+**What comes back.** Numeric array with draws on first dimension; predictions share draw order.
+
+**Interpretation and restrictions.** Returns draw x row x part array (or ILR coordinates for ilr_center). Center sets random intercept and residual to zero. Predictive includes residual noise and, for mixed models, new random intercepts shared by matching new_group labels. Existing group effects are not retained. Paired treatment contrasts should use the same posterior draws.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_posterior_predict(coda_bayes(x, draws = 20, chains = 1, seed = 1), type = "predictive", seed = 2)
+```
+
+### `coda_prior_sensitivity()` | Compare Bayesian prior specifications
+
+**Interface (reference, not a call):**
+
+```r
+coda_prior_sensitivity(y, data = NULL, rhs = ~1, priors, group = NULL, basis = NULL,
+  total = 1, draws = 1000L, chains = 4L, warmup = 1000L,
+  seed = NULL, level = 0.95)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `y` | Positive compositional responses aligned with metadata; for relevance, paired draws matched to x. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `rhs` | Explicit one-sided model formula referencing metadata columns. |
+| `priors` | Named list of at least two prior specifications. |
+| `group` | Name of one grouping column, or NULL for independent model. |
+| `basis` | Optional named orthonormal ILR basis. |
+| `total` | Positive closure total for predictions. |
+| `draws` | Retained draws per chain for Bayesian fits; numeric draw matrix/array or supported result for uncertainty summaries. |
+| `chains` | Number of chains or independent direct-draw batches. |
+| `warmup` | Discarded Gibbs iterations per chain. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+| `level` | Marginal confidence or credible level strictly between zero and one. |
+
+**What comes back.** List containing estimates, draws or scenario results and audit metadata.
+
+**Interpretation and restrictions.** Fits each named prior, with no automatic selection, averaging or evidence ranking. For hierarchical fits inspect diagnostics for every scenario. Errors stop the comparison.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_prior_sensitivity(x, priors = list(a = list(), b = list(V0 = matrix(2, 1, 1))), draws = 20, chains = 1, seed = 1)
+```
+
+### `coda_probability_relevance()` | Paired-draw compositional relevance
+
+**Interface (reference, not a call):**
+
+```r
+coda_probability_relevance(x, y, threshold, source = c("posterior", "bootstrap", "simulation"), iid = FALSE)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `y` | Positive compositional responses aligned with metadata; for relevance, paired draws matched to x. |
+| `threshold` | Positive pre-specified Aitchison distance threshold. |
+| `source` | Explicit draw provenance: posterior, bootstrap or simulation. |
+| `iid` | Compute binomial Monte Carlo standard error only if independent draws. |
+
+**What comes back.** List with comparison table, paired distance draws, provenance and interpretation.
+
+**Interpretation and restrictions.** Computes fraction of paired Aitchison distances at or above threshold. Source must be explicitly supplied. Bootstrap fraction is not posterior probability or frequentist p-value. IID Monte Carlo SE is meaningful only for independent draws, not autocorrelated MCMC.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_probability_relevance(x, x, 0.2, source = "simulation")
+```
+
+### `coda_sensitivity()` | Auditable compositional sensitivity analysis
+
+**Interface (reference, not a call):**
+
+```r
+coda_sensitivity(x, scenarios, analysis, data = NULL, baseline = NULL, seed = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `scenarios` | At least two named scientifically admissible scenario specifications. |
+| `analysis` | Function(x, data, spec) returning a common finite named numeric vector. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `baseline` | Name of reference scenario; defaults to first. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+
+**What comes back.** List containing estimates, draws or scenario results and audit metadata.
+
+**Interpretation and restrictions.** Runs explicitly named scenarios and retains failures and warnings. Callback returns a common named finite numeric vector with comparable estimands and units; baseline failure stops. Not p-value pooling or automatic model selection.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_sensitivity(x, list(a = 1, b = 2), function(x, data, spec) c(value = spec * mean(coda_ilr(x))))
+```
+
+### `coda_uncertainty()` | Summarize uncertainty draws
+
+**Interface (reference, not a call):**
+
+```r
+coda_uncertainty(draws, level = 0.95)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `draws` | Retained draws per chain for Bayesian fits; numeric draw matrix/array or supported result for uncertainty summaries. |
+| `level` | Marginal confidence or credible level strictly between zero and one. |
+
+**What comes back.** Marginal summary matrix or data frame, according to input class.
+
+**Interpretation and restrictions.** Summarizes numeric draw matrices or draw x row x part arrays. Bootstrap objects return bootstrap intervals; Bayesian fits return credible intervals. Raw quantiles are descriptive unless provenance establishes inference.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_uncertainty(matrix(1:20, 10, 2))
+```
+
+### `coda_uncertainty_propagate()` | Monte Carlo propagation of input uncertainty
+
+**Interface (reference, not a call):**
+
+```r
+coda_uncertainty_propagate(generator, statistic, B = 1000L, seed = NULL, level = 0.95)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `generator` | Function with no arguments generating one joint uncertainty realization. |
+| `statistic` | Function(x, data, index) returning a finite fixed-length named numeric vector for bootstrap; for propagation, function(draw). index contains source row and resampled group IDs. |
+| `B` | Number of bootstrap or Monte Carlo repetitions, at least two. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+| `level` | Marginal confidence or credible level strictly between zero and one. |
+
+**What comes back.** List containing estimates, draws or scenario results and audit metadata.
+
+**Interpretation and restrictions.** The generator must encode all scientifically required dependence and measurement uncertainty. Callback output is a fixed named numeric vector. Errors are not silently discarded.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_uncertainty_propagate(function() rnorm(3), function(z) c(sum = sum(z)), B = 20, seed = 1)
+```
+
+
+## References and further reading
+
+The bibliographic core is taken from the release candidate's recorded reference checks; technical documentation links are retained as sources for local verification. The entire historical bibliography has not been newly audited for this documentation update.
+
+- Aitchison, J. (1982). The Statistical Analysis of Compositional Data. *Journal of the Royal Statistical Society: Series B*, 44(2), 139–160. [https://doi.org/10.1111/j.2517-6161.1982.tb01195.x](https://doi.org/10.1111/j.2517-6161.1982.tb01195.x)
+- Egozcue, J. J., et al. (2003). Isometric Logratio Transformations for Compositional Data Analysis. *Mathematical Geology*, 35(3), 279–300. [https://doi.org/10.1023/A:1023818214614](https://doi.org/10.1023/A:1023818214614)
+- NIST/SEMATECH. Two-sample Hotelling T-squared test (technical reference). [https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/2samphot.htm](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/2samphot.htm)
+
+## Where to go next
+
+[Main tutorial](00-foundations-to-advanced-tutorial.html) · [Foundations and Aitchison geometry](fundamentals.html) · [Zeros, censoring, logratios and alternative geometry](preprocessing-transformations.html) · [Distributions, ordination and multivariate structure](multivariate-analysis.html) · [Regression and agricultural experimental design](experiment.html) · [Selection, balances and compositional machine learning](prediction.html) · [Omics, relative differential analysis and interpretability](omics-interpretability.html) · [Spatial and temporal compositional workflows](spatial-temporal.html) · [Multiblock analysis, size-shape and mixture experiments](multiblock-mixtures.html) · [Real-data case studies: botanical morphometry and agricultural soils](real-cases.html) · [Scientific validation, diagnostics and reproducible reporting](release-validation.html)

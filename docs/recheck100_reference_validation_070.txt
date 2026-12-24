@@ -1,0 +1,18 @@
+80 matrices; seed 7070; D=2,3,5,10; n=32; NumPy/SciPy independent reference.
+kriging_weight_sum: 8.881784197e-16
+kriging_rotation: 1.11022302463e-15
+kriging_covariance_rotation: 2.22044604925e-15
+spatial_prediction_closure: 2.22044604925e-16
+spatial_covariance_psd_violation: 0
+kriging_interpolation: 3.67622599029e-14
+kriging_augmented_system: 4.16333634234e-16
+var_rotation: 5.66213742559e-15
+forecast_closure: 3.33066907388e-16
+haar_parseval: 1.70530256582e-13
+haar_rotation: 5.68434188608e-14
+size_shape_reconstruction: 2.13162820728e-14
+equal_block_inertia: 3.33066907388e-16
+block_loading_contribution: 2.55351295664e-15
+scheffe_parameter_recovery: 4.99600361081e-15
+lattice_closure: 0
+PASS: 16 identities, tolerance 1e-9. R implementation not executed.

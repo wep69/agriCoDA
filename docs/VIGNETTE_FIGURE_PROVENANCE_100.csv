@@ -1,0 +1,18 @@
+figure,input,interpretation,renderer,R_execution
+01-ternary.png,soil_texture_example.csv,Frozen synthetic data; barycentric coordinates,Python independent reference,not_run
+01b-perturbation.png,"Exact closure of (0.50,0.30,0.20)",Mathematical illustration,Python independent reference,not_run
+02-zero-sensitivity.png,"Exact replacement of (2,0,3)",Mathematical illustration,Python independent reference,not_run
+03-pca.png,reference_030.csv,Independent CLR covariance PCA,Python independent reference,not_run
+04-experiment.png,reference_040.csv,Independent ILR observed synthetic group centers,Python independent reference,not_run
+05-equivalence.png,docs/equivalence_100.csv,Frozen independent Monte Carlo estimates and Wilson intervals,Python independent reference,not_run
+05b-posterior.png,Normal-normal conjugate example,"Mathematical illustration, not fitted MNIW",Python independent reference,not_run
+06-sparse.png,reference_060.csv; reference_060_expected.csv,Frozen independent optimization reference,Python independent reference,not_run
+06b-folds.png,Deterministic fold diagram,"Conceptual illustration, not package CV output",Python independent reference,not_run
+07-proportionality.png,reference_060.csv,Independent CLR proportionality calculation,Python independent reference,not_run
+08-spatial.png,reference_070.csv; reference_070_expected.csv,Frozen independent predictions,Python independent reference,not_run
+08b-temporal.png,Deterministic 32-observation series,"Synthetic illustration, not forecast",Python independent reference,not_run
+08c-haar.png,Same deterministic temporal series,Independent Haar energy,Python independent reference,not_run
+09-mixture.png,Degree-30 simplex grid; exact quadratic response,Hypothetical finite-grid calculation,Python independent reference,not_run
+09b-pareto.png,Same grid; hypothetical cost,Independent nondominance calculation,Python independent reference,not_run
+10-iris.png,scikit-learn Iris dataset,Real data; independent size and shape PCA,Python independent reference,not_run
+11-calibration.png,docs/simulation_090.csv,Frozen independent null simulation,Python independent reference,not_run

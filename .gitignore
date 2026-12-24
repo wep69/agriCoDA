@@ -1,0 +1,8 @@
+.Rhistory
+.RData
+.Rproj.user/
+validation-local/
+pkgdown/
+*.Rcheck/
+*.tar.gz
+__pycache__/

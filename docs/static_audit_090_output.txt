@@ -1,0 +1,5 @@
+Exported: 147; R modules: 27; documented examples: 147
+Functions directly mentioned in tests: 147; no direct mention: 0
+S3 registration definitions present; no duplicate top-level function definitions detected.
+Previous R files: 26; byte-identical: 26; changed: []
+LIMIT: direct textual test mentions are not coverage; no R execution, Rd parsing or estimator certification.

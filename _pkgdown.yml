@@ -1,0 +1,230 @@
+destination: pkgdown
+template:
+  bootstrap: 5
+  light-switch: true
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search]
+articles:
+  - title: Start here
+    contents:
+      - 00-foundations-to-advanced-tutorial
+  - title: Focused tutorials
+    contents:
+      - fundamentals
+      - preprocessing-transformations
+      - multivariate-analysis
+      - experiment
+      - uncertainty
+      - prediction
+      - omics-interpretability
+      - spatial-temporal
+      - multiblock-mixtures
+      - real-cases
+      - release-validation
+reference:
+  - title: Package overview
+    contents:
+      - agriCoDA-package
+  - title: Alternative
+    contents:
+      - coda_alpha
+      - coda_alpha_inv
+      - coda_chipower
+      - coda_chipower_apply
+  - title: Bases
+    contents:
+      - coda_balance
+      - coda_basis
+      - coda_sbp
+  - title: Bayesian
+    contents:
+      - coda_bayes
+      - coda_bayes_diagnostics
+      - coda_bayes_mixed
+      - coda_bayes_regression
+      - coda_posterior
+      - coda_posterior_predict
+      - coda_prior_sensitivity
+  - title: Bootstrap
+    contents:
+      - coda_block_bootstrap
+      - coda_bootstrap
+      - coda_bootstrap_ci
+      - coda_clustered_bootstrap
+      - coda_parametric_bootstrap
+  - title: Clustering
+    contents:
+      - coda_cluster
+      - coda_cluster_bootstrap
+      - coda_cluster_stability
+      - coda_mixture
+  - title: Comparison
+    contents:
+      - coda_isometry
+      - coda_procrustes
+      - coda_select_alr
+      - coda_transform_benchmark
+  - title: Complete Mixtures
+    contents:
+      - coda_allometry
+      - coda_complete_analysis
+      - coda_mixture_design
+      - coda_mixture_regression
+      - coda_optimize
+      - coda_pareto
+      - coda_size_shape
+      - coda_total_relative
+  - title: Data
+    contents:
+      - coda_audit
+      - coda_close
+      - coda_data
+      - coda_zero_audit
+  - title: Distributions
+    contents:
+      - coda_density
+      - coda_dirichlet
+      - coda_logistic_normal
+      - coda_outliers
+      - coda_simulate
+  - title: Experiment
+    contents:
+      - coda_anova
+      - coda_design
+      - coda_experiment
+      - coda_manova
+      - coda_mixed
+  - title: Geometry
+    contents:
+      - coda_center
+      - coda_clr
+      - coda_clr_inv
+      - coda_dist
+      - coda_perturb
+      - coda_power
+      - coda_subcomposition
+      - coda_total_variation
+      - coda_variation
+  - title: Inference
+    contents:
+      - coda_contrasts
+      - coda_effect_size
+      - coda_emmeans
+      - coda_model_compare
+      - coda_model_diagnostics
+      - coda_relevance
+      - coda_residuals
+  - title: Learning
+    contents:
+      - coda_feature_importance
+      - coda_grouped_cv
+      - coda_ml
+      - coda_ml_unsupervised
+      - coda_model_explain
+      - coda_nested_cv
+      - coda_random_forest
+      - coda_svm
+      - coda_xgboost
+  - title: Multiblock
+    contents:
+      - coda_joint_analysis
+      - coda_multiblock
+      - coda_multiblock_pca
+      - coda_multiblock_pls
+  - title: Multivariate Models
+    contents:
+      - coda_discriminant
+      - coda_dispersion
+      - coda_heatmap
+      - coda_permanova
+      - coda_pls
+      - coda_proportionality
+  - title: Omics
+    contents:
+      - coda_differential
+      - coda_highdim_benchmark
+      - coda_network
+      - coda_omics
+      - coda_omics_filter
+  - title: Ordination
+    contents:
+      - coda_biplot
+      - coda_pca
+      - coda_pcoa
+      - coda_robust_pca
+      - coda_sparse_pca
+  - title: Preprocessing
+    contents:
+      - coda_impute
+      - coda_zero_censored
+      - coda_zero_replace
+      - coda_zero_sensitivity
+  - title: Regression
+    contents:
+      - coda_dirichlet_regression
+      - coda_glm
+      - coda_lm
+      - coda_logcontrast
+      - coda_logistic_regression
+      - coda_multinomial
+      - coda_predict
+  - title: Reporting
+    contents:
+      - coda_methods
+      - coda_report
+  - title: Selection
+    contents:
+      - coda_amalgamation
+      - coda_balance_learning
+      - coda_elasticnet
+      - coda_lasso
+      - coda_logcontrast_penalized
+      - coda_select_balances
+      - coda_select_parts
+      - coda_stability_selection
+  - title: Spatial
+    contents:
+      - coda_cokriging
+      - coda_kriging
+      - coda_map
+      - coda_spatial_cv
+      - coda_spatial_simulate
+      - coda_variogram
+  - title: Temporal
+    contents:
+      - coda_changepoint
+      - coda_dynamic
+      - coda_forecast
+      - coda_temporal_cv
+      - coda_ts
+      - coda_wavelet
+  - title: Transformations
+    contents:
+      - coda_alr
+      - coda_alr_inv
+      - coda_ilr
+      - coda_ilr_inv
+      - coda_inverse
+      - coda_plr
+      - coda_transform
+      - coda_transform_apply
+  - title: Uncertainty
+    contents:
+      - coda_assumption_audit
+      - coda_equivalence
+      - coda_multiverse
+      - coda_probability_relevance
+      - coda_sensitivity
+      - coda_uncertainty
+      - coda_uncertainty_propagate
+  - title: Visualization
+    contents:
+      - coda_eda
+      - coda_ternary
+  - title: Weights
+    contents:
+      - coda_weighted_clr
+      - coda_weighted_ilr
+      - coda_weighted_ilr_inv

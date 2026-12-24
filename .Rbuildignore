@@ -1,0 +1,14 @@
+^\.github$
+^dev$
+^docs$
+^README\.md$
+^CITATION\.cff$
+^_pkgdown\.yml$
+^pkgdown$
+^benchmarks$
+^case-studies$
+^\.gitignore$
+^validation-local$
+^cran-comments\.md$
+^.*\.Rcheck$
+^.*\.tar\.gz$

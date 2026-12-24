@@ -1,0 +1,442 @@
+function_name,module,case_id,case_number,scenario,optional_dependency,code,execution_status
+coda_allometry,complete-mixtures,coda_allometry-01,1,Model relative shape against geometric size,,f<-coda_allometry(x); print(f$shape_slopes),NOT_RUN
+coda_allometry,complete-mixtures,coda_allometry-02,2,Analyze Iris morphology descriptively,,"f<-coda_allometry(as.matrix(datasets::iris[,1:4])); print(f$shape_slopes)",NOT_RUN
+coda_allometry,complete-mixtures,coda_allometry-03,3,Predict shape at two hypothetical positive sizes,,"f<-coda_allometry(x4); print(predict(f,c(1,2)))",NOT_RUN
+coda_alpha,alternative,coda_alpha-01,1,Apply a positive power to boundary data,,"print(head(coda_alpha(xz,.5)))",NOT_RUN
+coda_alpha,alternative,coda_alpha-02,2,Recover the ILR limit at alpha zero,,"print(max(abs(coda_alpha(x,0)-coda_ilr(x))))",NOT_RUN
+coda_alpha,alternative,coda_alpha-03,3,Use a negative power on strictly positive input,,"print(head(coda_alpha(x,-.5)))",NOT_RUN
+coda_alpha_inv,alternative,coda_alpha_inv-01,1,Invert a positive alpha transform of positive data,,"z <- coda_alpha(x,.5); print(head(coda_alpha_inv(z,.5,attr(z,""basis""))))",NOT_RUN
+coda_alpha_inv,alternative,coda_alpha_inv-02,2,Recover boundary observations,,"z <- coda_alpha(xz,.5); print(head(coda_alpha_inv(z,.5,attr(z,""basis""),100)))",NOT_RUN
+coda_alpha_inv,alternative,coda_alpha_inv-03,3,Invert the ILR limiting case,,"z <- coda_alpha(x,0); print(head(coda_alpha_inv(z,0,attr(z,""basis""))))",NOT_RUN
+coda_alr,transformations,coda_alr-01,1,Use C as an explicit reference,,"print(head(coda_alr(x,""C"")))",NOT_RUN
+coda_alr,transformations,coda_alr-02,2,Choose A to demonstrate reference dependence,,"print(head(coda_alr(x,""A"")))",NOT_RUN
+coda_alr,transformations,coda_alr-03,3,Encode a two-part composition,,"print(coda_alr(two,""B""))",NOT_RUN
+coda_alr_inv,transformations,coda_alr_inv-01,1,Recover proportions from C-referenced coordinates,,"print(head(coda_alr_inv(coda_alr(x,""C""))))",NOT_RUN
+coda_alr_inv,transformations,coda_alr_inv-02,2,Recover percentages from an A-referenced representation,,"print(head(coda_alr_inv(coda_alr(x,""A""), total=100)))",NOT_RUN
+coda_alr_inv,transformations,coda_alr_inv-03,3,Decode a single supplied logratio,,"print(coda_alr_inv(c(A=log(3/7)),""B"",c(""A"",""B"")))",NOT_RUN
+coda_amalgamation,selection,coda_amalgamation-01,1,Combine soil fractions into a named group,,"print(head(coda_amalgamation(x,list(AB=c(""A"",""B""),C=""C""))))",NOT_RUN
+coda_amalgamation,selection,coda_amalgamation-02,2,Combine two disjoint groups in four parts,,"print(head(coda_amalgamation(x4,list(AB=c(""A"",""B""),CD=c(""C"",""D"")),total=100)))",NOT_RUN
+coda_amalgamation,selection,coda_amalgamation-03,3,Retain zeros when aggregating parts,,"print(head(coda_amalgamation(xz,list(A=""A"",BC=c(""B"",""C"")))))",NOT_RUN
+coda_anova,experiment,coda_anova-01,1,Analyze continuous yield,,"print(coda_anova(coda_lm(x,y))$table)",NOT_RUN
+coda_anova,experiment,coda_anova-02,2,Analyze binary response deviance,,"print(coda_anova(coda_glm(x,binary))$table)",NOT_RUN
+coda_anova,experiment,coda_anova-03,3,Analyze joint compositional response,,"print(coda_anova(coda_logistic_regression(x,d,~trt))$table)",NOT_RUN
+coda_assumption_audit,uncertainty,coda_assumption_audit-01,1,Identify zeros before transformation,,print(coda_assumption_audit(xz)),NOT_RUN
+coda_assumption_audit,uncertainty,coda_assumption_audit-02,2,Record complete-block design,,"print(coda_assumption_audit(x,design=coda_design(d,""DBC"",""trt"",""id"",block=""block"")))",NOT_RUN
+coda_assumption_audit,uncertainty,coda_assumption_audit-03,3,Attach a sensitivity analysis to the audit,,"s<-coda_sensitivity(xz,list(a=.001,b=.01),function(x,data,spec)c(v=coda_total_variation(coda_zero_replace(x,spec,""rounded"")))); print(coda_assumption_audit(xz,sensitivity=s))",NOT_RUN
+coda_audit,data,coda_audit-01,1,Audit positive input before logratios,,print(coda_audit(x)),NOT_RUN
+coda_audit,data,coda_audit-02,2,Detect missing measurements,,print(coda_audit(xm)),NOT_RUN
+coda_audit,data,coda_audit-03,3,Compare original and current readiness after explicit replacement,,"print(coda_audit(coda_zero_replace(xz, .005, ""rounded"")))",NOT_RUN
+coda_balance,bases,coda_balance-01,1,Compare A against B,,"print(head(coda_balance(x,""A"",""B"")))",NOT_RUN
+coda_balance,bases,coda_balance-02,2,Contrast two fractions against the third,,"print(head(coda_balance(x,c(""A"",""B""),""C"")))",NOT_RUN
+coda_balance,bases,coda_balance-03,3,Compare two disjoint groups of two parts,,"print(head(coda_balance(x4,c(""A"",""B""),c(""C"",""D""))))",NOT_RUN
+coda_balance_learning,selection,coda_balance_learning-01,1,Learn a simple pair of components,,"print(coda_balance_learning(x,y,max_size=2)$balance)",NOT_RUN
+coda_balance_learning,selection,coda_balance_learning-02,2,Allow a three-part ratio with complexity penalty,,"print(coda_balance_learning(x4,y,max_size=3,complexity=.02)$path)",NOT_RUN
+coda_balance_learning,selection,coda_balance_learning-03,3,Constrain scientific numerator and denominator sets,,"print(coda_balance_learning(x4,y,max_size=3,allowed_numerator=c(""A"",""C""),allowed_denominator=c(""B"",""D""))$balance)",NOT_RUN
+coda_basis,bases,coda_basis-01,1,Construct a two-part orthonormal basis,,"print(coda_basis(c(""leaf"",""root"")))",NOT_RUN
+coda_basis,bases,coda_basis-02,2,Construct a three-part basis for soil,,print(coda_basis(colnames(x))),NOT_RUN
+coda_basis,bases,coda_basis-03,3,Verify orthonormality in four dimensions,,v <- coda_basis(colnames(x4)); print(crossprod(v)); print(colSums(v)),NOT_RUN
+coda_bayes,bayesian,coda_bayes-01,1,Estimate a population center with conjugate draws,,"print(coda_posterior(coda_bayes(x,draws=40,chains=2,seed=12))$summary)",NOT_RUN
+coda_bayes,bayesian,coda_bayes-02,2,Use an explicitly tighter prior on intercept,,"print(coda_posterior(coda_bayes(x,prior=list(V0=matrix(.5,1,1)),draws=40,chains=2,seed=12))$summary)",NOT_RUN
+coda_bayes,bayesian,coda_bayes-03,3,Fit a two-part population model,,"print(coda_posterior(coda_bayes(two,draws=40,chains=2,seed=12))$summary)",NOT_RUN
+coda_bayes_diagnostics,bayesian,coda_bayes_diagnostics-01,1,Recognize direct independent posterior draws,,"print(coda_bayes_diagnostics(coda_bayes(x,draws=40,chains=2,seed=12)))",NOT_RUN
+coda_bayes_diagnostics,bayesian,coda_bayes_diagnostics-02,2,Inspect a short hierarchical chain diagnostic demonstration,posterior,"if(requireNamespace(""posterior"",quietly=TRUE)) print(coda_bayes_diagnostics(coda_bayes_mixed(xb,d,""block"",~trt,draws=100,chains=2,warmup=100,seed=12))) else message(""Optional dependency unavailable: posterior"")",NOT_RUN
+coda_bayes_diagnostics,bayesian,coda_bayes_diagnostics-03,3,Inspect diagnostics with four chains and a different model,posterior,"if(requireNamespace(""posterior"",quietly=TRUE)) print(coda_bayes_diagnostics(coda_bayes_mixed(xb,d,""block"",~dose,draws=100,chains=4,warmup=100,seed=12))) else message(""Optional dependency unavailable: posterior"")",NOT_RUN
+coda_bayes_mixed,bayesian,coda_bayes_mixed-01,1,Estimate multivariate block intercepts,,"print(coda_posterior(coda_bayes_mixed(xb,d,""block"",~trt,draws=40,chains=2,warmup=50,seed=12))$summary)",NOT_RUN
+coda_bayes_mixed,bayesian,coda_bayes_mixed-02,2,Estimate a continuous dose effect with grouped dependence,,"print(coda_posterior(coda_bayes_mixed(xb,d,""block"",~dose,draws=40,chains=2,warmup=50,seed=12))$summary)",NOT_RUN
+coda_bayes_mixed,bayesian,coda_bayes_mixed-03,3,Predict new grouped observations,,"f<-coda_bayes_mixed(xb,d,""block"",~trt,draws=40,chains=2,warmup=50,seed=12); print(dim(coda_posterior_predict(f,d[1:3,],type=""predictive"",new_group=c(""new1"",""new1"",""new2""),seed=12)))",NOT_RUN
+coda_bayes_regression,bayesian,coda_bayes_regression-01,1,Estimate group effects jointly,,"print(coda_posterior(coda_bayes_regression(x,d,~trt,draws=40,chains=2,seed=12))$summary)",NOT_RUN
+coda_bayes_regression,bayesian,coda_bayes_regression-02,2,Model a continuous dose,,"print(coda_posterior(coda_bayes_regression(x,d,~dose,draws=40,chains=2,seed=12))$summary)",NOT_RUN
+coda_bayes_regression,bayesian,coda_bayes_regression-03,3,Compare adjusted centers conditional on blocks,,"f<-coda_bayes_regression(x,d,~block+trt,draws=40,chains=2,seed=12); print(dim(coda_posterior_predict(f,d[1:3,])))",NOT_RUN
+coda_biplot,ordination,coda_biplot-01,1,Use symmetric scaling,,"coda_biplot(coda_pca(x),scaling=.5)",NOT_RUN
+coda_biplot,ordination,coda_biplot-02,2,Emphasize row scores and display treatment labels,,"coda_biplot(coda_pca(x),scaling=1,group=d$trt,labels=FALSE)",NOT_RUN
+coda_biplot,ordination,coda_biplot-03,3,Inspect a different pair of axes in four parts,,"coda_biplot(coda_pca(x4),axes=c(2,3),scaling=0)",NOT_RUN
+coda_block_bootstrap,bootstrap,coda_block_bootstrap-01,1,Resample three successive times,,"print(coda_block_bootstrap(xt,3,B=30,seed=12)$estimate)",NOT_RUN
+coda_block_bootstrap,bootstrap,coda_block_bootstrap-02,2,Inspect blocks of length eight,,"b<-coda_block_bootstrap(xt,8,B=10,seed=12,keep_indices=TRUE); print(b$indices[[1]])",NOT_RUN
+coda_block_bootstrap,bootstrap,coda_block_bootstrap-03,3,Estimate uncertainty for a specified temporal logratio,,"s<-function(x,data,index)c(ratio=mean(log(x[,1]/x[,2]))); print(coda_block_bootstrap(xt,4,statistic=s,B=30,seed=12)$draws[1:5,])",NOT_RUN
+coda_bootstrap,bootstrap,coda_bootstrap-01,1,Resample independent rows for a compositional center,,"print(coda_bootstrap(x,B=30,seed=12)$estimate)",NOT_RUN
+coda_bootstrap,bootstrap,coda_bootstrap-02,2,Preserve treatment strata in an independent-unit example,,"print(coda_bootstrap(x,B=30,strata=d$trt,seed=12)$estimate)",NOT_RUN
+coda_bootstrap,bootstrap,coda_bootstrap-03,3,Estimate uncertainty in a specified logratio,,"s<-function(x,data,index)c(ratio=mean(log(x[,1]/x[,2]))); print(coda_bootstrap(x,statistic=s,B=30,seed=12)$draws[1:5,])",NOT_RUN
+coda_bootstrap_ci,bootstrap,coda_bootstrap_ci-01,1,Construct percentile intervals for the default statistic,,"print(coda_bootstrap_ci(coda_bootstrap(x,B=50,seed=12)))",NOT_RUN
+coda_bootstrap_ci,bootstrap,coda_bootstrap_ci-02,2,Construct basic intervals for an explicitly selected ratio,,"s<-function(x,data,index)c(ratio=mean(log(x[,1]/x[,2]))); print(coda_bootstrap_ci(coda_bootstrap(x,s,B=50,seed=12),method=""basic""))",NOT_RUN
+coda_bootstrap_ci,bootstrap,coda_bootstrap_ci-03,3,Use normal intervals after cluster reallocation,,"print(coda_bootstrap_ci(coda_clustered_bootstrap(x,d$block,B=50,seed=12),method=""normal"",level=.9))",NOT_RUN
+coda_center,geometry,coda_center-01,1,Summarize a set of soil profiles,,"print(coda_center(x, total=100))",NOT_RUN
+coda_center,geometry,coda_center-02,2,Compare treatment-specific relative centers,,"print(lapply(split(seq_len(nrow(x)), d$trt), function(i) coda_center(x[i, ])))",NOT_RUN
+coda_center,geometry,coda_center-03,3,Contrast center with arithmetic proportions,,"print(rbind(geometric=coda_center(x4), arithmetic=colMeans(coda_close(x4))))",NOT_RUN
+coda_changepoint,temporal,coda_changepoint-01,1,Search for a descriptive change in a stationary series,,"ts1 <- coda_ts(xt, 1:32); print(coda_changepoint(ts1))",NOT_RUN
+coda_changepoint,temporal,coda_changepoint-02,2,Inspect a synthetic step change,,"a<-xt; a[17:32,1]<-a[17:32,1]*4; print(coda_changepoint(coda_ts(a,1:32)))",NOT_RUN
+coda_changepoint,temporal,coda_changepoint-03,3,Enforce longer segments in a change search,,"ts1 <- coda_ts(xt, 1:32); print(coda_changepoint(ts1,min_size=10))",NOT_RUN
+coda_chipower,alternative,coda_chipower-01,1,Represent zeros without logratio replacement,,"print(head(coda_chipower(xz,.5)$coordinates))",NOT_RUN
+coda_chipower,alternative,coda_chipower-02,2,Compare a unit power representation,,"print(head(coda_chipower(x,1)$coordinates))",NOT_RUN
+coda_chipower,alternative,coda_chipower-03,3,Explore the logratio limiting behavior on positive data,,"print(max(abs(coda_chipower(x,1e-5)$coordinates-coda_clr(x))))",NOT_RUN
+coda_chipower_apply,alternative,coda_chipower_apply-01,1,Transform a held-out sample with training masses,,"f<-coda_chipower(x[1:40,],.5); print(head(coda_chipower_apply(f,x[41:60,])))",NOT_RUN
+coda_chipower_apply,alternative,coda_chipower_apply-02,2,Apply a zero-compatible transformation to boundary samples,,"f<-coda_chipower(x,.5); print(head(coda_chipower_apply(f,xz)))",NOT_RUN
+coda_chipower_apply,alternative,coda_chipower_apply-03,3,Check the frozen mapping reproduces training coordinates,,"f<-coda_chipower(x,1); print(max(abs(coda_chipower_apply(f,x)-f$coordinates)))",NOT_RUN
+coda_close,data,coda_close-01,1,Close raw masses to percentages,,"print(head(coda_close(x, 100)))",NOT_RUN
+coda_close,data,coda_close-02,2,Convert two-part amounts to fractions,,print(coda_close(two)),NOT_RUN
+coda_close,data,coda_close-03,3,Check scale invariance of closure,,"stopifnot(isTRUE(all.equal(coda_close(x), coda_close(x * seq_len(nrow(x))))))",NOT_RUN
+coda_clr,geometry,coda_clr-01,1,Interpret relative deviations from a geometric mean,,"print(coda_clr(c(A=50,B=30,C=20)))",NOT_RUN
+coda_clr,geometry,coda_clr-02,2,Check a two-part logratio representation,,print(coda_clr(two)),NOT_RUN
+coda_clr,geometry,coda_clr-03,3,Verify zero sum on a four-part profile,,print(range(rowSums(coda_clr(x4)))),NOT_RUN
+coda_clr_inv,geometry,coda_clr_inv-01,1,Recover the original proportions,,print(head(coda_clr_inv(coda_clr(x)))),NOT_RUN
+coda_clr_inv,geometry,coda_clr_inv-02,2,Reconstruct percentages from centered log coordinates,,"print(coda_clr_inv(c(A=.4,B=.1,C=-.5), total=100))",NOT_RUN
+coda_clr_inv,geometry,coda_clr_inv-03,3,Recover two-part data at a different closure,,"print(coda_clr_inv(coda_clr(two), total=10))",NOT_RUN
+coda_cluster,clustering,coda_cluster-01,1,Group by Ward minimum variance,,"print(coda_cluster(x,k=3,method=""ward"")$cluster)",NOT_RUN
+coda_cluster,clustering,coda_cluster-02,2,Use K-means with reproducible starts,,"print(coda_cluster(x,k=3,method=""kmeans"",seed=12)$centers)",NOT_RUN
+coda_cluster,clustering,coda_cluster-03,3,Use complete linkage for four-part profiles,,"print(coda_cluster(x4,k=2,method=""complete"")$silhouette)",NOT_RUN
+coda_cluster_bootstrap,clustering,coda_cluster_bootstrap-01,1,Assess Ward clusters using in-bag bootstrap,,"print(coda_cluster_bootstrap(coda_cluster(x,k=3),B=20,seed=12))",NOT_RUN
+coda_cluster_bootstrap,clustering,coda_cluster_bootstrap-02,2,Assess average-linkage clusters,,"print(coda_cluster_bootstrap(coda_cluster(x,method=""average""),B=20,seed=12))",NOT_RUN
+coda_cluster_bootstrap,clustering,coda_cluster_bootstrap-03,3,Assess a two-cluster K-means solution,,"print(coda_cluster_bootstrap(coda_cluster(x4,method=""kmeans"",seed=12),B=20,seed=12))",NOT_RUN
+coda_cluster_stability,clustering,coda_cluster_stability-01,1,Assess Ward labels under subsampling,,"print(coda_cluster_stability(coda_cluster(x,k=3),B=20,seed=12))",NOT_RUN
+coda_cluster_stability,clustering,coda_cluster_stability-02,2,Assess stability of K-means assignments,,"print(coda_cluster_stability(coda_cluster(x,method=""kmeans"",seed=12),B=20,seed=12))",NOT_RUN
+coda_cluster_stability,clustering,coda_cluster_stability-03,3,Use a smaller sampling fraction to probe sensitivity,,"print(coda_cluster_stability(coda_cluster(x4,k=3),B=20,fraction=.6,seed=12))",NOT_RUN
+coda_clustered_bootstrap,bootstrap,coda_clustered_bootstrap-01,1,Resample complete experimental blocks,,"print(coda_clustered_bootstrap(x,d$block,B=30,seed=12)$estimate)",NOT_RUN
+coda_clustered_bootstrap,bootstrap,coda_clustered_bootstrap-02,2,Retain copies of sampled cluster IDs,,"b<-coda_clustered_bootstrap(x,d$block,B=10,seed=12,keep_indices=TRUE); print(b$indices[[1]])",NOT_RUN
+coda_clustered_bootstrap,bootstrap,coda_clustered_bootstrap-03,3,Resample independent clusters within site strata,,"s<-ifelse(as.integer(d$block)<=10,""north"",""south""); print(coda_clustered_bootstrap(x,d$block,strata=s,B=30,seed=12)$estimate)",NOT_RUN
+coda_cokriging,spatial,coda_cokriging-01,1,Predict a colocalized multivariate spatial profile,,"f<-coda_cokriging(xt,xy,range=5); print(predict(f,newxy)$center)",NOT_RUN
+coda_cokriging,spatial,coda_cokriging-02,2,Use an alternative orthonormal basis,,"f<-coda_cokriging(xt,xy,range=5,basis=coda_sbp(sbp)); print(predict(f,newxy)$center)",NOT_RUN
+coda_cokriging,spatial,coda_cokriging-03,3,Inspect joint variance with covariance shrinkage,,"f<-coda_cokriging(xt,xy,range=5,shrinkage=.2); print(predict(f,newxy,joint=TRUE)$site_covariance)",NOT_RUN
+coda_complete_analysis,complete-mixtures,coda_complete_analysis-01,1,Analyze exhaustive positive soil fractions in Hellinger geometry,,"print(coda_complete_analysis(x,complete=TRUE)$arithmetic_center)",NOT_RUN
+coda_complete_analysis,complete-mixtures,coda_complete_analysis-02,2,Allow boundary fractions in a declared complete whole,,"print(coda_complete_analysis(xz,complete=TRUE)$hellinger_dist)",NOT_RUN
+coda_complete_analysis,complete-mixtures,coda_complete_analysis-03,3,Examine two mutually exclusive allocation classes,,"print(coda_complete_analysis(two,complete=TRUE)$variance_fraction)",NOT_RUN
+coda_contrasts,inference,coda_contrasts-01,1,Compare all treatment pairs with Holm adjustment,,"m<-coda_emmeans(coda_logistic_regression(x,d,~trt),d,d$trt); print(coda_contrasts(m)$table)",NOT_RUN
+coda_contrasts,inference,coda_contrasts-02,2,Test a planned treatment versus average of others,,"m<-coda_emmeans(coda_logistic_regression(x,d,~block+trt),d,d$trt); L<-matrix(c(1,-.5,-.5),1,dimnames=list(""planned"",rownames(m$L))); print(coda_contrasts(m,L)$table)",NOT_RUN
+coda_contrasts,inference,coda_contrasts-03,3,Compare raw and multiplicity-adjusted contrasts,,"m<-coda_emmeans(coda_logistic_regression(x,d,~trt),d,d$trt); print(coda_contrasts(m,adjust=""BH"")$table)",NOT_RUN
+coda_data,data,coda_data-01,1,Preserve soil sample identifiers and original masses,,"print(coda_data(data.frame(id=1:nrow(x), x), colnames(x), units=""g"", total=100))",NOT_RUN
+coda_data,data,coda_data-02,2,Represent a two-part allocation,,"print(coda_data(two, units=""g""))",NOT_RUN
+coda_data,data,coda_data-03,3,Retain observed rounded zeros without replacing them,,"print(coda_data(xz)$raw[1:3, ])",NOT_RUN
+coda_density,distributions,coda_density-01,1,Evaluate logistic-normal log density,,"print(head(coda_density(coda_logistic_normal(x),x,log=TRUE)))",NOT_RUN
+coda_density,distributions,coda_density-02,2,Evaluate Dirichlet density,,"print(head(coda_density(coda_dirichlet(gamma_x),gamma_x)))",NOT_RUN
+coda_density,distributions,coda_density-03,3,Compare density at two candidate profiles,,"f<-coda_logistic_normal(x); print(coda_density(f,rbind(c(A=1,B=1,C=1),c(A=8,B=1,C=1)),log=TRUE))",NOT_RUN
+coda_design,experiment,coda_design-01,1,Declare independent experimental units,,"print(coda_design(d,""DIC"",""trt"",""id"")$rhs)",NOT_RUN
+coda_design,experiment,coda_design-02,2,Declare a randomized complete block design,,"print(coda_design(d,""DBC"",""trt"",""id"",block=""block"")$rhs)",NOT_RUN
+coda_design,experiment,coda_design-03,3,Declare a complete factorial design,,"print(coda_design(dfact,""factorial"",c(""a"",""b""),""id"",block=""block"")$rhs)",NOT_RUN
+coda_differential,omics,coda_differential-01,1,Compare independent groups relative to C,,"print(coda_differential(x,g2,reference=""C"")$table)",NOT_RUN
+coda_differential,omics,coda_differential-02,2,Use a multi-part reference with four-component input,,"print(coda_differential(x4,g2,reference=c(""C"",""D""),adjust=""holm"")$table)",NOT_RUN
+coda_differential,omics,coda_differential-03,3,Use explicitly rounded-zero input,,"print(coda_differential(xz,g2,reference=""C"",delta=.005,mechanism=""rounded"")$table)",NOT_RUN
+coda_dirichlet,distributions,coda_dirichlet-01,1,Estimate concentrations on simulated gamma-normalized input,,print(coda_dirichlet(gamma_x)$alpha),NOT_RUN
+coda_dirichlet,distributions,coda_dirichlet-02,2,Fit two-part beta-equivalent concentrations,,"print(coda_dirichlet(gamma_x[,1:2])$alpha)",NOT_RUN
+coda_dirichlet,distributions,coda_dirichlet-03,3,Compare a more concentrated synthetic sample,,print(coda_dirichlet(gamma_tight)$alpha),NOT_RUN
+coda_dirichlet_regression,regression,coda_dirichlet_regression-01,1,Estimate a treatment-specific mean composition,DirichletReg,"if(requireNamespace(""DirichletReg"",quietly=TRUE)) {f<-coda_dirichlet_regression(x,d,~trt); print(head(predict(f,d)))} else message(""Optional dependency unavailable: DirichletReg"")",NOT_RUN
+coda_dirichlet_regression,regression,coda_dirichlet_regression-02,2,Fit a continuous dose effect,DirichletReg,"if(requireNamespace(""DirichletReg"",quietly=TRUE)) {f<-coda_dirichlet_regression(x,d,~dose,total=100); print(head(predict(f,d)))} else message(""Optional dependency unavailable: DirichletReg"")",NOT_RUN
+coda_dirichlet_regression,regression,coda_dirichlet_regression-03,3,Fit an intercept-only reference distribution,DirichletReg,"if(requireNamespace(""DirichletReg"",quietly=TRUE)) {f<-coda_dirichlet_regression(x,d,~1); print(head(predict(f,d)))} else message(""Optional dependency unavailable: DirichletReg"")",NOT_RUN
+coda_discriminant,multivariate-models,coda_discriminant-01,1,Classify treatment labels with pooled covariance,MASS,"if(requireNamespace(""MASS"",quietly=TRUE)) print(coda_discriminant(x,d$trt,method=""lda"")) else message(""Optional dependency unavailable: MASS"")",NOT_RUN
+coda_discriminant,multivariate-models,coda_discriminant-02,2,Allow class-specific covariance matrices,MASS,"if(requireNamespace(""MASS"",quietly=TRUE)) print(coda_discriminant(x,d$trt,method=""qda"")) else message(""Optional dependency unavailable: MASS"")",NOT_RUN
+coda_discriminant,multivariate-models,coda_discriminant-03,3,Predict held-out class probabilities,MASS,"if(requireNamespace(""MASS"",quietly=TRUE)) {f<-coda_discriminant(x[1:45,],d$trt[1:45]); print(predict(f,x[46:60,]))} else message(""Optional dependency unavailable: MASS"")",NOT_RUN
+coda_dispersion,multivariate-models,coda_dispersion-01,1,Compare distances to group medians,vegan,"if(requireNamespace(""vegan"",quietly=TRUE)) print(coda_dispersion(x,d$trt,permutations=49,seed=12)) else message(""Optional dependency unavailable: vegan"")",NOT_RUN
+coda_dispersion,multivariate-models,coda_dispersion-02,2,Use group centroids instead,vegan,"if(requireNamespace(""vegan"",quietly=TRUE)) print(coda_dispersion(x,d$trt,type=""centroid"",permutations=49,seed=12)) else message(""Optional dependency unavailable: vegan"")",NOT_RUN
+coda_dispersion,multivariate-models,coda_dispersion-03,3,Examine four-part profiles with unequal sample sizes,vegan,"if(requireNamespace(""vegan"",quietly=TRUE)) print(coda_dispersion(x4,rep(c(""a"",""b""),c(20,40)),permutations=49,seed=12,bias_adjust=TRUE)) else message(""Optional dependency unavailable: vegan"")",NOT_RUN
+coda_dist,geometry,coda_dist-01,1,Compare soil profiles in Aitchison geometry,,"print(coda_dist(x[1:4, ]))",NOT_RUN
+coda_dist,geometry,coda_dist-02,2,Compare paired allocation profiles with two parts,,print(coda_dist(two)),NOT_RUN
+coda_dist,geometry,coda_dist-03,3,Check independence of row totals,,"stopifnot(isTRUE(all.equal(coda_dist(x), coda_dist(x*2))))",NOT_RUN
+coda_dynamic,temporal,coda_dynamic-01,1,Fit a first-order VAR,,"ts1 <- coda_ts(xt, 1:32); print(coda_dynamic(ts1,lag=1)$spectral_radius)",NOT_RUN
+coda_dynamic,temporal,coda_dynamic-02,2,Regularize a second-order VAR,,"ts1 <- coda_ts(xt, 1:32); print(coda_dynamic(ts1,lag=2,lambda=1)$spectral_radius)",NOT_RUN
+coda_dynamic,temporal,coda_dynamic-03,3,Use isotropic innovation covariance shrinkage,,"ts1 <- coda_ts(xt, 1:32); print(coda_dynamic(ts1,lag=1,lambda=.2,shrinkage=.2))",NOT_RUN
+coda_eda,visualization,coda_eda-01,1,Summarize soil fractions,,"print(coda_eda(x,total=100)$center)",NOT_RUN
+coda_eda,visualization,coda_eda-02,2,Examine dispersion of a two-part allocation,,print(coda_eda(two)$variation),NOT_RUN
+coda_eda,visualization,coda_eda-03,3,Compare four-part total variability,,print(coda_eda(x4)$total_variation),NOT_RUN
+coda_effect_size,inference,coda_effect_size-01,1,Compare two treatment centers,,"print(coda_effect_size(coda_center(x[d$trt==""a"",]),coda_center(x[d$trt==""b"",])))",NOT_RUN
+coda_effect_size,inference,coda_effect_size-02,2,Compare paired positive profiles,,"print(coda_effect_size(x[1:3,],x[4:6,])$distance)",NOT_RUN
+coda_effect_size,inference,coda_effect_size-03,3,Check zero distance for proportional amounts,,"print(coda_effect_size(x,2*x)$distance)",NOT_RUN
+coda_elasticnet,selection,coda_elasticnet-01,1,Combine L1 and L2 penalties,,"print(coda_elasticnet(x4,y,lambda=.1,alpha=.5)$coefficients)",NOT_RUN
+coda_elasticnet,selection,coda_elasticnet-02,2,Use ridge limit without direct sparsity,,"print(coda_elasticnet(x4,y,lambda=.1,alpha=0)$coefficients)",NOT_RUN
+coda_elasticnet,selection,coda_elasticnet-03,3,Check scale invariance of predictions,,"f<-coda_elasticnet(x,y,lambda=.1,alpha=.8); print(max(abs(predict(f,x)-predict(f,2*x))))",NOT_RUN
+coda_emmeans,inference,coda_emmeans-01,1,Estimate centers for each treatment,,"f<-coda_logistic_regression(x,d,~trt); print(coda_emmeans(f,d,d$trt)$centers)",NOT_RUN
+coda_emmeans,inference,coda_emmeans-02,2,Average over blocks explicitly,,"f<-coda_logistic_regression(x,d,~block+trt); print(coda_emmeans(f,d,d$trt)$centers)",NOT_RUN
+coda_emmeans,inference,coda_emmeans-03,3,Weight a dose reference grid,,"f<-coda_logistic_regression(x,d,~dose); g<-data.frame(dose=c(.2,.8)); print(coda_emmeans(f,g,weights=c(3,1))$centers)",NOT_RUN
+coda_equivalence,uncertainty,coda_equivalence-01,1,Demonstrate scalar TOST with finite degrees of freedom,,"print(coda_equivalence(.1,.3,se=.05,df=30))",NOT_RUN
+coda_equivalence,uncertainty,coda_equivalence-02,2,Show a nonsignificant result need not imply equivalence,,"print(coda_equivalence(.1,.3,se=.2,df=30))",NOT_RUN
+coda_equivalence,uncertainty,coda_equivalence-03,3,Use a joint ILR covariance for a compositional contrast,,"print(coda_equivalence(c(.08,.04),.5,covariance=diag(c(.001,.002)),df=50))",NOT_RUN
+coda_experiment,experiment,coda_experiment-01,1,Fit a completely randomized experiment,,"print(coda_experiment(x,coda_design(d,""DIC"",""trt"",""id"")))",NOT_RUN
+coda_experiment,experiment,coda_experiment-02,2,Adjust treatment for complete blocks,,"print(coda_experiment(x,coda_design(d,""DBC"",""trt"",""id"",block=""block"")))",NOT_RUN
+coda_experiment,experiment,coda_experiment-03,3,Estimate factorial main effects and interaction,,"print(coda_experiment(x,coda_design(dfact,""factorial"",c(""a"",""b""),""id"",block=""block"")))",NOT_RUN
+coda_feature_importance,learning,coda_feature_importance-01,1,Measure held-out pivot importance for continuous ridge,,"f<-coda_ml(x[1:40,],y[1:40]); print(coda_feature_importance(f,x[41:60,],y[41:60],B=10))",NOT_RUN
+coda_feature_importance,learning,coda_feature_importance-02,2,Measure held-out pivot importance for binary ridge,,"f<-coda_ml(x[1:40,],binary[1:40],family=""binomial""); print(coda_feature_importance(f,x[41:60,],binary[41:60],B=10))",NOT_RUN
+coda_feature_importance,learning,coda_feature_importance-03,3,Evaluate a four-part regularized signature,,"f<-coda_ml(x4[1:40,],y[1:40],method=""logcontrast""); print(coda_feature_importance(f,x4[41:60,],y[41:60],B=10))",NOT_RUN
+coda_forecast,temporal,coda_forecast-01,1,Generate one-step center forecasts,,"ts1 <- coda_ts(xt, 1:32); print(coda_forecast(coda_dynamic(ts1,lambda=1),h=1)$center)",NOT_RUN
+coda_forecast,temporal,coda_forecast-02,2,Simulate multi-step predictive uncertainty,,"ts1 <- coda_ts(xt, 1:32); print(coda_forecast(coda_dynamic(ts1,lambda=1),h=4,B=50,seed=12)$lower)",NOT_RUN
+coda_forecast,temporal,coda_forecast-03,3,Verify closure of simulated percentage paths,,"f<-coda_dynamic(coda_ts(xt,1:32,total=100),lambda=1); a<-coda_forecast(f,h=3,B=30,seed=12); print(range(apply(a$draws,c(1,2),sum)))",NOT_RUN
+coda_glm,regression,coda_glm-01,1,Model binary disease occurrence,,"print(coda_glm(x,binary)$part_coefficients)",NOT_RUN
+coda_glm,regression,coda_glm-02,2,Model counts with a Poisson link,,"print(coda_glm(x,counts[,1],family=poisson())$part_coefficients)",NOT_RUN
+coda_glm,regression,coda_glm-03,3,Model positive mass with Gamma log link,,"print(coda_glm(x,exp(y/3),family=Gamma(link=""log""))$part_coefficients)",NOT_RUN
+coda_grouped_cv,learning,coda_grouped_cv-01,1,Split independent rows into folds,,"print(lapply(coda_grouped_cv(nrow(x),k=3),function(f)length(f$test)))",NOT_RUN
+coda_grouped_cv,learning,coda_grouped_cv-02,2,Check that no block crosses training and test,,"f<-coda_grouped_cv(nrow(x),d$block,k=4); print(sapply(f,function(i)length(intersect(d$block[i$train],d$block[i$test]))))",NOT_RUN
+coda_grouped_cv,learning,coda_grouped_cv-03,3,Balance unequal group sizes,,"g<-rep(1:6,c(2,3,4,5,6,7)); print(lapply(coda_grouped_cv(length(g),g,k=3),function(f)length(f$test)))",NOT_RUN
+coda_heatmap,multivariate-models,coda_heatmap-01,1,Display logratio variation,,"coda_heatmap(x,method=""variation"")",NOT_RUN
+coda_heatmap,multivariate-models,coda_heatmap-02,2,Display CLR proportionality without reordering,,"coda_heatmap(x4,method=""rho"",cluster=FALSE)",NOT_RUN
+coda_heatmap,multivariate-models,coda_heatmap-03,3,Inspect CLR covariance,,"coda_heatmap(x4,method=""clr"")",NOT_RUN
+coda_highdim_benchmark,omics,coda_highdim_benchmark-01,1,Compare strategies on shared independent folds,,"print(coda_highdim_benchmark(x4,y,strategies,outer_k=3,inner_k=3)$table)",NOT_RUN
+coda_highdim_benchmark,omics,coda_highdim_benchmark-02,2,Compare strategies on new groups,,"print(coda_highdim_benchmark(x4,y,strategies,group=d$block,outer_k=3,inner_k=3)$table)",NOT_RUN
+coda_highdim_benchmark,omics,coda_highdim_benchmark-03,3,Compare binary ridge representations,,"s<-list(ilr=list(a=list(method=""ridge"")),clr=list(a=list(method=""ridge"",transform=""clr""))); print(coda_highdim_benchmark(x4,binary,s,family=""binomial"",outer_k=3,inner_k=3)$table)",NOT_RUN
+coda_ilr,transformations,coda_ilr-01,1,Use the default orthonormal basis,,print(head(coda_ilr(x))),NOT_RUN
+coda_ilr,transformations,coda_ilr-02,2,Use a scientifically defined partition,,"print(head(coda_ilr(x,coda_sbp(sbp))))",NOT_RUN
+coda_ilr,transformations,coda_ilr-03,3,Verify preservation of Aitchison distances,,print(max(abs(as.matrix(dist(coda_ilr(x4)))-as.matrix(coda_dist(x4))))),NOT_RUN
+coda_ilr_inv,transformations,coda_ilr_inv-01,1,Recover soil percentages from default coordinates,,"print(head(coda_ilr_inv(coda_ilr(x),total=100)))",NOT_RUN
+coda_ilr_inv,transformations,coda_ilr_inv-02,2,Decode custom balances,,"v <- coda_sbp(sbp); print(head(coda_ilr_inv(coda_ilr(x,v),v)))",NOT_RUN
+coda_ilr_inv,transformations,coda_ilr_inv-03,3,Decode zero coordinates as equal allocation,,"v <- coda_basis(colnames(x4)); print(coda_ilr_inv(matrix(0,1,3,dimnames=list(NULL,colnames(v))),v))",NOT_RUN
+coda_impute,preprocessing,coda_impute-01,1,Impute one missing part using a declared reference,,"print(head(coda_impute(xm,c(A=2,B=3,C=5))$composition))",NOT_RUN
+coda_impute,preprocessing,coda_impute-02,2,Use a distinct reference to assess dependence on its ratios,,"print(head(coda_impute(xm,c(A=4,B=3,C=3))$composition))",NOT_RUN
+coda_impute,preprocessing,coda_impute-03,3,Preserve observed ratios after imputing a four-part profile,,"a <- x4; a[1,4]<-NA; p<-coda_impute(a,c(A=2,B=3,C=4,D=5)); print(p$composition[1,1]/p$composition[1,2]); print(a[1,1]/a[1,2])",NOT_RUN
+coda_inverse,transformations,coda_inverse-01,1,Reconstruct ILR coordinates as percentages,,"print(head(coda_inverse(coda_transform(x),total=100)))",NOT_RUN
+coda_inverse,transformations,coda_inverse-02,2,Recover a positive alpha profile with observed zeros,,"print(head(coda_inverse(coda_transform(xz,""alpha"",power=.5))))",NOT_RUN
+coda_inverse,transformations,coda_inverse-03,3,Recover a weighted geometry profile,,"print(head(coda_inverse(coda_transform(x,""weighted_ilr"",weights=w))))",NOT_RUN
+coda_isometry,comparison,coda_isometry-01,1,Check CLR and ILR distance agreement,,"print(coda_isometry(coda_ilr(x),coda_clr(x)))",NOT_RUN
+coda_isometry,comparison,coda_isometry-02,2,Distinguish scale-adjusted stress from unscaled error,,"print(coda_isometry(coda_ilr(x),2*coda_ilr(x)))",NOT_RUN
+coda_isometry,comparison,coda_isometry-03,3,Assess alternative ALR distortion,,"print(coda_isometry(coda_ilr(x),coda_alr(x,""B"")))",NOT_RUN
+coda_joint_analysis,multiblock,coda_joint_analysis-01,1,Describe association of two aligned blocks,,print(coda_joint_analysis(coda_multiblock(blocks))$RV),NOT_RUN
+coda_joint_analysis,multiblock,coda_joint_analysis-02,2,Check identical blocks as a positive control,,"print(coda_joint_analysis(coda_multiblock(list(one=x,two=x)))$RV)",NOT_RUN
+coda_joint_analysis,multiblock,coda_joint_analysis-03,3,Compare a deliberately shuffled block alignment as a negative-control simulation,,"print(coda_joint_analysis(coda_multiblock(list(one=x,two=x[sample(nrow(x)),])))$RV)",NOT_RUN
+coda_kriging,spatial,coda_kriging-01,1,Predict latent soil composition at new sites,,"f<-coda_kriging(xt,xy,range=5); print(predict(f,newxy)$center)",NOT_RUN
+coda_kriging,spatial,coda_kriging-02,2,Check exact interpolation without nugget,,"f<-coda_kriging(xt,xy,range=5,nugget=0); print(max(abs(predict(f,xy)$center-coda_close(xt))))",NOT_RUN
+coda_kriging,spatial,coda_kriging-03,3,Predict new observations with nugget and joint covariance,,"f<-coda_kriging(xt,xy,range=5,nugget=.1); print(predict(f,newxy,target=""observation"",joint=TRUE)$variance_factor)",NOT_RUN
+coda_lasso,selection,coda_lasso-01,1,Fit sparse logcontrast to yield,,"print(coda_lasso(x4,y,lambda=.1)$coefficients)",NOT_RUN
+coda_lasso,selection,coda_lasso-02,2,Compare stronger regularization for a sparse signature,,"print(coda_lasso(x4,y,lambda=.5)$coefficients)",NOT_RUN
+coda_lasso,selection,coda_lasso-03,3,Predict held-out responses using fixed coefficients,,"f<-coda_lasso(x[1:40,],y[1:40],lambda=.1); print(predict(f,x[41:60,]))",NOT_RUN
+coda_lm,regression,coda_lm-01,1,Predict yield from relative soil profiles,,"print(coda_lm(x,y)$part_coefficients)",NOT_RUN
+coda_lm,regression,coda_lm-02,2,Adjust for a measured dose,,"print(coda_lm(x,y,d,~dose)$part_coefficients)",NOT_RUN
+coda_lm,regression,coda_lm-03,3,Check basis-invariant coefficients,,"print(coda_lm(x,y,basis=coda_sbp(sbp))$part_coefficients)",NOT_RUN
+coda_logcontrast,regression,coda_logcontrast-01,1,Estimate a zero-sum coefficient vector,,"print(coda_logcontrast(x,y)$part_coefficients)",NOT_RUN
+coda_logcontrast,regression,coda_logcontrast-02,2,Include an ordinary covariate,,"print(coda_logcontrast(x,y,d,~dose)$part_coefficients)",NOT_RUN
+coda_logcontrast,regression,coda_logcontrast-03,3,Predict a two-part allocation response,,"f<-coda_logcontrast(two,seq_len(nrow(two))+two[,1]); print(predict(f,two))",NOT_RUN
+coda_logcontrast_penalized,selection,coda_logcontrast_penalized-01,1,Inspect zero-sum LASSO estimates,,"f<-coda_logcontrast_penalized(x4,y,lambda=.1,alpha=1); print(sum(f$coefficients))",NOT_RUN
+coda_logcontrast_penalized,selection,coda_logcontrast_penalized-02,2,Inspect optimization residual under Elastic Net,,"f<-coda_logcontrast_penalized(x4,y,lambda=.2,alpha=.5); print(f$proximal_residual)",NOT_RUN
+coda_logcontrast_penalized,selection,coda_logcontrast_penalized-03,3,Compare ridge coefficients on four parts,,"print(coda_logcontrast_penalized(x4,y,lambda=.2,alpha=0)$coefficients)",NOT_RUN
+coda_logistic_normal,distributions,coda_logistic_normal-01,1,Fit positive soil composition distribution,,print(coda_logistic_normal(x)),NOT_RUN
+coda_logistic_normal,distributions,coda_logistic_normal-02,2,Fit a two-part distribution,,print(coda_logistic_normal(two)),NOT_RUN
+coda_logistic_normal,distributions,coda_logistic_normal-03,3,Use covariance shrinkage in four parts,,"print(coda_logistic_normal(x4,shrinkage=.2))",NOT_RUN
+coda_logistic_regression,regression,coda_logistic_regression-01,1,Model compositional response by treatment,,"print(coda_logistic_regression(x,d,~trt)$coefficients)",NOT_RUN
+coda_logistic_regression,regression,coda_logistic_regression-02,2,Estimate a continuous dose association,,"print(coda_logistic_regression(x,d,~dose)$coefficients)",NOT_RUN
+coda_logistic_regression,regression,coda_logistic_regression-03,3,Adjust treatment for blocks and report percentages,,"f<-coda_logistic_regression(x,d,~block+trt,total=100); print(head(predict(f,d)))",NOT_RUN
+coda_manova,experiment,coda_manova-01,1,Use Pillai for a treatment model,,"print(coda_manova(coda_logistic_regression(x,d,~trt),""Pillai"")$table)",NOT_RUN
+coda_manova,experiment,coda_manova-02,2,Use Wilks for a blocked treatment model,,"print(coda_manova(coda_logistic_regression(x,d,~block+trt),""Wilks"")$table)",NOT_RUN
+coda_manova,experiment,coda_manova-03,3,Handle a two-part response as univariate F,,"print(coda_manova(coda_logistic_regression(x[,1:2],d,~trt))$table)",NOT_RUN
+coda_map,spatial,coda_map-01,1,Plot the predicted relative share of A,,"f<-coda_kriging(xt,xy,range=5); coda_map(predict(f,newxy),part=""A"")",NOT_RUN
+coda_map,spatial,coda_map-02,2,Plot a plug-in variance factor instead of a share,,"f<-coda_kriging(xt,xy,range=5); p<-predict(f,newxy); coda_map(p,part=""A"",values=p$variance_factor)",NOT_RUN
+coda_map,spatial,coda_map-03,3,Plot percent-scale predictions of C,,"f<-coda_kriging(xt,xy,range=5,total=100); coda_map(predict(f,newxy),part=""C"")",NOT_RUN
+coda_methods,reporting,coda_methods-01,1,Inspect complete installed function registry,,print(head(coda_methods())),NOT_RUN
+coda_methods,reporting,coda_methods-02,2,Filter spatial functions,,"print(coda_methods(""spatial""))",NOT_RUN
+coda_methods,reporting,coda_methods-03,3,Find functions in two modules,,"print(coda_methods(c(""geometry"",""weights"")))",NOT_RUN
+coda_mixed,experiment,coda_mixed-01,1,Fit block random intercepts by ILR coordinate,nlme,"if(requireNamespace(""nlme"",quietly=TRUE)) print(coda_mixed(xb,d,~trt,~1|block)) else message(""Optional dependency unavailable: nlme"")",NOT_RUN
+coda_mixed,experiment,coda_mixed-02,2,Fit a dose response with random blocks using ML,nlme,"if(requireNamespace(""nlme"",quietly=TRUE)) print(coda_mixed(xb,d,~dose,~1|block,method=""ML"")) else message(""Optional dependency unavailable: nlme"")",NOT_RUN
+coda_mixed,experiment,coda_mixed-03,3,Fit repeated observations with AR1 errors,nlme,"if(requireNamespace(""nlme"",quietly=TRUE)) print(coda_mixed(xr,dr,~trt*time,~1|unit,correlation=~time|unit)) else message(""Optional dependency unavailable: nlme"")",NOT_RUN
+coda_mixture,clustering,coda_mixture-01,1,Compare one to three spherical Gaussian components in ILR,mclust,"if(requireNamespace(""mclust"",quietly=TRUE)) print(coda_mixture(x,G=1:3,seed=12)) else message(""Optional dependency unavailable: mclust"")",NOT_RUN
+coda_mixture,clustering,coda_mixture-02,2,Fit a fixed two-component mixture,mclust,"if(requireNamespace(""mclust"",quietly=TRUE)) print(coda_mixture(x,G=2,modelNames=""EII"",seed=12)) else message(""Optional dependency unavailable: mclust"")",NOT_RUN
+coda_mixture,clustering,coda_mixture-03,3,Predict memberships for held-out profiles,mclust,"if(requireNamespace(""mclust"",quietly=TRUE)) {f<-coda_mixture(x4[1:40,],G=2,seed=12); print(predict(f,x4[41:60,]))} else message(""Optional dependency unavailable: mclust"")",NOT_RUN
+coda_mixture_design,complete-mixtures,coda_mixture_design-01,1,Construct a three-part quadratic lattice,,"print(coda_mixture_design(c(""A"",""B"",""C""),degree=2))",NOT_RUN
+coda_mixture_design,complete-mixtures,coda_mixture_design-02,2,Construct a finer two-part gradient,,"print(coda_mixture_design(c(""A"",""B""),degree=5))",NOT_RUN
+coda_mixture_design,complete-mixtures,coda_mixture_design-03,3,Apply a maximum proportion constraint,,"print(coda_mixture_design(c(""A"",""B"",""C""),degree=4,upper=c(.75,1,1)))",NOT_RUN
+coda_mixture_regression,complete-mixtures,coda_mixture_regression-01,1,Fit a linear Scheffe response,,"print(coda_mixture_regression(mix,drop(mix%*%c(2,3,4)),degree=1)$coefficients)",NOT_RUN
+coda_mixture_regression,complete-mixtures,coda_mixture_regression-02,2,Estimate pairwise mixing interaction,,"print(coda_mixture_regression(mix,mix_y,degree=2)$coefficients)",NOT_RUN
+coda_mixture_regression,complete-mixtures,coda_mixture_regression-03,3,Predict candidate formulations on a finer lattice,,"f<-coda_mixture_regression(mix,mix_y,degree=2); print(head(predict(f,coda_mixture_design(colnames(mix),degree=10))))",NOT_RUN
+coda_ml,learning,coda_ml-01,1,Fit continuous ridge prediction,,"f<-coda_ml(x,y,method=""ridge""); print(head(predict(f,x)))",NOT_RUN
+coda_ml,learning,coda_ml-02,2,Fit binary ridge prediction,,"f<-coda_ml(x,binary,family=""binomial""); print(head(predict(f,x)))",NOT_RUN
+coda_ml,learning,coda_ml-03,3,Use a power transformation for boundary observations,,"f<-coda_ml(xz,y,transform=""alpha"",power=.5); print(head(predict(f,xz)))",NOT_RUN
+coda_ml_unsupervised,learning,coda_ml_unsupervised-01,1,Explore Ward clusters and PCA,,"print(coda_ml_unsupervised(x,k=3))",NOT_RUN
+coda_ml_unsupervised,learning,coda_ml_unsupervised-02,2,Use a K-means representation with selected parts,,"print(coda_ml_unsupervised(x4,k=2,filter=list(max_parts=3),method=""kmeans""))",NOT_RUN
+coda_ml_unsupervised,learning,coda_ml_unsupervised-03,3,Process rounded zeros explicitly before unsupervised learning,,"print(coda_ml_unsupervised(xz,k=3,delta=.005,mechanism=""rounded""))",NOT_RUN
+coda_model_compare,inference,coda_model_compare-01,1,Test addition of treatment to blocks,,"r<-coda_logistic_regression(x,d,~block); f<-coda_logistic_regression(x,d,~block+trt); print(coda_model_compare(r,f)$table)",NOT_RUN
+coda_model_compare,inference,coda_model_compare-02,2,Test a continuous predictor versus intercept,,"r<-coda_logistic_regression(x,d,~1); f<-coda_logistic_regression(x,d,~dose); print(coda_model_compare(r,f,""Wilks"")$table)",NOT_RUN
+coda_model_compare,inference,coda_model_compare-03,3,Test factorial interaction against additive effects,,"r<-coda_logistic_regression(x,dfact,~a+b); f<-coda_logistic_regression(x,dfact,~a*b); print(coda_model_compare(r,f)$table)",NOT_RUN
+coda_model_diagnostics,inference,coda_model_diagnostics-01,1,Inspect scalar influence diagnostics,,"print(coda_model_diagnostics(coda_lm(x,y))$cooks_distance)",NOT_RUN
+coda_model_diagnostics,inference,coda_model_diagnostics-02,2,Inspect binary model Pearson dispersion,,"print(coda_model_diagnostics(coda_glm(x,binary))$pearson_dispersion)",NOT_RUN
+coda_model_diagnostics,inference,coda_model_diagnostics-03,3,Inspect joint ILR residual covariance,,"print(coda_model_diagnostics(coda_logistic_regression(x,d,~trt))$residual_covariance)",NOT_RUN
+coda_model_explain,learning,coda_model_explain-01,1,Perturb a predictor relative to remaining parts,,"f<-coda_ml(x,y); print(coda_model_explain(f,x[1:3,],""A""))",NOT_RUN
+coda_model_explain,learning,coda_model_explain-02,2,Inspect changes in binary probabilities,,"f<-coda_ml(x,binary,family=""binomial""); print(coda_model_explain(f,x[1:3,],""B"",factors=c(.5,1,1.5)))",NOT_RUN
+coda_model_explain,learning,coda_model_explain-03,3,Explain sparse-model changes in a four-part profile,,"f<-coda_ml(x4,y,method=""logcontrast""); print(coda_model_explain(f,x4[1:3,],""D""))",NOT_RUN
+coda_multiblock,multiblock,coda_multiblock-01,1,Equalize total inertia between two simplexes,,"print(coda_multiblock(blocks,weighting=""equal_inertia"")$weights)",NOT_RUN
+coda_multiblock,multiblock,coda_multiblock-02,2,Use unscaled blocks,,"print(coda_multiblock(blocks,weighting=""equal"")$weights)",NOT_RUN
+coda_multiblock,multiblock,coda_multiblock-03,3,Use declared external weights,,"print(coda_multiblock(blocks,weights=c(soil=1,plant=2))$weights)",NOT_RUN
+coda_multiblock_pca,multiblock,coda_multiblock_pca-01,1,Ordinate equal-inertia blocks,,"print(coda_multiblock_pca(coda_multiblock(blocks),ncomp=2)$block_contribution)",NOT_RUN
+coda_multiblock_pca,multiblock,coda_multiblock_pca-02,2,Retain one component after first-singular weighting,,"print(coda_multiblock_pca(coda_multiblock(blocks,weighting=""first_singular""),ncomp=1)$variance_fraction)",NOT_RUN
+coda_multiblock_pca,multiblock,coda_multiblock_pca-03,3,Project held-out aligned blocks,,"b<-lapply(blocks,function(a)a[1:40,]); f<-coda_multiblock_pca(coda_multiblock(b),ncomp=2); print(head(predict(f,lapply(blocks,function(a)a[41:60,]))))",NOT_RUN
+coda_multiblock_pls,multiblock,coda_multiblock_pls-01,1,Predict yield from two weighted blocks,pls,"if(requireNamespace(""pls"",quietly=TRUE)) print(coda_multiblock_pls(coda_multiblock(blocks),y,ncomp=1)) else message(""Optional dependency unavailable: pls"")",NOT_RUN
+coda_multiblock_pls,multiblock,coda_multiblock_pls-02,2,Use equal rather than equal-inertia weights,pls,"if(requireNamespace(""pls"",quietly=TRUE)) print(coda_multiblock_pls(coda_multiblock(blocks,weighting=""equal""),y,ncomp=2)) else message(""Optional dependency unavailable: pls"")",NOT_RUN
+coda_multiblock_pls,multiblock,coda_multiblock_pls-03,3,Predict held-out aligned blocks,pls,"if(requireNamespace(""pls"",quietly=TRUE)) {f<-coda_multiblock_pls(coda_multiblock(lapply(blocks,function(a)a[1:40,])),y[1:40],ncomp=1); print(predict(f,lapply(blocks,function(a)a[41:60,])))} else message(""Optional dependency unavailable: pls"")",NOT_RUN
+coda_multinomial,regression,coda_multinomial-01,1,Model original category counts by treatment,nnet,"if(requireNamespace(""nnet"",quietly=TRUE)) {f<-coda_multinomial(counts,d,~trt); print(head(predict(f,d)))} else message(""Optional dependency unavailable: nnet"")",NOT_RUN
+coda_multinomial,regression,coda_multinomial-02,2,Model category probabilities across doses,nnet,"if(requireNamespace(""nnet"",quietly=TRUE)) {f<-coda_multinomial(counts,d,~dose,total=100); print(head(predict(f,d)))} else message(""Optional dependency unavailable: nnet"")",NOT_RUN
+coda_multinomial,regression,coda_multinomial-03,3,Retain sampling zeros in count responses,nnet,"if(requireNamespace(""nnet"",quietly=TRUE)) {a<-counts; a[1:5,1]<-0; f<-coda_multinomial(a,d,~1); print(head(predict(f,d)))} else message(""Optional dependency unavailable: nnet"")",NOT_RUN
+coda_multiverse,uncertainty,coda_multiverse-01,1,Compare replacement assumptions without choosing by p value,,"s<-function(x,data,spec)c(total=coda_total_variation(coda_zero_replace(x,spec,""rounded""))); print(coda_multiverse(xz,list(a=.001,b=.005,c=.01),s)$estimates)",NOT_RUN
+coda_multiverse,uncertainty,coda_multiverse-02,2,Compare alternative power geometries using the same distortion metric,,"s<-function(x,data,spec)c(stress=coda_isometry(coda_ilr(x),coda_alpha(x,spec))$stress); print(coda_multiverse(x,list(a=.25,b=.5,c=1),s)$estimates)",NOT_RUN
+coda_multiverse,uncertainty,coda_multiverse-03,3,Compare candidate models on a fixed held-out set,,"s<-function(x,data,spec){f<-coda_lasso(x[1:40,],data$y[1:40],lambda=spec); c(mse=mean((predict(f,x[41:60,])-data$y[41:60])^2))}; print(coda_multiverse(x,list(a=.05,b=.1,c=.2),s,data=data.frame(y=y))$estimates)",NOT_RUN
+coda_nested_cv,learning,coda_nested_cv-01,1,Compare continuous ridge and logcontrast,,"print(coda_nested_cv(x,y,candidates,outer_k=3,inner_k=3,refit=FALSE)$metrics)",NOT_RUN
+coda_nested_cv,learning,coda_nested_cv-02,2,Estimate generalization to new groups,,"print(coda_nested_cv(x,y,candidates,group=d$block,outer_k=3,inner_k=3,refit=FALSE)$metrics)",NOT_RUN
+coda_nested_cv,learning,coda_nested_cv-03,3,Tune binary ridge with nested folds,,"print(coda_nested_cv(x,binary,bincandidates,family=""binomial"",outer_k=3,inner_k=3,refit=FALSE)$metrics)",NOT_RUN
+coda_network,omics,coda_network-01,1,Inspect CLR proportionality associations,,"print(coda_network(x4,""rho"",threshold=.5)$edges)",NOT_RUN
+coda_network,omics,coda_network-02,2,Use small logratio variance as an edge criterion,,"print(coda_network(x4,""variation"",threshold=1)$edges)",NOT_RUN
+coda_network,omics,coda_network-03,3,Find an exact ratio association in constructed data,,"a<-cbind(A=x[,1],B=2*x[,1],C=x[,3]); print(coda_network(a,""variation"",threshold=.01)$edges)",NOT_RUN
+coda_omics,omics,coda_omics-01,1,Retain sequencing counts and metadata,,"print(coda_omics(counts,metadata=d,type=""counts""))",NOT_RUN
+coda_omics,omics,coda_omics-02,2,Store continuous intensity profiles,,"print(coda_omics(x4,metadata=d,type=""intensity""))",NOT_RUN
+coda_omics,omics,coda_omics-03,3,Audit the impact of sampling zeros without replacement,,"a<-counts; a[1:5,1]<-0; print(coda_omics(a,type=""counts""))",NOT_RUN
+coda_omics_filter,omics,coda_omics_filter-01,1,Screen intensity profiles by abundance,,"print(coda_omics_filter(coda_omics(x4,type=""intensity""),min_mean=.1))",NOT_RUN
+coda_omics_filter,omics,coda_omics_filter-02,2,Screen counts by prevalence and maximum size,,"print(coda_omics_filter(coda_omics(counts),min_prevalence=.9,max_parts=2))",NOT_RUN
+coda_omics_filter,omics,coda_omics_filter-03,3,Declare sampling-zero replacement when filtering,,"a<-counts; a[1:5,1]<-0; print(coda_omics_filter(coda_omics(a),delta=.001,mechanism=""sampling""))",NOT_RUN
+coda_optimize,complete-mixtures,coda_optimize-01,1,Maximize predicted response on a finite lattice,,"f<-coda_mixture_regression(mix,mix_y); print(coda_optimize(f,mix,""max""))",NOT_RUN
+coda_optimize,complete-mixtures,coda_optimize-02,2,Minimize predicted response,,"f<-coda_mixture_regression(mix,mix_y); print(coda_optimize(f,mix,""min""))",NOT_RUN
+coda_optimize,complete-mixtures,coda_optimize-03,3,Maximize under a compositional bound,,"f<-coda_mixture_regression(mix,mix_y); a<-coda_mixture_design(colnames(mix),degree=10,upper=c(.5,1,1)); print(coda_optimize(f,a,""max""))",NOT_RUN
+coda_outliers,distributions,coda_outliers-01,1,Flag unusual relative profiles without deleting them,,print(which(coda_outliers(x)$flag)),NOT_RUN
+coda_outliers,distributions,coda_outliers-02,2,Evaluate a deliberately unusual synthetic profile,,"a<-rbind(x,c(A=1000,B=1,C=1)); print(which(coda_outliers(a,probability=.99)$flag))",NOT_RUN
+coda_outliers,distributions,coda_outliers-03,3,Use optional MCD location and scatter,MASS,"if(requireNamespace(""MASS"",quietly=TRUE)) print(which(coda_outliers(x,method=""mcd"")$flag)) else message(""Optional dependency unavailable: MASS"")",NOT_RUN
+coda_parametric_bootstrap,bootstrap,coda_parametric_bootstrap-01,1,Resample a fitted logistic-normal distribution,,"print(coda_parametric_bootstrap(coda_logistic_normal(x),x,B=30,seed=12)$estimate)",NOT_RUN
+coda_parametric_bootstrap,bootstrap,coda_parametric_bootstrap-02,2,Resample a fitted Dirichlet distribution,,"print(coda_parametric_bootstrap(coda_dirichlet(gamma_x),gamma_x,B=30,seed=12)$estimate)",NOT_RUN
+coda_parametric_bootstrap,bootstrap,coda_parametric_bootstrap-03,3,Simulate joint responses conditional on fixed covariates,,"print(coda_parametric_bootstrap(coda_logistic_regression(x,d,~trt),B=30,seed=12)$estimate)",NOT_RUN
+coda_pareto,complete-mixtures,coda_pareto-01,1,Maximize yield while minimizing cost,,"print(coda_pareto(cbind(yield=mix_y,cost=drop(mix%*%c(6,3,1))),c(""max"",""min"")))",NOT_RUN
+coda_pareto,complete-mixtures,coda_pareto-02,2,Maximize two competing synthetic goals,,"print(coda_pareto(cbind(mix[,1],mix[,2]),c(""max"",""max"")))",NOT_RUN
+coda_pareto,complete-mixtures,coda_pareto-03,3,Retain ties when minimizing two objectives,,"print(coda_pareto(rbind(c(1,2),c(1,2),c(2,3),c(2,1)),c(""min"",""min"")))",NOT_RUN
+coda_pca,ordination,coda_pca-01,1,Summarize compositional variability in soil,,print(coda_pca(x)$variance_fraction),NOT_RUN
+coda_pca,ordination,coda_pca-02,2,Retain one axis in a four-part profile,,"print(head(coda_pca(x4,ncomp=1)$scores))",NOT_RUN
+coda_pca,ordination,coda_pca-03,3,Project held-out samples using frozen axes,,"f<-coda_pca(x[1:40,]); print(head(predict(f,x[41:60,])))",NOT_RUN
+coda_pcoa,ordination,coda_pcoa-01,1,Ordinate soil profiles from Aitchison distances,,print(head(coda_pcoa(x)$points)),NOT_RUN
+coda_pcoa,ordination,coda_pcoa-02,2,Retain two axes of four-part data,,"print(coda_pcoa(x4,ncomp=2)$variance_fraction)",NOT_RUN
+coda_pcoa,ordination,coda_pcoa-03,3,Inspect the one-dimensional two-part geometry,,"print(head(coda_pcoa(two,ncomp=1)$points))",NOT_RUN
+coda_permanova,multivariate-models,coda_permanova-01,1,Test independent group differences in distances,vegan,"if(requireNamespace(""vegan"",quietly=TRUE)) print(coda_permanova(x,d$trt,permutations=49,seed=12)) else message(""Optional dependency unavailable: vegan"")",NOT_RUN
+coda_permanova,multivariate-models,coda_permanova-02,2,Respect complete-block exchangeability,vegan,"if(requireNamespace(""vegan"",quietly=TRUE)) print(coda_permanova(x,d$trt,block=d$block,permutations=49,seed=12)) else message(""Optional dependency unavailable: vegan"")",NOT_RUN
+coda_permanova,multivariate-models,coda_permanova-03,3,Use a two-part independent example,vegan,"if(requireNamespace(""vegan"",quietly=TRUE)) print(coda_permanova(two,rep(c(""a"",""b""),each=3),permutations=19,seed=12)) else message(""Optional dependency unavailable: vegan"")",NOT_RUN
+coda_perturb,geometry,coda_perturb-01,1,Simulate a doubling of part A relative to the rest,,"print(head(coda_perturb(x, c(A=2,B=1,C=1))))",NOT_RUN
+coda_perturb,geometry,coda_perturb-02,2,Apply a common inverse perturbation,,"print(head(coda_perturb(x, c(A=.5,B=1,C=1), total=100)))",NOT_RUN
+coda_perturb,geometry,coda_perturb-03,3,Verify the neutral composition,,"stopifnot(isTRUE(all.equal(coda_perturb(x,c(A=1,B=1,C=1)),coda_close(x))))",NOT_RUN
+coda_plr,transformations,coda_plr-01,1,Inspect pairwise ratios among three parts,,print(head(coda_plr(x))),NOT_RUN
+coda_plr,transformations,coda_plr-02,2,Use one independent ratio in a two-part example,,print(coda_plr(two)),NOT_RUN
+coda_plr,transformations,coda_plr-03,3,Show redundancy as dimension increases,,print(dim(coda_plr(x4))),NOT_RUN
+coda_pls,multivariate-models,coda_pls-01,1,Fit one supervised latent component,pls,"if(requireNamespace(""pls"",quietly=TRUE)) print(coda_pls(x,y,ncomp=1)) else message(""Optional dependency unavailable: pls"")",NOT_RUN
+coda_pls,multivariate-models,coda_pls-02,2,Fit two components in four-part data,pls,"if(requireNamespace(""pls"",quietly=TRUE)) print(coda_pls(x4,y,ncomp=2)) else message(""Optional dependency unavailable: pls"")",NOT_RUN
+coda_pls,multivariate-models,coda_pls-03,3,Predict held-out continuous responses,pls,"if(requireNamespace(""pls"",quietly=TRUE)) {f<-coda_pls(x[1:40,],y[1:40],ncomp=1); print(predict(f,x[41:60,]))} else message(""Optional dependency unavailable: pls"")",NOT_RUN
+coda_posterior,bayesian,coda_posterior-01,1,Summarize direct conjugate draws,,"print(coda_posterior(coda_bayes(x,draws=40,chains=2,seed=12))$summary)",NOT_RUN
+coda_posterior,bayesian,coda_posterior-02,2,Keep coefficient draws for further calculations,,"f<-coda_bayes_regression(x,d,~dose,draws=40,chains=2,seed=12); str(coda_posterior(f,keep_draws=TRUE),max.level=1)",NOT_RUN
+coda_posterior,bayesian,coda_posterior-03,3,Summarize a hierarchical model at a different credibility level,,"f<-coda_bayes_mixed(xb,d,""block"",~trt,draws=40,chains=2,warmup=50,seed=12); print(coda_posterior(f,level=.9)$summary)",NOT_RUN
+coda_posterior_predict,bayesian,coda_posterior_predict-01,1,Return conditional centers on the simplex,,"f<-coda_bayes_regression(x,d,~trt,draws=40,chains=2,seed=12); print(dim(coda_posterior_predict(f,d[1:3,],type=""center"")))",NOT_RUN
+coda_posterior_predict,bayesian,coda_posterior_predict-02,2,Include future residual variability,,"f<-coda_bayes(x,draws=40,chains=2,seed=12); print(coda_uncertainty(coda_posterior_predict(f,type=""predictive"",seed=12)))",NOT_RUN
+coda_posterior_predict,bayesian,coda_posterior_predict-03,3,Keep ILR centers for a linear contrast,,"f<-coda_bayes_regression(x,d,~dose,draws=40,chains=2,seed=12); print(dim(coda_posterior_predict(f,data.frame(dose=c(.2,.8)),type=""ilr_center"")))",NOT_RUN
+coda_power,geometry,coda_power-01,1,Shrink relative contrasts toward the center of the simplex,,"print(head(coda_power(x,.5)))",NOT_RUN
+coda_power,geometry,coda_power-02,2,Reverse relative contrasts,,"print(head(coda_power(x,-1)))",NOT_RUN
+coda_power,geometry,coda_power-03,3,Check the zero-power identity composition,,"print(coda_power(two,0))",NOT_RUN
+coda_predict,regression,coda_predict-01,1,Predict new scalar responses,,"print(coda_predict(coda_lm(x,y),x[1:4,]))",NOT_RUN
+coda_predict,regression,coda_predict-02,2,Predict adjusted composition centers,,"print(coda_predict(coda_logistic_regression(x,d,~dose),data.frame(dose=c(.2,.8))))",NOT_RUN
+coda_predict,regression,coda_predict-03,3,Predict probabilities from binary GLM,,"print(coda_predict(coda_glm(x,binary),x[1:4,]))",NOT_RUN
+coda_prior_sensitivity,bayesian,coda_prior_sensitivity-01,1,Contrast two intercept prior scales,,"print(coda_prior_sensitivity(x,priors=list(wide=list(),tight=list(V0=matrix(.5,1,1))),draws=40,chains=2,seed=12)$summaries)",NOT_RUN
+coda_prior_sensitivity,bayesian,coda_prior_sensitivity-02,2,Contrast prior scales for a slope model,,"print(coda_prior_sensitivity(x,d,~dose,priors=list(wide=list(V0=diag(10,2)),tight=list(V0=diag(1,2))),draws=40,chains=2,seed=12)$summaries)",NOT_RUN
+coda_prior_sensitivity,bayesian,coda_prior_sensitivity-03,3,Compare intercept prior scales in hierarchical regression,,"print(coda_prior_sensitivity(xb,d,~1,group=""block"",priors=list(wide=list(),tight=list(V0=matrix(.5,1,1))),draws=40,chains=2,warmup=50,seed=12)$summaries)",NOT_RUN
+coda_probability_relevance,uncertainty,coda_probability_relevance-01,1,Compare paired simulated profiles,,"print(coda_probability_relevance(x,coda_perturb(x,c(A=2,B=1,C=1)),.3,source=""simulation"")$table)",NOT_RUN
+coda_probability_relevance,uncertainty,coda_probability_relevance-02,2,Compare paired conjugate posterior centers,,"f<-coda_bayes_regression(x,d,~trt,draws=40,chains=2,seed=12); p<-coda_posterior_predict(f,d[1:2,]); a<-matrix(p[,1,],ncol=3,dimnames=list(NULL,colnames(x))); b<-matrix(p[,2,],ncol=3,dimnames=list(NULL,colnames(x))); print(coda_probability_relevance(a,b,.3,source=""posterior"",iid=TRUE)$table)",NOT_RUN
+coda_probability_relevance,uncertainty,coda_probability_relevance-03,3,Distinguish bootstrap exceedance from posterior probability,,"b<-coda_bootstrap(x,statistic=function(x,data,index)setNames(as.numeric(coda_center(x)),colnames(x)),B=30,seed=12); ref<-matrix(rep(coda_center(x),each=nrow(b$draws)),ncol=3,dimnames=list(NULL,colnames(x))); print(coda_probability_relevance(b$draws,ref,.2,source=""bootstrap"")$table)",NOT_RUN
+coda_procrustes,comparison,coda_procrustes-01,1,Compare equivalent CLR and ILR configurations,,"print(coda_procrustes(coda_clr(x),coda_ilr(x)))",NOT_RUN
+coda_procrustes,comparison,coda_procrustes-02,2,Assess uniform scale change,,"print(coda_procrustes(coda_ilr(x),2*coda_ilr(x)))",NOT_RUN
+coda_procrustes,comparison,coda_procrustes-03,3,Compare ALR geometry with ILR,,"print(coda_procrustes(coda_ilr(x),coda_alr(x,""C"")))",NOT_RUN
+coda_proportionality,multivariate-models,coda_proportionality-01,1,Inspect CLR rho,,"print(coda_proportionality(x,""rho""))",NOT_RUN
+coda_proportionality,multivariate-models,coda_proportionality-02,2,Inspect logratio variance instead,,"print(coda_proportionality(x,""variation""))",NOT_RUN
+coda_proportionality,multivariate-models,coda_proportionality-03,3,Check a pair with exact constant ratio,,"a<-cbind(A=x[,1],B=2*x[,1],C=x[,3]); print(coda_proportionality(a,""variation""))",NOT_RUN
+coda_random_forest,learning,coda_random_forest-01,1,Fit continuous forest with fixed training observations,ranger,"if(requireNamespace(""ranger"",quietly=TRUE)) {f<-coda_random_forest(x[1:40,],y[1:40],params=list(num.trees=100)); print(predict(f,x[41:60,]))} else message(""Optional dependency unavailable: ranger"")",NOT_RUN
+coda_random_forest,learning,coda_random_forest-02,2,Fit binary probabilities,ranger,"if(requireNamespace(""ranger"",quietly=TRUE)) {f<-coda_random_forest(x,binary,family=""binomial"",params=list(num.trees=100)); print(head(predict(f,x)))} else message(""Optional dependency unavailable: ranger"")",NOT_RUN
+coda_random_forest,learning,coda_random_forest-03,3,Use declared zero-compatible alpha geometry,ranger,"if(requireNamespace(""ranger"",quietly=TRUE)) {f<-coda_random_forest(xz,y,transform=""alpha"",params=list(num.trees=100)); print(head(predict(f,xz)))} else message(""Optional dependency unavailable: ranger"")",NOT_RUN
+coda_relevance,inference,coda_relevance-01,1,Compare treatment centers to a prespecified margin,,"print(coda_relevance(coda_center(x[d$trt==""a"",]),coda_center(x[d$trt==""b"",]),.3))",NOT_RUN
+coda_relevance,inference,coda_relevance-02,2,Examine paired profiles,,"print(coda_relevance(x[1:3,],x[4:6,],.5))",NOT_RUN
+coda_relevance,inference,coda_relevance-03,3,Use proportional profiles as a negative control,,"print(coda_relevance(x,2*x,.2))",NOT_RUN
+coda_report,reporting,coda_report-01,1,Write a self-contained HTML audit report,,"f<-tempfile(fileext="".html""); coda_report(list(Audit=coda_audit(x)),f); print(file.exists(f)); unlink(f)",NOT_RUN
+coda_report,reporting,coda_report-02,2,Write a portable Markdown report,,"f<-tempfile(fileext="".md""); coda_report(list(Center=coda_center(x)),f,format=""md""); print(head(readLines(f))); unlink(f)",NOT_RUN
+coda_report,reporting,coda_report-03,3,Record diagnostics and session provenance,,"f<-tempfile(fileext="".html""); coda_report(list(Diagnostics=coda_model_diagnostics(coda_lm(x,y))),f,include_session=TRUE); print(file.info(f)$size); unlink(f)",NOT_RUN
+coda_residuals,inference,coda_residuals-01,1,Inspect scalar regression residuals,,"print(head(coda_residuals(coda_lm(x,y))))",NOT_RUN
+coda_residuals,inference,coda_residuals-02,2,Inspect joint ILR residuals,,"print(head(coda_residuals(coda_logistic_regression(x,d,~trt))))",NOT_RUN
+coda_residuals,inference,coda_residuals-03,3,Inspect normalized mixed-model residuals,nlme,"if(requireNamespace(""nlme"",quietly=TRUE)) print(head(coda_residuals(coda_mixed(xb,d,~trt,~1|block)))) else message(""Optional dependency unavailable: nlme"")",NOT_RUN
+coda_robust_pca,ordination,coda_robust_pca-01,1,Use MCD scatter for positive profiles,MASS,"if(requireNamespace(""MASS"",quietly=TRUE)) print(coda_robust_pca(x,seed=12)$variance_fraction) else message(""Optional dependency unavailable: MASS"")",NOT_RUN
+coda_robust_pca,ordination,coda_robust_pca-02,2,Assess a synthetic outlying observation,MASS,"if(requireNamespace(""MASS"",quietly=TRUE)) print(coda_robust_pca(rbind(x,c(A=1000,B=1,C=1)),seed=12)$variance_fraction) else message(""Optional dependency unavailable: MASS"")",NOT_RUN
+coda_robust_pca,ordination,coda_robust_pca-03,3,Retain one axis and increase MCD subset fraction,MASS,"if(requireNamespace(""MASS"",quietly=TRUE)) print(coda_robust_pca(x4,ncomp=1,alpha=.85,seed=12)$scores[1:4,]) else message(""Optional dependency unavailable: MASS"")",NOT_RUN
+coda_sbp,bases,coda_sbp-01,1,Build a balance contrasting A and B against C,,print(coda_sbp(sbp)),NOT_RUN
+coda_sbp,bases,coda_sbp-02,2,Build an alternative first partition,,"p <- cbind(first=c(1,-1,-1),second=c(0,1,-1)); rownames(p)<-colnames(x); print(coda_sbp(p))",NOT_RUN
+coda_sbp,bases,coda_sbp-03,3,Verify a balanced four-part partition,,"p <- cbind(first=c(1,1,-1,-1),second=c(1,-1,0,0),third=c(0,0,1,-1)); rownames(p)<-colnames(x4); print(crossprod(coda_sbp(p)))",NOT_RUN
+coda_select_alr,comparison,coda_select_alr-01,1,Rank references for soil profiles,,print(coda_select_alr(x)$ranking),NOT_RUN
+coda_select_alr,comparison,coda_select_alr-02,2,Rank references for four-component profiles,,print(coda_select_alr(x4)$ranking),NOT_RUN
+coda_select_alr,comparison,coda_select_alr-03,3,Assess stability under row rescaling,,print(coda_select_alr(x*seq_len(nrow(x)))$ranking),NOT_RUN
+coda_select_balances,selection,coda_select_balances-01,1,Compare prespecified ratios using independent folds,,"print(coda_select_balances(x,y,balances,k=3)$ranking)",NOT_RUN
+coda_select_balances,selection,coda_select_balances-02,2,Preserve complete groups during selection,,"print(coda_select_balances(x,y,balances,k=3,group=d$block)$ranking)",NOT_RUN
+coda_select_balances,selection,coda_select_balances-03,3,Penalize larger balances and a prespecified scientific constraint,,"print(coda_select_balances(x,y,balances,k=3,complexity=.1,penalties=c(0,.1,.2))$ranking)",NOT_RUN
+coda_select_parts,selection,coda_select_parts-01,1,Screen low-prevalence components,,"print(coda_select_parts(xz,min_prevalence=.98)$table)",NOT_RUN
+coda_select_parts,selection,coda_select_parts-02,2,Rank four-part profiles and retain three,,"print(coda_select_parts(x4,max_parts=3)$table)",NOT_RUN
+coda_select_parts,selection,coda_select_parts-03,3,Apply relative abundance screening,,"print(coda_select_parts(x4,min_mean=.1)$table)",NOT_RUN
+coda_sensitivity,uncertainty,coda_sensitivity-01,1,Assess rounded-zero replacement effects on dispersion,,"s<-function(x,data,spec)c(total=coda_total_variation(coda_zero_replace(x,spec,""rounded""))); print(coda_sensitivity(xz,list(low=.001,high=.01),s)$change)",NOT_RUN
+coda_sensitivity,uncertainty,coda_sensitivity-02,2,Compare equivalent bases using a common estimand,,"s<-function(x,data,spec)c(total=sum(diag(cov(coda_ilr(x,spec))))); print(coda_sensitivity(x,list(default=coda_basis(colnames(x)),balance=coda_sbp(sbp)),s)$change)",NOT_RUN
+coda_sensitivity,uncertainty,coda_sensitivity-03,3,Evaluate reference-dependent ALR coordinate magnitude,,"s<-function(x,data,spec)c(stress=coda_isometry(coda_ilr(x),coda_alr(x,spec))$stress); print(coda_sensitivity(x,list(A=""A"",C=""C""),s)$estimates)",NOT_RUN
+coda_simulate,distributions,coda_simulate-01,1,Generate new logistic-normal soil profiles,,"print(coda_simulate(coda_logistic_normal(x),5))",NOT_RUN
+coda_simulate,distributions,coda_simulate-02,2,Generate Dirichlet percentages,,"print(coda_simulate(coda_dirichlet(gamma_x),5,total=100))",NOT_RUN
+coda_simulate,distributions,coda_simulate-03,3,Check closure of simulated two-part profiles,,"print(rowSums(coda_simulate(coda_logistic_normal(two),10)))",NOT_RUN
+coda_size_shape,complete-mixtures,coda_size_shape-01,1,Separate geometric size from relative morphology,,print(head(coda_size_shape(x)$size)),NOT_RUN
+coda_size_shape,complete-mixtures,coda_size_shape-02,2,Analyze real Iris linear measurements,,"a<-as.matrix(datasets::iris[,1:4]); print(head(coda_size_shape(a)$size))",NOT_RUN
+coda_size_shape,complete-mixtures,coda_size_shape-03,3,Check size changes while shape remains invariant,,a<-coda_size_shape(x); b<-coda_size_shape(2*x); print(b$size/a$size),NOT_RUN
+coda_sparse_pca,ordination,coda_sparse_pca-01,1,Fit a single sparse balance-space component,elasticnet,"if(requireNamespace(""elasticnet"",quietly=TRUE)) print(coda_sparse_pca(x4,ncomp=1,nonzero=1)) else message(""Optional dependency unavailable: elasticnet"")",NOT_RUN
+coda_sparse_pca,ordination,coda_sparse_pca-02,2,Allow two active ILR coordinates,elasticnet,"if(requireNamespace(""elasticnet"",quietly=TRUE)) print(coda_sparse_pca(x4,ncomp=1,nonzero=2)) else message(""Optional dependency unavailable: elasticnet"")",NOT_RUN
+coda_sparse_pca,ordination,coda_sparse_pca-03,3,Compare basis-dependent sparsity,elasticnet,"if(requireNamespace(""elasticnet"",quietly=TRUE)) print(coda_sparse_pca(x,ncomp=1,nonzero=1,basis=coda_sbp(sbp))) else message(""Optional dependency unavailable: elasticnet"")",NOT_RUN
+coda_spatial_cv,spatial,coda_spatial_cv-01,1,Hold out contiguous groups of locations,,"print(coda_spatial_cv(xt,xy,rep(1:4,each=8),range=5)$rmse)",NOT_RUN
+coda_spatial_cv,spatial,coda_spatial_cv-02,2,Assess a different assumed spatial range,,"print(coda_spatial_cv(xt,xy,rep(1:4,each=8),range=15)$rmse)",NOT_RUN
+coda_spatial_cv,spatial,coda_spatial_cv-03,3,Compare interleaved holdouts to contiguous groups descriptively,,"print(coda_spatial_cv(xt,xy,rep(1:4,8),range=5)$rmse)",NOT_RUN
+coda_spatial_simulate,spatial,coda_spatial_simulate-01,1,Simulate latent profiles jointly at new sites,,"f<-coda_kriging(xt,xy,range=5); print(dim(coda_spatial_simulate(f,newxy,B=30,seed=12)))",NOT_RUN
+coda_spatial_simulate,spatial,coda_spatial_simulate-02,2,Simulate new observations including nugget,,"f<-coda_kriging(xt,xy,range=5,nugget=.2); a<-coda_spatial_simulate(f,newxy,B=30,target=""observation"",seed=12); print(apply(a,c(2,3),sd))",NOT_RUN
+coda_spatial_simulate,spatial,coda_spatial_simulate-03,3,Check closure for percent-scale spatial draws,,"f<-coda_kriging(xt,xy,range=5,total=100); a<-coda_spatial_simulate(f,newxy,B=20,seed=12); print(range(apply(a,c(1,2),sum)))",NOT_RUN
+coda_stability_selection,selection,coda_stability_selection-01,1,Estimate selection frequencies from independent rows,,"print(coda_stability_selection(x4,y,B=20,seed=12))",NOT_RUN
+coda_stability_selection,selection,coda_stability_selection-02,2,Subsample independent groups,,"print(coda_stability_selection(x4,y,B=20,group=d$block,seed=12))",NOT_RUN
+coda_stability_selection,selection,coda_stability_selection-03,3,Compare a stronger regularization scenario,,"print(coda_stability_selection(x4,y,lambda=.3,alpha=.5,B=20,seed=12))",NOT_RUN
+coda_subcomposition,geometry,coda_subcomposition-01,1,Focus on two soil fractions and reclose,,"print(head(coda_subcomposition(x,c(""A"",""C""),100)))",NOT_RUN
+coda_subcomposition,geometry,coda_subcomposition-02,2,Choose three parts of a four-part profile,,"print(head(coda_subcomposition(x4,c(""A"",""B"",""D""))))",NOT_RUN
+coda_subcomposition,geometry,coda_subcomposition-03,3,Check the retained ratio before and after closure,,"s <- coda_subcomposition(x,c(""A"",""B"")); print(max(abs(log(s[,1]/s[,2])-log(x[,1]/x[,2]))))",NOT_RUN
+coda_svm,learning,coda_svm-01,1,Fit continuous nonlinear prediction,e1071,"if(requireNamespace(""e1071"",quietly=TRUE)) {f<-coda_svm(x,y); print(head(predict(f,x)))} else message(""Optional dependency unavailable: e1071"")",NOT_RUN
+coda_svm,learning,coda_svm-02,2,Fit binary probability prediction,e1071,"if(requireNamespace(""e1071"",quietly=TRUE)) {f<-coda_svm(x,binary,family=""binomial""); print(head(predict(f,x)))} else message(""Optional dependency unavailable: e1071"")",NOT_RUN
+coda_svm,learning,coda_svm-03,3,Compare a linear kernel in CLR coordinates,e1071,"if(requireNamespace(""e1071"",quietly=TRUE)) {f<-coda_svm(x4,y,transform=""clr"",params=list(kernel=""linear"")); print(head(predict(f,x4)))} else message(""Optional dependency unavailable: e1071"")",NOT_RUN
+coda_temporal_cv,temporal,coda_temporal_cv-01,1,Evaluate one-step prospective prediction,,"ts1 <- coda_ts(xt, 1:32); print(coda_temporal_cv(ts1,initial=20,h=1,lambda=1)$rmse)",NOT_RUN
+coda_temporal_cv,temporal,coda_temporal_cv-02,2,Evaluate performance by multi-step horizon,,"ts1 <- coda_ts(xt, 1:32); print(coda_temporal_cv(ts1,initial=20,h=3,lambda=1)$rmse)",NOT_RUN
+coda_temporal_cv,temporal,coda_temporal_cv-03,3,Evaluate a second-order model using spaced origins,,"ts1 <- coda_ts(xt, 1:32); print(coda_temporal_cv(ts1,initial=20,h=2,step=2,lag=2,lambda=1)$rmse)",NOT_RUN
+coda_ternary,visualization,coda_ternary-01,1,Plot positive soil samples,,"coda_ternary(x, main=""Soil profiles"")",NOT_RUN
+coda_ternary,visualization,coda_ternary-02,2,Display zero-containing boundary profiles,,"coda_ternary(xz, main=""Boundary observations"")",NOT_RUN
+coda_ternary,visualization,coda_ternary-03,3,Distinguish treatments visually,,"coda_ternary(x,col=as.integer(d$trt)+1,main=""Treatment labels"")",NOT_RUN
+coda_total_relative,complete-mixtures,coda_total_relative-01,1,Retain observed row totals and relative shares,,print(head(coda_total_relative(x)$absolute)),NOT_RUN
+coda_total_relative,complete-mixtures,coda_total_relative-02,2,Use an independently measured physical total,,"print(head(coda_total_relative(x,measured_total=rep(100,nrow(x)))$absolute))",NOT_RUN
+coda_total_relative,complete-mixtures,coda_total_relative-03,3,Contrast equal shares at different absolute mass,,"print(coda_total_relative(rbind(c(A=2,B=3,C=5),c(A=4,B=6,C=10))))",NOT_RUN
+coda_total_variation,geometry,coda_total_variation-01,1,Quantify overall relative dispersion,,print(coda_total_variation(x)),NOT_RUN
+coda_total_variation,geometry,coda_total_variation-02,2,Compare two treatment groups on the same parts,,"print(sapply(split(seq_len(nrow(x)), d$trt), function(i) coda_total_variation(x[i, ])))",NOT_RUN
+coda_total_variation,geometry,coda_total_variation-03,3,Verify equivalence to trace of CLR covariance,,"print(c(total=coda_total_variation(x4), trace=sum(diag(cov(coda_clr(x4))))))",NOT_RUN
+coda_transform,transformations,coda_transform-01,1,Freeze an ILR representation,,"print(head(coda_transform(x,""ilr"")$coordinates))",NOT_RUN
+coda_transform,transformations,coda_transform-02,2,Freeze an ALR denominator,,"print(head(coda_transform(x,""alr"",denominator=""C"")$coordinates))",NOT_RUN
+coda_transform,transformations,coda_transform-03,3,Fit a zero-compatible positive alpha transformation,,"print(head(coda_transform(xz,""alpha"",power=.5)$coordinates))",NOT_RUN
+coda_transform_apply,transformations,coda_transform_apply-01,1,Apply frozen ILR to held-out profiles,,"t <- coda_transform(x[1:40,]); print(head(coda_transform_apply(t,x[41:60,])))",NOT_RUN
+coda_transform_apply,transformations,coda_transform_apply-02,2,Keep a training ALR reference fixed,,"t <- coda_transform(x[1:40,],""alr"",denominator=""B""); print(head(coda_transform_apply(t,x[41:60,])))",NOT_RUN
+coda_transform_apply,transformations,coda_transform_apply-03,3,Reuse training ChiPower masses on new observations,,"t <- coda_transform(x[1:40,],""chipower"",power=.5); print(head(coda_transform_apply(t,x[41:60,])))",NOT_RUN
+coda_transform_benchmark,comparison,coda_transform_benchmark-01,1,Compare positive logratio and power geometries,,print(coda_transform_benchmark(x)$ranking),NOT_RUN
+coda_transform_benchmark,comparison,coda_transform_benchmark-02,2,Compare alpha powers under a frozen reference,,"print(coda_transform_benchmark(x,methods=c(""alpha"",""ilr""),powers=c(.1,.5,1))$ranking)",NOT_RUN
+coda_transform_benchmark,comparison,coda_transform_benchmark-03,3,Use a declared replacement reference for boundary input,,"p<-coda_zero_replace(xz,.005,""rounded""); print(coda_transform_benchmark(xz,methods=c(""alpha"",""chipower"",""ilr""),reference=p)$ranking)",NOT_RUN
+coda_ts,temporal,coda_ts-01,1,Represent regularly spaced daily allocations,,"print(coda_ts(xt,1:32)$step)",NOT_RUN
+coda_ts,temporal,coda_ts-02,2,Represent weekly indices with a fixed step,,"print(coda_ts(xt,seq(0,by=7,length.out=32),total=100)$step)",NOT_RUN
+coda_ts,temporal,coda_ts-03,3,Represent a series in a custom balance basis,,"print(head(coda_ts(xt,1:32,basis=coda_sbp(sbp))$z))",NOT_RUN
+coda_uncertainty,uncertainty,coda_uncertainty-01,1,Summarize simulated quantities,,"print(coda_uncertainty(cbind(logratio=log(x[,1]/x[,2]),mass=y)))",NOT_RUN
+coda_uncertainty,uncertainty,coda_uncertainty-02,2,Summarize a bootstrap object as confidence intervals,,"print(coda_uncertainty(coda_bootstrap(x,B=30,seed=12)))",NOT_RUN
+coda_uncertainty,uncertainty,coda_uncertainty-03,3,Summarize posterior draws as credibility intervals,,"print(coda_uncertainty(coda_bayes(x,draws=40,chains=2,seed=12)))",NOT_RUN
+coda_uncertainty_propagate,uncertainty,coda_uncertainty_propagate-01,1,Propagate uncertain positive measurements to a ratio,,"print(coda_uncertainty_propagate(function()exp(rnorm(3)),function(a)c(ratio=log(a[1]/a[2])),B=50,seed=12)$summary)",NOT_RUN
+coda_uncertainty_propagate,uncertainty,coda_uncertainty_propagate-02,2,Propagate a shared measurement factor to a composition,,"g<-function(){s<-exp(rnorm(1)); setNames(s*c(2,3,5),c(""A"",""B"",""C""))}; print(coda_uncertainty_propagate(g,function(a)c(A=coda_close(a)[1,1]),B=50,seed=12)$summary)",NOT_RUN
+coda_uncertainty_propagate,uncertainty,coda_uncertainty_propagate-03,3,Propagate uncertainty in a rounded-zero replacement amount,,"g<-function()runif(1,.001,.01); print(coda_uncertainty_propagate(g,function(a)c(dispersion=coda_total_variation(coda_zero_replace(xz,a,""rounded""))),B=50,seed=12)$summary)",NOT_RUN
+coda_variation,geometry,coda_variation-01,1,Identify comparatively stable ratios,,print(coda_variation(x)),NOT_RUN
+coda_variation,geometry,coda_variation-02,2,Measure the variability of a two-part ratio,,print(coda_variation(two)),NOT_RUN
+coda_variation,geometry,coda_variation-03,3,Check invariance to row-specific mass changes,,"stopifnot(isTRUE(all.equal(coda_variation(x4), coda_variation(x4*seq_len(nrow(x4))))))",NOT_RUN
+coda_variogram,spatial,coda_variogram-01,1,Compute total semivariation in distance bins,,"print(coda_variogram(xt,xy,c(0,5,15,40))$table)",NOT_RUN
+coda_variogram,spatial,coda_variogram-02,2,Inspect cross-variograms in a balance basis,,"print(coda_variogram(xt,xy,c(0,5,15,40),basis=coda_sbp(sbp))$cross_variogram)",NOT_RUN
+coda_variogram,spatial,coda_variogram-03,3,Use wider bins to assess pair support,,"print(coda_variogram(xt,xy,c(0,10,20,40))$table)",NOT_RUN
+coda_wavelet,temporal,coda_wavelet-01,1,Decompose all dyadic Haar scales,,"ts1 <- coda_ts(xt, 1:32); print(coda_wavelet(ts1)$energy)",NOT_RUN
+coda_wavelet,temporal,coda_wavelet-02,2,Retain only two levels,,"ts1 <- coda_ts(xt, 1:32); print(coda_wavelet(ts1,levels=2)$energy)",NOT_RUN
+coda_wavelet,temporal,coda_wavelet-03,3,Check energy conservation and rotation invariance,,"ts1 <- coda_ts(xt, 1:32); a<-coda_wavelet(ts1); b<-coda_wavelet(coda_ts(xt,1:32,basis=coda_sbp(sbp))); print(sum(a$energy)+a$approximation_energy-a$total_energy); print(max(abs(a$energy-b$energy)))",NOT_RUN
+coda_weighted_clr,weights,coda_weighted_clr-01,1,Emphasize B in the geometry,,"print(head(coda_weighted_clr(x,w)))",NOT_RUN
+coda_weighted_clr,weights,coda_weighted_clr-02,2,Use equal weights to recover ordinary CLR,,"print(max(abs(coda_weighted_clr(x,c(A=1,B=1,C=1))-coda_clr(x))))",NOT_RUN
+coda_weighted_clr,weights,coda_weighted_clr-03,3,Check weighted centering for four parts,,"z<-coda_weighted_clr(x4,c(A=1,B=2,C=3,D=4)); print(range(z%*%attr(z,""weights"")))",NOT_RUN
+coda_weighted_ilr,weights,coda_weighted_ilr-01,1,Use a declared unequal weighting,,"print(head(coda_weighted_ilr(x,w)))",NOT_RUN
+coda_weighted_ilr,weights,coda_weighted_ilr-02,2,Compare equal-weight distances to ordinary Aitchison distances,,"print(max(abs(as.matrix(dist(coda_weighted_ilr(x,c(A=1,B=1,C=1))))-as.matrix(coda_dist(x)))))",NOT_RUN
+coda_weighted_ilr,weights,coda_weighted_ilr-03,3,Represent four parts in three weighted coordinates,,"print(dim(coda_weighted_ilr(x4,c(A=1,B=2,C=3,D=4))))",NOT_RUN
+coda_weighted_ilr_inv,weights,coda_weighted_ilr_inv-01,1,Reconstruct from unequal weights,,"print(head(coda_weighted_ilr_inv(coda_weighted_ilr(x,w))))",NOT_RUN
+coda_weighted_ilr_inv,weights,coda_weighted_ilr_inv-02,2,Return equal-weight coordinates to percentages,,"print(head(coda_weighted_ilr_inv(coda_weighted_ilr(x,c(A=1,B=1,C=1)),total=100)))",NOT_RUN
+coda_weighted_ilr_inv,weights,coda_weighted_ilr_inv-03,3,Check round-trip in four parts,,"z<-coda_weighted_ilr(x4,c(A=1,B=2,C=3,D=4)); print(max(abs(coda_weighted_ilr_inv(z)-coda_close(x4))))",NOT_RUN
+coda_xgboost,learning,coda_xgboost-01,1,Fit continuous boosting with fixed iterations,xgboost,"if(requireNamespace(""xgboost"",quietly=TRUE)) {f<-coda_xgboost(x,y,params=list(nrounds=20,max_depth=2)); print(head(predict(f,x)))} else message(""Optional dependency unavailable: xgboost"")",NOT_RUN
+coda_xgboost,learning,coda_xgboost-02,2,Fit binary probabilities with logistic loss,xgboost,"if(requireNamespace(""xgboost"",quietly=TRUE)) {f<-coda_xgboost(x,binary,family=""binomial"",params=list(nrounds=20)); print(head(predict(f,x)))} else message(""Optional dependency unavailable: xgboost"")",NOT_RUN
+coda_xgboost,learning,coda_xgboost-03,3,Predict boundary samples after learning power coordinates,xgboost,"if(requireNamespace(""xgboost"",quietly=TRUE)) {f<-coda_xgboost(xz,y,transform=""alpha"",params=list(nrounds=20)); print(head(predict(f,xz)))} else message(""Optional dependency unavailable: xgboost"")",NOT_RUN
+coda_zero_audit,data,coda_zero_audit-01,1,Confirm the absence of zeros,,print(coda_zero_audit(x)$by_part),NOT_RUN
+coda_zero_audit,data,coda_zero_audit-02,2,Locate individual nondetects,,print(coda_zero_audit(xz)$positions),NOT_RUN
+coda_zero_audit,data,coda_zero_audit-03,3,Retain evidence of replacement,,"print(coda_zero_audit(coda_zero_replace(xz, .005, ""rounded"")))",NOT_RUN
+coda_zero_censored,preprocessing,coda_zero_censored-01,1,Use a known total and a single detection limit,,"print(coda_zero_censored(c(A=2,B=0,C=7),c(A=0,B=1,C=0),10)$composition)",NOT_RUN
+coda_zero_censored,preprocessing,coda_zero_censored-02,2,Compare a lower replacement fraction,,"print(coda_zero_censored(c(A=2,B=0,C=7),c(A=0,B=1,C=0),10,fraction=.3)$composition)",NOT_RUN
+coda_zero_censored,preprocessing,coda_zero_censored-03,3,Use row-specific limits and totals,,"a <- rbind(c(A=2,B=0,C=7),c(A=0,B=5,C=4)); dl <- rbind(c(A=0,B=1,C=0),c(A=1,B=0,C=0)); print(coda_zero_censored(a,dl,c(10,10),total=100)$composition)",NOT_RUN
+coda_zero_replace,preprocessing,coda_zero_replace-01,1,Use a stated rounded-zero mechanism,,"print(head(coda_zero_replace(xz,.005,""rounded"")$composition))",NOT_RUN
+coda_zero_replace,preprocessing,coda_zero_replace-02,2,Use a sampling-zero scenario with smaller replacement,,"print(head(coda_zero_replace(xz,.001,""sampling"")$composition))",NOT_RUN
+coda_zero_replace,preprocessing,coda_zero_replace-03,3,Verify preservation of positive ratios,,"p <- coda_zero_replace(xz,.01,""rounded"",total=100); print(p$composition[1,1]/p$composition[1,3]); print(xz[1,1]/xz[1,3])",NOT_RUN
+coda_zero_sensitivity,preprocessing,coda_zero_sensitivity-01,1,Inspect three rounded-zero replacement magnitudes,,"print(coda_zero_sensitivity(xz,c(.001,.005,.01),""rounded"")$summary)",NOT_RUN
+coda_zero_sensitivity,preprocessing,coda_zero_sensitivity-02,2,Assess sampling-zero replacement,,"print(coda_zero_sensitivity(xz,c(.0001,.001,.005),""sampling"")$summary)",NOT_RUN
+coda_zero_sensitivity,preprocessing,coda_zero_sensitivity-03,3,Check a no-zero control scenario,,"print(coda_zero_sensitivity(x,c(.001,.01),""rounded"")$summary)",NOT_RUN

@@ -1,0 +1,4 @@
+bibentry(bibtype = "Manual",
+  title = "agriCoDA: Compositional Data Analysis for Agricultural and Environmental Sciences",
+  author = person("agriCoDA Development Team (provisional)"),
+  year = "2026", note = "Release candidate 1.0.0; R validation pending; authorship and maintenance metadata pending confirmation")

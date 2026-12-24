@@ -1,0 +1,148 @@
+function_name,module,title,has_usage,has_examples,direct_test_mentions,module_namespaces,structural_status,runtime_status
+coda_allometry,complete-mixtures,Descriptive loglinear size-shape allometry,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_alpha,alternative,Alpha power transformation,true,true,advanced.R;coverage-gaps.R,,export_alias_present,not_run
+coda_alpha_inv,alternative,Inverse alpha transformation,true,true,coverage-gaps.R,,export_alias_present,not_run
+coda_alr,transformations,Additive logratio coordinates,true,true,core.R,utils,export_alias_present,not_run
+coda_alr_inv,transformations,Inverse additive logratio,true,true,core.R,utils,export_alias_present,not_run
+coda_amalgamation,selection,Amalgamate composition parts by summation,true,true,learning.R,stats,export_alias_present,not_run
+coda_anova,experiment,Analysis of variance or deviance for compositional models,true,true,regression.R,nlme;stats,export_alias_present,not_run
+coda_assumption_audit,uncertainty,Audit compositional assumptions,true,true,uncertainty.R,stats,export_alias_present,not_run
+coda_audit,data,Audit compositional input,true,true,advanced.R;core.R,utils,export_alias_present,not_run
+coda_balance,bases,Compute a logratio balance,true,true,core.R,stats,export_alias_present,not_run
+coda_balance_learning,selection,Greedy learning of an interpretable balance,true,true,learning.R,stats,export_alias_present,not_run
+coda_basis,bases,Construct an orthonormal Helmert basis,true,true,core.R;coverage-gaps.R;extensions.R;multivariate.R;regression.R;uncertainty.R,stats,export_alias_present,not_run
+coda_bayes,bayesian,Conjugate Bayesian compositional center model,true,true,uncertainty.R,posterior;stats,export_alias_present,not_run
+coda_bayes_diagnostics,bayesian,Bayesian sampling diagnostics,true,true,uncertainty.R,posterior;stats,export_alias_present,not_run
+coda_bayes_mixed,bayesian,Bayesian multivariate random-intercept model,true,true,uncertainty.R,posterior;stats,export_alias_present,not_run
+coda_bayes_regression,bayesian,Conjugate Bayesian joint logistic-normal regression,true,true,uncertainty.R,posterior;stats,export_alias_present,not_run
+coda_biplot,ordination,Compositional covariance biplot,true,true,multivariate.R,MASS;elasticnet;graphics;stats,export_alias_present,not_run
+coda_block_bootstrap,bootstrap,Circular moving-block bootstrap,true,true,uncertainty.R,stats,export_alias_present,not_run
+coda_bootstrap,bootstrap,Row and stratified compositional bootstrap,true,true,uncertainty.R,stats,export_alias_present,not_run
+coda_bootstrap_ci,bootstrap,Pointwise bootstrap confidence intervals,true,true,uncertainty.R,stats,export_alias_present,not_run
+coda_center,geometry,Aitchison center,true,true,core.R,stats,export_alias_present,not_run
+coda_changepoint,temporal,Descriptive compositional mean-change scan,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_chipower,alternative,Fit a reusable ChiPower transformation,true,true,advanced.R,,export_alias_present,not_run
+coda_chipower_apply,alternative,Apply fitted ChiPower transformation,true,true,advanced.R,,export_alias_present,not_run
+coda_close,data,Close a composition,true,true,advanced.R;core.R;coverage-gaps.R;extensions.R,utils,export_alias_present,not_run
+coda_clr,geometry,Centered logratio coordinates,true,true,advanced.R;core.R;extensions.R;multivariate.R,stats,export_alias_present,not_run
+coda_clr_inv,geometry,Inverse centered logratio,true,true,core.R,stats,export_alias_present,not_run
+coda_cluster,clustering,Clustering in Aitchison geometry,true,true,multivariate.R,cluster;graphics;mclust;stats,export_alias_present,not_run
+coda_cluster_bootstrap,clustering,Bootstrap stability of clusters,true,true,multivariate.R,cluster;graphics;mclust;stats,export_alias_present,not_run
+coda_cluster_stability,clustering,Subsampling stability of clusters,true,true,multivariate.R,cluster;graphics;mclust;stats,export_alias_present,not_run
+coda_clustered_bootstrap,bootstrap,Whole-cluster compositional bootstrap,true,true,uncertainty.R,stats,export_alias_present,not_run
+coda_cokriging,spatial,Collocated separable compositional cokriging,true,true,extensions.R,grDevices;graphics;stats,export_alias_present,not_run
+coda_complete_analysis,complete-mixtures,Hellinger analysis of complete compositions,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_contrasts,inference,Joint compositional contrasts,true,true,regression.R,stats;utils,export_alias_present,not_run
+coda_data,data,Construct a compositional data object,true,true,core.R,utils,export_alias_present,not_run
+coda_density,distributions,Evaluate fitted compositional density,true,true,advanced.R,MASS;base;stats,export_alias_present,not_run
+coda_design,experiment,Specify and validate an agricultural experimental design,true,true,regression.R,nlme;stats,export_alias_present,not_run
+coda_differential,omics,Two-group relative differential logratio tests,true,true,learning.R,stats,export_alias_present,not_run
+coda_dirichlet,distributions,Fit a Dirichlet distribution by maximum likelihood,true,true,advanced.R,MASS;base;stats,export_alias_present,not_run
+coda_dirichlet_regression,regression,Dirichlet regression,true,true,regression.R,DirichletReg;nnet;stats,export_alias_present,not_run
+coda_discriminant,multivariate-models,Discriminant analysis of compositions,true,true,multivariate.R,MASS;graphics;pls;stats;vegan,export_alias_present,not_run
+coda_dispersion,multivariate-models,Multivariate group dispersion,true,true,multivariate.R,MASS;graphics;pls;stats;vegan,export_alias_present,not_run
+coda_dist,geometry,Aitchison distance,true,true,advanced.R;core.R;multivariate.R,stats,export_alias_present,not_run
+coda_dynamic,temporal,Vector autoregression in ILR,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_eda,visualization,Exploratory compositional summaries,true,true,core.R,graphics,export_alias_present,not_run
+coda_effect_size,inference,Aitchison effect size between compositions,true,true,regression.R,stats;utils,export_alias_present,not_run
+coda_elasticnet,selection,Constrained Gaussian elastic net,true,true,learning.R,stats,export_alias_present,not_run
+coda_emmeans,inference,Adjusted compositional centers on an explicit reference grid,true,true,regression.R,stats;utils,export_alias_present,not_run
+coda_equivalence,uncertainty,Scalar and joint ILR equivalence,true,true,release.R;uncertainty.R,stats,export_alias_present,not_run
+coda_experiment,experiment,Fit a model respecting the specified experimental design,true,true,regression.R,nlme;stats,export_alias_present,not_run
+coda_feature_importance,learning,Held-out pivot logratio permutation importance,true,true,learning.R,e1071;ranger;stats;utils;xgboost,export_alias_present,not_run
+coda_forecast,temporal,Joint compositional forecasts,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_glm,regression,Generalized log-contrast regression,true,true,regression.R,DirichletReg;nnet;stats,export_alias_present,not_run
+coda_grouped_cv,learning,Construct independent-group cross-validation folds,true,true,learning.R,e1071;ranger;stats;utils;xgboost,export_alias_present,not_run
+coda_heatmap,multivariate-models,Heatmap of compositional variation or coordinates,true,true,multivariate.R,MASS;graphics;pls;stats;vegan,export_alias_present,not_run
+coda_highdim_benchmark,omics,Compare learning strategies on shared outer folds,true,true,learning.R,stats,export_alias_present,not_run
+coda_ilr,transformations,Isometric logratio coordinates,true,true,advanced.R;core.R;coverage-gaps.R;learning.R;uncertainty.R,utils,export_alias_present,not_run
+coda_ilr_inv,transformations,Inverse isometric logratio,true,true,core.R;coverage-gaps.R;multivariate.R;regression.R;uncertainty.R,utils,export_alias_present,not_run
+coda_impute,preprocessing,Reference logratio imputation of missing parts,true,true,advanced.R,,export_alias_present,not_run
+coda_inverse,transformations,Invert a fitted transformation,true,true,advanced.R;core.R,utils,export_alias_present,not_run
+coda_isometry,comparison,Compare coordinate distance geometry,true,true,advanced.R,stats,export_alias_present,not_run
+coda_joint_analysis,multiblock,Descriptive multiblock RV association,true,true,extensions.R,pls;stats,export_alias_present,not_run
+coda_kriging,spatial,Separable compositional ordinary kriging,true,true,coverage-gaps.R;extensions.R,grDevices;graphics;stats,export_alias_present,not_run
+coda_lasso,selection,Constrained Gaussian LASSO,true,true,coverage-gaps.R,stats,export_alias_present,not_run
+coda_lm,regression,Linear log-contrast regression,true,true,regression.R,DirichletReg;nnet;stats,export_alias_present,not_run
+coda_logcontrast,regression,Log-contrast regression,true,true,coverage-gaps.R,DirichletReg;nnet;stats,export_alias_present,not_run
+coda_logcontrast_penalized,selection,Constrained Gaussian elastic-net logcontrast,true,true,coverage-gaps.R,stats,export_alias_present,not_run
+coda_logistic_normal,distributions,Fit a logistic-normal composition distribution,true,true,advanced.R;uncertainty.R,MASS;base;stats,export_alias_present,not_run
+coda_logistic_regression,regression,Joint logistic-normal linear regression,true,true,regression.R;uncertainty.R,DirichletReg;nnet;stats,export_alias_present,not_run
+coda_manova,experiment,Joint tests for multivariate linear models,true,true,regression.R,nlme;stats,export_alias_present,not_run
+coda_map,spatial,Plot spatial compositional predictions,true,true,coverage-gaps.R,grDevices;graphics;stats,export_alias_present,not_run
+coda_methods,reporting,Inspect the agriCoDA method registry,true,true,release.R;reporting.R,tools;utils,export_alias_present,not_run
+coda_mixed,experiment,Coordinate-wise Gaussian mixed models,true,true,coverage-gaps.R,nlme;stats,export_alias_present,not_run
+coda_mixture,clustering,Logistic-normal mixture clustering,true,true,multivariate.R,cluster;graphics;mclust;stats,export_alias_present,not_run
+coda_mixture_design,complete-mixtures,Simplex-lattice mixture candidate design,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_mixture_regression,complete-mixtures,Scheffe linear and quadratic mixture regression,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_ml,learning,Fit a frozen compositional learning workflow,true,true,learning.R,e1071;ranger;stats;utils;xgboost,export_alias_present,not_run
+coda_ml_unsupervised,learning,Exploratory compositional PCA and clustering,true,true,learning.R,e1071;ranger;stats;utils;xgboost,export_alias_present,not_run
+coda_model_compare,inference,Compare nested compositional linear models,true,true,regression.R,stats;utils,export_alias_present,not_run
+coda_model_diagnostics,inference,Exploratory model diagnostics,true,true,regression.R,stats;utils,export_alias_present,not_run
+coda_model_explain,learning,Relative multiplicative prediction scenarios,true,true,learning.R,e1071;ranger;stats;utils;xgboost,export_alias_present,not_run
+coda_multiblock,multiblock,Aligned compositional multiblock preprocessing,true,true,extensions.R,pls;stats,export_alias_present,not_run
+coda_multiblock_pca,multiblock,Weighted concatenated multiblock PCA,true,true,extensions.R,pls;stats,export_alias_present,not_run
+coda_multiblock_pls,multiblock,Weighted multiblock PLS1,true,true,extensions.R,pls;stats,export_alias_present,not_run
+coda_multinomial,regression,Multinomial regression for compositional counts,true,true,regression.R,DirichletReg;nnet;stats,export_alias_present,not_run
+coda_multiverse,uncertainty,Compositional multiverse analysis,true,true,uncertainty.R,stats,export_alias_present,not_run
+coda_nested_cv,learning,Nested group-aware evaluation and final refit,true,true,learning.R,e1071;ranger;stats;utils;xgboost,export_alias_present,not_run
+coda_network,omics,Descriptive compositional association network,true,true,learning.R,stats,export_alias_present,not_run
+coda_omics,omics,Store raw omics measurements and library totals,true,true,learning.R,stats,export_alias_present,not_run
+coda_omics_filter,omics,Filter omics parts without losing raw totals,true,true,learning.R,stats,export_alias_present,not_run
+coda_optimize,complete-mixtures,Optimize a mixture over a finite candidate set,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_outliers,distributions,Exploratory compositional outlier flags,true,true,advanced.R,MASS;base;stats,export_alias_present,not_run
+coda_parametric_bootstrap,bootstrap,Parametric compositional bootstrap,true,true,uncertainty.R,stats,export_alias_present,not_run
+coda_pareto,complete-mixtures,Finite-candidate Pareto nondominance,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_pca,ordination,Principal component analysis in Aitchison geometry,true,true,multivariate.R,MASS;elasticnet;graphics;stats,export_alias_present,not_run
+coda_pcoa,ordination,Classical principal coordinates analysis,true,true,multivariate.R,MASS;elasticnet;graphics;stats,export_alias_present,not_run
+coda_permanova,multivariate-models,Permutational multivariate analysis of variance,true,true,multivariate.R,MASS;graphics;pls;stats;vegan,export_alias_present,not_run
+coda_perturb,geometry,Aitchison perturbation,true,true,core.R,stats,export_alias_present,not_run
+coda_plr,transformations,Pairwise logratios,true,true,core.R,utils,export_alias_present,not_run
+coda_pls,multivariate-models,Partial least squares with compositional predictors,true,true,multivariate.R,MASS;graphics;pls;stats;vegan,export_alias_present,not_run
+coda_posterior,bayesian,Summarize Bayesian parameter draws,true,true,uncertainty.R,posterior;stats,export_alias_present,not_run
+coda_posterior_predict,bayesian,Joint posterior predictions,true,true,uncertainty.R,posterior;stats,export_alias_present,not_run
+coda_power,geometry,Aitchison powering,true,true,core.R,stats,export_alias_present,not_run
+coda_predict,regression,Predict using a fitted compositional model,true,true,coverage-gaps.R,DirichletReg;nnet;stats,export_alias_present,not_run
+coda_prior_sensitivity,bayesian,Compare Bayesian prior specifications,true,true,uncertainty.R,posterior;stats,export_alias_present,not_run
+coda_probability_relevance,uncertainty,Paired-draw compositional relevance,true,true,uncertainty.R,stats,export_alias_present,not_run
+coda_procrustes,comparison,Symmetric Procrustes geometry comparison,true,true,coverage-gaps.R,stats,export_alias_present,not_run
+coda_proportionality,multivariate-models,Logratio variation or symmetric proportionality,true,true,multivariate.R,MASS;graphics;pls;stats;vegan,export_alias_present,not_run
+coda_random_forest,learning,Optional compositional random forest,true,true,coverage-gaps.R,e1071;ranger;stats;utils;xgboost,export_alias_present,not_run
+coda_relevance,inference,Assess point-estimate agronomic relevance,true,true,regression.R,stats;utils,export_alias_present,not_run
+coda_report,reporting,Export explicitly selected analytical results,true,true,reporting.R,tools;utils,export_alias_present,not_run
+coda_residuals,inference,Extract model residuals,true,true,regression.R,stats;utils,export_alias_present,not_run
+coda_robust_pca,ordination,MCD covariance principal component analysis,true,true,multivariate.R,MASS;elasticnet;graphics;stats,export_alias_present,not_run
+coda_sbp,bases,Construct a basis from a signed partition matrix,true,true,core.R,stats,export_alias_present,not_run
+coda_select_alr,comparison,Rank candidate ALR denominators,true,true,advanced.R,stats,export_alias_present,not_run
+coda_select_balances,selection,Rank prespecified balances using selection CV,true,true,learning.R,stats,export_alias_present,not_run
+coda_select_parts,selection,Training-only part screening,true,true,coverage-gaps.R,stats,export_alias_present,not_run
+coda_sensitivity,uncertainty,Auditable compositional sensitivity analysis,true,true,uncertainty.R,stats,export_alias_present,not_run
+coda_simulate,distributions,Generate compositions from a fitted distribution,true,true,advanced.R,MASS;base;stats,export_alias_present,not_run
+coda_size_shape,complete-mixtures,Geometric mean size and logratio shape,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_sparse_pca,ordination,Sparse PCA of ILR coordinates,true,true,multivariate.R,MASS;elasticnet;graphics;stats,export_alias_present,not_run
+coda_spatial_cv,spatial,Spatial hold-group-out validation,true,true,extensions.R,grDevices;graphics;stats,export_alias_present,not_run
+coda_spatial_simulate,spatial,Joint conditional spatial simulation,true,true,extensions.R,grDevices;graphics;stats,export_alias_present,not_run
+coda_stability_selection,selection,Descriptive stability of selected logcontrast parts,true,true,learning.R,stats,export_alias_present,not_run
+coda_subcomposition,geometry,Extract a subcomposition,true,true,core.R,stats,export_alias_present,not_run
+coda_svm,learning,Optional compositional support vector machine,true,true,coverage-gaps.R,e1071;ranger;stats;utils;xgboost,export_alias_present,not_run
+coda_temporal_cv,temporal,Expanding-window compositional validation,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_ternary,visualization,Plot a three-part composition,true,true,core.R,graphics,export_alias_present,not_run
+coda_total_relative,complete-mixtures,Separate total magnitude from relative composition,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_total_variation,geometry,Total compositional variation,true,true,core.R;multivariate.R,stats,export_alias_present,not_run
+coda_transform,transformations,Create a reusable transformation specification,true,true,advanced.R;core.R,utils,export_alias_present,not_run
+coda_transform_apply,transformations,Apply a transformation to new data,true,true,advanced.R;core.R,utils,export_alias_present,not_run
+coda_transform_benchmark,comparison,Compare candidate compositional transformations,true,true,advanced.R,stats,export_alias_present,not_run
+coda_ts,temporal,Regular compositional time series,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_uncertainty,uncertainty,Summarize uncertainty draws,true,true,uncertainty.R,stats,export_alias_present,not_run
+coda_uncertainty_propagate,uncertainty,Monte Carlo propagation of input uncertainty,true,true,uncertainty.R,stats,export_alias_present,not_run
+coda_variation,geometry,Logratio variation matrix,true,true,core.R;multivariate.R,stats,export_alias_present,not_run
+coda_variogram,spatial,Empirical ILR cross-variograms,true,true,extensions.R,grDevices;graphics;stats,export_alias_present,not_run
+coda_wavelet,temporal,Multivariate Haar wavelet decomposition,true,true,extensions.R,stats;utils,export_alias_present,not_run
+coda_weighted_clr,weights,Weighted centered logratios,true,true,advanced.R,,export_alias_present,not_run
+coda_weighted_ilr,weights,Weighted isometric logratio coordinates,true,true,advanced.R,,export_alias_present,not_run
+coda_weighted_ilr_inv,weights,Inverse weighted ILR,true,true,advanced.R,,export_alias_present,not_run
+coda_xgboost,learning,Optional compositional gradient boosting,true,true,coverage-gaps.R,e1071;ranger;stats;utils;xgboost,export_alias_present,not_run
+coda_zero_audit,data,Locate zeros without replacement,true,true,core.R,utils,export_alias_present,not_run
+coda_zero_censored,preprocessing,Detection-limit multiplicative replacement,true,true,advanced.R,,export_alias_present,not_run
+coda_zero_replace,preprocessing,Explicit multiplicative zero replacement,true,true,advanced.R,,export_alias_present,not_run
+coda_zero_sensitivity,preprocessing,Sensitivity to multiplicative zero replacement,true,true,advanced.R,,export_alias_present,not_run

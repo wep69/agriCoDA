@@ -1,0 +1,13 @@
+file,title,level,words_in_reading_source,percent_of_main,primary_functions,teaching_chunks,figures,runtime
+00-foundations-to-advanced-tutorial.Rmd,agriCoDA: From Compositional Data Foundations to Advanced Statistical Workflows in Agricultural and Environmental Sciences,Integrated,10689,100.0,147,5,17,not_run
+fundamentals.Rmd,Foundations and Aitchison geometry,Beginner to intermediate,5412,50.63,15,5,2,not_run
+preprocessing-transformations.Rmd,"Zeros, censoring, logratios and alternative geometry",Intermediate to advanced,5850,54.73,27,6,1,not_run
+multivariate-analysis.Rmd,"Distributions, ordination and multivariate structure",Intermediate to advanced,5848,54.71,20,7,1,not_run
+experiment.Rmd,Regression and agricultural experimental design,Intermediate to advanced,6236,58.34,19,5,1,not_run
+uncertainty.Rmd,"Bootstrap, Bayesian inference, uncertainty and sensitivity",Advanced,6334,59.26,19,5,2,not_run
+prediction.Rmd,"Selection, balances and compositional machine learning",Advanced,6170,57.72,14,5,2,not_run
+omics-interpretability.Rmd,"Omics, relative differential analysis and interpretability",Advanced,5407,50.58,7,5,1,not_run
+spatial-temporal.Rmd,Spatial and temporal compositional workflows,Advanced,5458,51.06,12,5,3,not_run
+multiblock-mixtures.Rmd,"Multiblock analysis, size-shape and mixture experiments",Intermediate to advanced,5410,50.61,12,6,2,not_run
+real-cases.Rmd,Real-data case studies: botanical morphometry and agricultural soils,Intermediate to advanced,5465,51.13,0,5,1,not_run
+release-validation.Rmd,"Scientific validation, diagnostics and reproducible reporting",Advanced / developer,5484,51.31,2,4,1,not_run

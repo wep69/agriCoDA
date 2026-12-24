@@ -1,0 +1,23 @@
+# Multiple composition blocks on aligned observations.
+coda_multiblock <- function(blocks, weighting = c("equal_inertia", "equal", "first_singular"), weights = NULL) {
+  weighting<-match.arg(weighting);if(!is.list(blocks)||length(blocks)<2L||is.null(names(blocks)))stop("Provide a named list of at least two blocks.");.check_names(names(blocks),"Block names")
+  a<-lapply(blocks,.check_parts,positive=TRUE);n<-nrow(a[[1]]);if(n<2||any(vapply(a,nrow,integer(1))!=n))stop("Blocks must share at least two aligned observations.");if(!all(vapply(a,function(b)identical(rownames(b),rownames(a[[1]])),logical(1))))stop("Row identifiers must agree across blocks.")
+  bases<-lapply(a,function(b)coda_basis(colnames(b)));z<-Map(coda_ilr,a,bases);centers<-lapply(z,colMeans);zc<-Map(function(b,m)sweep(b,2,m,"-"),z,centers)
+  if(is.null(weights)){w<-vapply(zc,function(b)switch(weighting,equal=1,equal_inertia=1/sqrt(sum(b^2)/(n-1)),first_singular=1/(svd(b,nu=0,nv=0)$d[1]/sqrt(n-1))),numeric(1))}else{if(!is.numeric(weights)||!identical(names(weights),names(a)))stop("Weights must match block names and order.");w<-weights}
+  if(any(!is.finite(w)|w<=0))stop("Weights must be positive and finite; constant blocks cannot be normalized.")
+  scaled<-Map(function(b,v)b*v,zc,w); for(i in seq_along(scaled))colnames(scaled[[i]])<-paste0(names(a)[i],"::",colnames(scaled[[i]]));Z<-do.call(cbind,scaled);if(anyDuplicated(colnames(Z)))stop("Coordinate labels collide.")
+  structure(list(bases=bases,centers=centers,weights=w,coordinates=Z,blocks=names(a),sizes=vapply(z,ncol,integer(1)),weighting=if(is.null(weights))weighting else "user"),class="agri_coda_multiblock")
+}
+.ext_mb_new <- function(object,newdata){if(!inherits(object,"agri_coda_multiblock")||!is.list(newdata)||!identical(names(newdata),object$blocks))stop("Match fitted block names and order.");a<-lapply(newdata,.check_parts,positive=TRUE);if(!all(vapply(a,function(b)nrow(b)==nrow(a[[1]])&&identical(rownames(b),rownames(a[[1]])),logical(1))))stop("New blocks are not aligned.");z<-Map(function(b,v,m,w)sweep(coda_ilr(b,v),2,m,"-")*w,a,object$bases,object$centers,object$weights);Z<-do.call(cbind,z);colnames(Z)<-colnames(object$coordinates);Z}
+coda_multiblock_pca <- function(x, ncomp = 2) {
+  if(!inherits(x,"agri_coda_multiblock"))stop("Use coda_multiblock first.");ncomp<-.ext_int(ncomp,"ncomp");fit<-stats::prcomp(x$coordinates,center=FALSE,scale.=FALSE);r<-sum(fit$sdev>max(fit$sdev)*1e-10);if(ncomp>r)stop("ncomp exceeds numerical rank.");rot<-fit$rotation[,seq_len(ncomp),drop=FALSE];idx<-split(seq_len(nrow(rot)),rep(x$blocks,x$sizes));contrib<-do.call(rbind,lapply(x$blocks,function(b)colSums(rot[idx[[b]],,drop=FALSE]^2)));rownames(contrib)<-x$blocks
+  structure(list(recipe=x,rotation=rot,scores=fit$x[,seq_len(ncomp),drop=FALSE],variance_fraction=fit$sdev[seq_len(ncomp)]^2/sum(fit$sdev^2),block_contribution=contrib),class="agri_coda_mb_pca")
+}
+predict.agri_coda_mb_pca <- function(object,newdata,...) .ext_mb_new(object$recipe,newdata)%*%object$rotation
+coda_multiblock_pls <- function(x, y, ncomp = 2) {
+  if(!inherits(x,"agri_coda_multiblock"))stop("Use coda_multiblock first.");if(!requireNamespace("pls",quietly=TRUE))stop("Install optional package pls.");ncomp<-.ext_int(ncomp,"ncomp");Z<-x$coordinates;if(!is.numeric(y)||is.complex(y)||!is.null(dim(y))||length(y)!=nrow(Z)||any(!is.finite(y))||stats::var(y)==0||ncomp>qr(Z)$rank)stop("Invalid response or number of components.");dat<-data.frame(response=y);dat$coordinates<-I(Z);fit<-pls::plsr(response~coordinates,data=dat,ncomp=ncomp,scale=FALSE,validation="none",method="simpls");beta<-matrix(as.numeric(stats::coef(fit,ncomp=ncomp,intercept=FALSE)),ncol=1);if(nrow(beta)!=ncol(Z)||any(!is.finite(beta)))stop("Invalid PLS coefficients; reduce ncomp.");intercept<-mean(y)-drop(colMeans(Z)%*%beta);structure(list(recipe=x,fit=fit,coefficients=beta,intercept=intercept,ncomp=ncomp),class="agri_coda_mb_pls")
+}
+predict.agri_coda_mb_pls <- function(object,newdata,...) drop(object$intercept+.ext_mb_new(object$recipe,newdata)%*%object$coefficients)
+coda_joint_analysis <- function(x) {
+  if(!inherits(x,"agri_coda_multiblock"))stop("Use coda_multiblock first.");idx<-split(seq_len(ncol(x$coordinates)),rep(x$blocks,x$sizes));G<-lapply(x$blocks,function(b)tcrossprod(x$coordinates[,idx[[b]],drop=FALSE]));nm<-x$blocks;out<-matrix(NA_real_,length(G),length(G),dimnames=list(nm,nm));for(i in seq_along(G))for(j in seq_along(G)){den<-sqrt(sum(G[[i]]^2)*sum(G[[j]]^2));if(den>0)out[i,j]<-sum(G[[i]]*G[[j]])/den};list(RV=out,note="Descriptive RV coefficients of centered block Gram matrices; no significance inference.")
+}

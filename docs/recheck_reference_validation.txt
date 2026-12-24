@@ -1,0 +1,9 @@
+Independent Python reference: 100 simulated matrices, seed 20261128
+closure: 6.661e-16
+scale: 3.553e-15
+orthogonality: 2.220e-16
+centered_basis: 2.109e-15
+ilr_roundtrip: 2.554e-15
+clr_roundtrip: 4.441e-16
+isometry: 1.421e-14
+variation_trace: 3.411e-13

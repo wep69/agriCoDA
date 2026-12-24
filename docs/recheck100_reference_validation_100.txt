@@ -1,0 +1,11 @@
+Python 3.13.5; numpy 2.3.5; 24 scenarios, 48000 replicates; seed 10000
+Max rotation error 1.3322676295501878e-15
+Max false equivalence rate, norm >= margin: 0.0
+Power at norm zero:
+30 3 0.003
+30 6 0.0
+100 3 0.831
+100 6 0.0
+300 3 1.0
+300 6 0.9465
+Independent reference only; not validation of R source execution.

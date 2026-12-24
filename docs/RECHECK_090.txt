@@ -1,0 +1,16 @@
+RUN reference_validation
+reference_validation exit=0
+RUN reference_validation_020
+reference_validation_020 exit=0
+RUN reference_validation_030
+reference_validation_030 exit=0
+RUN reference_validation_040
+reference_validation_040 exit=0
+RUN reference_validation_050
+reference_validation_050 exit=0
+RUN reference_validation_060
+reference_validation_060 exit=0
+RUN reference_validation_070
+reference_validation_070 exit=0
+RUN reference_validation_090
+reference_validation_090 exit=0

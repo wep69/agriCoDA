@@ -1,0 +1,16 @@
+Independent mathematical reference: 100 positive matrices (25 rows; D=2,3,10,30,100), seed 20261128.
+weighted_center: 2.913225e-13
+weighted_isometry: 1.776357e-14
+weighted_inverse: 7.494005e-16
+alpha_inverse: 3.774758e-15
+alpha_limit: 1.380252e-05
+chipower_inverse: 3.330669e-16
+chipower_frozen_apply: 0.000000e+00
+chipower_limit: 1.297754e-05
+replacement_ratio: 2.842171e-14
+replacement_closure: 6.661338e-16
+dirichlet_score: 2.656455e-08
+logistic_normal_density_integral: 2.864118e-10
+ilr_jacobian_relative: 4.440892e-16
+Dirichlet fitted concentrations on 1000 independent simulated observations: [1.96593747 4.03595676 5.88845152]
+PASS: all specified reference tolerances. R implementation not executed.

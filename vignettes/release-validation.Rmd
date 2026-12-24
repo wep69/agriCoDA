@@ -1,0 +1,759 @@
+---
+title: "Scientific validation, diagnostics and reproducible reporting"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+vignette: >
+  %\VignetteIndexEntry{Scientific validation, diagnostics and reproducible reporting}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(eval = FALSE, error = FALSE, collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.5)
+run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false")), "true")
+```
+
+> **Execution status.** Written for agriCoDA 1.0.0 RC. R/Rscript were unavailable during preparation. Teaching chunks and help examples are supplied for local evaluation, not represented as executed R results. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines may be absent. No specialized DRIS/CND diagnosis is included.
+
+**Learning level:** Advanced / developer.
+
+**Learning objectives**
+
+- Distinguish mathematical, structural, runtime and statistical evidence.
+- Use frozen fixtures and match estimands in external benchmarks.
+- Audit assumptions and produce a reproducible report.
+- Interpret local qualification gates and retain honest release status.
+
+## 1. A scientific package is more than a large API
+
+The package has 147 exported functions. The previous release candidate includes individual Rd pages, a static method registry, ten test scripts, independent numerical references, an executor for local validation and planned external comparisons. These are important ingredients of scientific software, but none by itself proves that all estimators are correct. Static lexical checks can verify that an argument name occurs in documentation; they cannot prove that an optional backend accepts the supplied formula. A successful independent calculation in Python can support a mathematical identity but cannot prove that an R wrapper calls the correct code. An R CMD check can establish many technical properties, but does not establish statistical calibration under every data-generating process. A scientific release therefore requires distinct evidence for each claim.
+
+The documentation update targets 1.0.0 RC and does not change the R implementation or certify it as stable. The version and authorship metadata remain as supplied. R and Rscript were unavailable while these materials were prepared. All proposed R code is intended for local execution; numerical figures are derived independently from frozen fixtures or explicit mathematical expressions. The distinction is retained in captions and the data catalogue. An unexecuted example is not a validated example. When a dependency is missing, an explicit skip is a partial outcome, not a pass.
+
+## 2. Inspect capabilities and the method registry
+
+```{r teaching-01, eval=run_teaching}
+library(agriCoDA)
+reg <- coda_methods()
+print(packageVersion("agriCoDA"))
+print(table(reg$module))
+stopifnot(setequal(reg$function_name,getNamespaceExports("agriCoDA")))
+print(coda_methods(c("geometry","transformations")))
+print(sessionInfo())
+```
+
+The registry is a versioned inventory of the exports, documented titles, direct test mentions and structural status. It is static and does not update automatically after an analysis. A method with a test mention may not have been exercised on all supported input classes, nor in an optional backend. Use the namespace export check to ensure the registry is aligned with the actual installed package. For developers, compare function formals with their Rd usage and check methods registered in the NAMESPACE. For users, inspect `help()` and test a small representative example before committing a full research pipeline to the package.
+
+## 3. Local installation and clean qualification
+
+Download the release-candidate source archive from the supplied distribution and verify its published SHA-256. After extracting, preserve the original archive and perform experiments on a working copy. Install R >=4.1 and appropriate compilation tools for any optional compiled packages. On Windows, use a compatible Rtools version if compilation is required; on macOS use the required developer tools; on Linux install necessary system libraries. Inspect the actual dependency list in DESCRIPTION. An isolated R library reduces interference from packages installed for other work, but the R version, compiler and system libraries still influence results. The installed package is not the same as a source ZIP; use R CMD build to create a proper tarball.
+
+The following commands run in the package root in a terminal, not at the R console. They assume the executor remains in `dev/`, as in the candidate source. Run the core mode first to isolate fundamental failures. Full mode adds suggested dependencies, CRAN check and site construction. Do not publish or replace the original distribution automatically.
+
+```bash
+Rscript dev/validate_release.R
+Rscript dev/validate_release.R full
+```
+
+The executor creates a new validation-local directory for each run. It records dependency versions, parse and build logs, check summary, install result, ten test logs, external benchmark results, case reports and a gate. A `Status: OK` in R CMD check is necessary for the strict automatic criterion; a successful process exit with warnings or notes is not enough. A gate named `CORE_ONLY` indicates the scope was limited. `BLOCKED_METADATA` indicates a metadata heuristic detected provisional information, not that scientific validation is complete. `TECHNICAL_CHECKS_PASS_MANUAL_REVIEW_REQUIRED` still requires human review of evidence, authorship and release authorization. `TECHNICAL_REVIEW_REQUIRED` indicates a failure, partial stage or review condition. Always inspect the full logs and actual checked version.
+
+To install an isolated library and repeat a particular test manually from a parent directory, use the R executable and Rscript appropriate to the same installation. Substitute your actual local directory. A missing dependency in a guarded test should appear as a skip, not disappear from reporting. Avoid replacing package code just to obtain a pass without documenting the defect and verifying the scientific consequence.
+
+```bash
+R CMD build --no-build-vignettes agriCoDA
+R CMD check --no-manual --ignore-vignettes agriCoDA_1.0.0.tar.gz
+R CMD INSTALL agriCoDA_1.0.0.tar.gz
+Rscript agriCoDA/tests/core.R
+Rscript agriCoDA/tests/extensions.R
+```
+
+## 4. Mathematical properties as independent tests
+
+A numerical example with a plausible result is not sufficient. Test properties that should remain true across input values. Closure is idempotent and invariant to a common scale; CLR sums to zero; ILR bases are orthonormal; forward and inverse maps round-trip within tolerance; Aitchison distance equals Euclidean ILR distance; the variation matrix is symmetric with zero diagonal. Weighted distances reduce to ordinary distances when weights are equal; pairwise ratios of observed positives survive multiplicative replacement. A joint Gaussian fixed model and full-space PCA should be invariant to a coherent orthogonal rotation of ILR coordinates. Sparse coordinate selection and nonlinear learning need not be invariant, so do not test them against a false mathematical requirement.
+
+```{r teaching-02, eval=run_teaching}
+set.seed(10000)
+x <- matrix(exp(rnorm(60)),20,3,dimnames=list(NULL,c("A","B","C")))
+V <- coda_basis(colnames(x))
+near <- function(a,b,tol=1e-8) isTRUE(all.equal(as.numeric(a),as.numeric(b),tolerance=tol))
+stopifnot(near(rowSums(coda_clr(x)),rep(0,nrow(x))))
+stopifnot(near(crossprod(V),diag(2)))
+stopifnot(near(coda_ilr_inv(coda_ilr(x,V),V),coda_close(x)))
+stopifnot(near(as.matrix(dist(coda_ilr(x,V))),as.matrix(coda_dist(x))))
+rot <- matrix(c(cos(.7),sin(.7),-sin(.7),cos(.7)),2)
+Vr <- V%*%rot; dimnames(Vr)<-dimnames(V)
+stopifnot(near(coda_pca(x,basis=V)$eigenvalues,coda_pca(x,basis=Vr)$eigenvalues))
+```
+
+Test invalid inputs as well as valid ones: negative or nonfinite parts, all-zero rows, invalid bases, reordered columns, infeasible mixture constraints, insufficient residual rank, unsupported randomization schemes and future data unavailable during training. A function returning an error for an unsupported input is often correct. Tests should verify the intended error rather than merely allowing any exception to count as success. Use tolerances based on numerical precision and conditioning, not exact equality of floating-point values unless the property is exact and the representation supports it. Record random seeds, sample dimensions and the maximum discrepancy. An error tolerance for a distance should not be conflated with the acceptable scientific error of a prediction.
+
+## 5. Frozen reference datasets and external benchmarks
+
+The source candidate contains independently computed fixtures for the geometry, transformations, ordination, joint regression, Bayesian posterior, sparse optimization and spatial prediction modules. Use exact expected values to compare the R implementation with a separately written formula. When a discrepancy occurs, check input order, closure total, logarithm base, covariance divisor, basis orientation and prediction target. Do not widen tolerances before explaining the discrepancy. An apparently different PCA loading may be due only to sign; a different eigenvalue or reconstructed distance cannot be explained by a sign reversal. For a sparse solver compare objective values, constraints and proximal residual, not only one coefficient in a potentially nonunique solution.
+
+```{r teaching-03, eval=run_teaching}
+f <- read.csv(system.file("extdata","reference_040.csv",package="agriCoDA"))
+e <- read.csv(system.file("extdata","reference_040_expected.csv",package="agriCoDA"))
+Y <- as.matrix(f[c("A","B","C")]); d <- data.frame(group=factor(f$group))
+fit <- coda_logistic_regression(Y,d,~group)
+cc <- coda_contrasts(coda_emmeans(fit,d,d$group))
+stopifnot(near(cc$table$distance,e$distance),near(cc$table$F,e$F),near(cc$table$p,e$p))
+```
+
+External benchmarks should compare equivalent estimands, not merely similar names. `compositions` can provide reference logratio geometry; different ILR basis conventions require comparing distances. `easyCODA` ChiPower output may differ by translation or orientation; compare distance profiles. `gstat` comparisons require the same exponential range convention, nugget and target. `vars` comparisons require identical lag order, intercept, regularization and training rows. `waveslim` Haar coefficients may differ by sign or scale indexing; compare energy and reconstruction under matched boundary settings. `stats` covariance PCA should use no coordinate standardization. The earlier package includes eight scripted comparisons in `benchmarks/compare.R`; they remain unexecuted here. Do not interpret a missing external package as a successful benchmark.
+
+## 6. Statistical calibration is a different experiment
+
+The joint Gaussian contrast statistic follows an F law under independent multivariate normal errors, common covariance and estimable parameters. The RC simulation varied total sample size n=24,60,120, parts D=3,6, Gaussian or rescaled t with five degrees of freedom, and effect 0 or 0.5 on the first ILR coordinate. There were 400 replications per cell and 24 cells, or 9,600 replications. For a rejection count k out of R, $\widehat p=k/R$ and Monte Carlo standard error is $\sqrt{\widehat p(1-\widehat p)/R}$. A Wilson interval is useful even for zero counts. These intervals describe uncertainty about the simulated rejection frequency, not uncertainty about a particular composition or field treatment.
+
+![Figure 1. Independently simulated Gaussian null rejection rates from the frozen 0.9.0 table, with 95% Wilson intervals. The dotted line is the nominal 5% rate.](figures/11-calibration.png)
+
+Under Gaussian errors the simulated null rejection rates ranged from 3.0% to 6.75%. Under t errors they ranged from 4.0% to 7.25%. These variations reflect Monte Carlo error and possible departure from exact calibration under non-Gaussian errors. The result does not demonstrate uniform calibration for every covariance, sample size, dimension or design. With D=3 and n=24 under t errors, 29 out of 400 null datasets were rejected, 7.25%, with Wilson bounds about 5.10% and 10.22%. A larger simulation and a wider range of plausible data-generating mechanisms are needed before making general performance claims. The 1.0.0 equivalence study further shows the conservative behavior discussed in the uncertainty vignette. Neither study substitutes for running the R implementation on the corresponding scenarios.
+
+## 7. Audit of assumptions and report preparation
+
+An assumption audit records the composition, observed support, sample size and a validated design if supplied. It cannot certify the experimental randomization, exchangeability, Gaussian error law, prediction transportability or causal identification. A diagnostic function returns evidence for the analyst to interpret. Marginal normality tests cannot establish multivariate normality; multiple nonsignificant tests are not a certificate. Inspect residual plots and covariance conditioning, then investigate sensitivity to defensible model choices. For mixed models examine backend convergence, random-effect estimation and correlation. For Bayesian models inspect sampling diagnostics and predictive behavior. For learning, inspect fold-local preprocessing and group overlap. For spatial and temporal prediction, distinguish latent targets and future observations and avoid using future or held-out data to tune parameters.
+
+```{r teaching-04, eval=run_teaching}
+print(coda_assumption_audit(Y,data=d))
+print(coda_model_diagnostics(fit))
+fout <- tempfile(fileext=".html")
+coda_report(list(Design="Independent synthetic fixture; not a field experiment",Audit=coda_assumption_audit(Y,data=d),Contrasts=cc$table,Limits="Conditional Gaussian inference; independent reference expected values checked separately."),fout,title="Reproducible validation example",include_session=TRUE)
+print(fout)
+```
+
+The report interface accepts a named list of explicitly selected printable results and text, not a general analysis engine. It does not fit a model or validate assumptions. HTML content is escaped and Markdown is formatted as indented text. Review session information, file paths and selected outputs for confidential content before sharing. Store the input data hash, exact commands and logs separately from the narrative. A report with attractive typography does not change the quality of the estimator.
+
+## 8. Documentation qualification and release checklist
+
+The new vignettes are distributed both as R Markdown sources and as plain Markdown reading copies. Local execution is opt-in, because the code has not been run in this environment. After the package is installed, set `AGRICODA_RUN_VIGNETTES=true` to evaluate the marked teaching chunks when rendering R Markdown; all other reference examples remain display-only. Use a fresh R process for each document and inspect the resulting warnings. Computationally expensive settings are intentionally small in examples; scale them for a real analysis only after checking accuracy, effective sample size and memory. Static HTML reading copies were rendered without running R, and must not be treated as knitted execution results.
+
+```r
+Sys.setenv(AGRICODA_RUN_VIGNETTES="true")
+# Execute from the source package root after installing it and knitr/rmarkdown.
+rmarkdown::render("vignettes/fundamentals.Rmd")
+```
+
+For the full package, run the validator in both core and full modes and check all outcomes. Render each vignette with the intended dependencies; run R CMD check without ignoring vignettes; build the pkgdown site. Confirm that references, cross-links, figure captions, units and equations display correctly. Do not hide skips, errors or warnings. Review the individual method documentation against the code, especially model return fields and optional backends. Resolve provisional maintainer metadata, authorship and license decisions before preparing a CRAN submission. A source ZIP is not the R-generated release tarball. No GitHub, CRAN or DOI publication has occurred as part of this documentation update.
+
+**Exercises.** (1) Explain the difference between static audit, numerical reference agreement, runtime tests, statistical calibration and scientific validity. (2) Verify a logratio round trip with random positive data at two totals and compare the maximum discrepancy. (3) Introduce a zero and ensure the selected logratio method rejects it unless an explicit valid preprocessing step is used. (4) Determine which steps are partial if an optional backend is absent. (5) Design a calibration simulation with unequal covariance between groups and report rejection frequencies with Monte Carlo intervals. (6) Explain why comparing two packages with different estimands cannot validate either. (7) Prepare a release evidence folder with version, hashes, dependency versions and log files; identify every unresolved gate.
+
+## Function reference and independent practice recipes
+
+The reference cards reproduce the actual RC interfaces, documented returns, and restrictions. Each example is independent. Reference signatures are not calls, and local runtime validation is pending. Cross-module recipes are identified explicitly.
+
+### `coda_methods()` | Inspect the agriCoDA method registry
+
+**Interface (reference, not a call):**
+
+```r
+coda_methods(module = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `module` | Character vector of source module names, or NULL for all. |
+
+**What comes back.** A data frame of function names, source modules, documentation titles and audit information.
+
+**Interpretation and restrictions.** A static inventory is not certification of numerical or statistical correctness. Runtime validation is recorded separately.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+head(coda_methods())
+```
+
+### `coda_report()` | Export explicitly selected analytical results
+
+**Interface (reference, not a call):**
+
+```r
+coda_report(sections, file, title = "agriCoDA analysis report",
+  format = c("html", "md"), overwrite = FALSE, include_session = TRUE)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `sections` | Named list of printable results or text. Select only information intended for disclosure. |
+| `file` | Output path with matching extension in an existing directory. |
+| `title` | Report title. |
+| `format` | HTML or Markdown. |
+| `overwrite` | Allow replacement of an existing file. |
+| `include_session` | Include R session information. |
+
+**What comes back.** Invisibly, the normalized output path.
+
+**Interpretation and restrictions.** No model fitting or automatic inference is performed. HTML text is escaped; Markdown output uses indented text blocks. Review results and session information before sharing.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+x <- rbind(c(A=1,B=2,C=3),c(A=2,B=3,C=4))
+f <- tempfile(fileext=".html")
+coda_report(list(Audit=coda_audit(x), Center=coda_center(x)), f)
+unlink(f)
+```
+
+### `coda_assumption_audit()` | Audit compositional assumptions
+
+**Cross-module recipe.** Primary treatment: [uncertainty](uncertainty.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_assumption_audit(x, data = NULL, design = NULL, sensitivity = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `design` | Optional validated coda_design object aligned with x. |
+| `sensitivity` | Optional sensitivity result. |
+
+**What comes back.** List containing estimates, draws or scenario results and audit metadata.
+
+**Interpretation and restrictions.** Screens zeros, invalid values, sample dimension and experimental structure. Supply a coda_design object; if data also supplied it must match the validated design metadata. Cannot certify independence, model fit or causal interpretation.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_assumption_audit(x)
+```
+
+### `coda_sensitivity()` | Auditable compositional sensitivity analysis
+
+**Cross-module recipe.** Primary treatment: [uncertainty](uncertainty.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_sensitivity(x, scenarios, analysis, data = NULL, baseline = NULL, seed = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `scenarios` | At least two named scientifically admissible scenario specifications. |
+| `analysis` | Function(x, data, spec) returning a common finite named numeric vector. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `baseline` | Name of reference scenario; defaults to first. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+
+**What comes back.** List containing estimates, draws or scenario results and audit metadata.
+
+**Interpretation and restrictions.** Runs explicitly named scenarios and retains failures and warnings. Callback returns a common named finite numeric vector with comparable estimands and units; baseline failure stops. Not p-value pooling or automatic model selection.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_sensitivity(x, list(a = 1, b = 2), function(x, data, spec) c(value = spec * mean(coda_ilr(x))))
+```
+
+### `coda_multiverse()` | Compositional multiverse analysis
+
+**Cross-module recipe.** Primary treatment: [uncertainty](uncertainty.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_multiverse(x, scenarios, analysis, data = NULL, baseline = NULL, seed = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `scenarios` | At least two named scientifically admissible scenario specifications. |
+| `analysis` | Function(x, data, spec) returning a common finite named numeric vector. |
+| `data` | Complete aligned metadata data frame, or NULL when not needed. |
+| `baseline` | Name of reference scenario; defaults to first. |
+| `seed` | Optional local integer random seed; previous RNG state restored. |
+
+**What comes back.** List containing estimates, draws or scenario results and audit metadata.
+
+**Interpretation and restrictions.** Alias for explicit sensitivity scenarios. Predefine scientifically admissible alternatives and compare common estimands, preferably on frozen data splits.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_multiverse(x, list(a = 1, b = 2), function(x, data, spec) c(value = spec * mean(coda_ilr(x))))
+```
+
+### `coda_transform_benchmark()` | Compare candidate compositional transformations
+
+**Cross-module recipe.** Primary treatment: [preprocessing-transformations](preprocessing-transformations.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_transform_benchmark(x, methods = c("ilr","clr","alr","alpha","chipower"),
+  powers = c(0.25,0.5,1), weights = NULL, reference = NULL, denominator = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Compositions, possibly containing zeros. |
+| `methods` | Unique supported method names. |
+| `powers` | Distinct candidate powers for alpha and ChiPower. |
+| `weights` | Named positive part weights for weighted methods. |
+| `reference` | Matched positive reference; mandatory if x contains zeros. |
+| `denominator` | ALR reference name; selected on positive inputs if NULL. |
+
+**What comes back.** Ranking with per-candidate status, fitted transforms, and reference description.
+
+**Interpretation and restrictions.** In-sample descriptive comparison. Errors are retained; no silent imputation or predictive selection. Weighted CLR uses the weighted metric.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
+coda_transform_benchmark(x)$ranking
+```
+
+### `coda_procrustes()` | Symmetric Procrustes geometry comparison
+
+**Cross-module recipe.** Primary treatment: [preprocessing-transformations](preprocessing-transformations.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_procrustes(reference, candidate)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `reference` | Finite coordinate matrix with at least three rows. |
+| `candidate` | Matched coordinate matrix with identical row order and names. |
+
+**What comes back.** List with Procrustes correlation, squared residual, rotation and normalized fitted configurations.
+
+**Interpretation and restrictions.** Centers configurations, normalizes Frobenius norms, zero-pads unequal dimensions and uses SVD. Descriptive; no permutation inference.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+x <- cbind(1:4,c(1,3,2,5))
+coda_procrustes(x,x*2)
+```
+
+### `coda_isometry()` | Compare coordinate distance geometry
+
+**Cross-module recipe.** Primary treatment: [preprocessing-transformations](preprocessing-transformations.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_isometry(reference, candidate)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `reference` | Finite reference coordinates with at least three rows. |
+| `candidate` | Matched candidate coordinates. |
+
+**What comes back.** Scale, rescaled stress, unscaled error, maximum absolute error, Pearson distance correlation and Procrustes correlation.
+
+**Interpretation and restrictions.** Zero rescaled stress only indicates equality up to scale. Unscaled error is needed to assess exact isometry.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+x <- cbind(1:4,c(1,3,2,5))
+coda_isometry(x,x*2)
+```
+
+### `coda_model_diagnostics()` | Exploratory model diagnostics
+
+**Cross-module recipe.** Primary treatment: [experiment](experiment.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_model_diagnostics(object)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `object` | Fitted object of the class required by this function. |
+
+**What comes back.** List with residuals and applicable marginal tests, leverage, distance or dispersion diagnostics.
+
+**Interpretation and restrictions.** Shapiro tests are marginal, adjusted by Holm; they do not establish joint normality. GLM uses Pearson dispersion, not Shapiro tests. Mixed-model covariance and convergence require backend inspection.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(404)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = factor(rep(c("a", "b"), each = 15)),
+                dose = runif(30), id = seq_len(30))
+m <- coda_logistic_regression(x, d, ~group)
+coda_model_diagnostics(m)
+```
+
+### `coda_model_compare()` | Compare nested compositional linear models
+
+**Cross-module recipe.** Primary treatment: [experiment](experiment.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_model_compare(reduced, full, test = c("Pillai", "Wilks", "Hotelling-Lawley", "Roy"))
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `reduced` | Reduced fitted logistic-normal linear model. |
+| `full` | Full fitted logistic-normal linear model. |
+| `test` | Multivariate test statistic; Pillai by default. |
+
+**What comes back.** List with nested F or multivariate test.
+
+**Interpretation and restrictions.** Only joint Gaussian ILR fixed models with identical data, response and basis. Reduced design must be strictly nested. No cross-family AIC or REML comparison.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(404)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = factor(rep(c("a", "b"), each = 15)),
+                dose = runif(30), id = seq_len(30))
+a <- coda_logistic_regression(x, d, ~1)
+b <- coda_logistic_regression(x, d, ~group)
+coda_model_compare(a, b)
+```
+
+### `coda_residuals()` | Extract model residuals
+
+**Cross-module recipe.** Primary treatment: [experiment](experiment.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_residuals(object)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `object` | Fitted object of the class required by this function. |
+
+**What comes back.** Numeric vector or matrix of model residuals.
+
+**Interpretation and restrictions.** Raw ILR residuals for joint Gaussian model, normalized coordinate residuals for nlme, backend default for scalar lm/glm. Dirichlet/count residuals not standardized here.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(404)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = factor(rep(c("a", "b"), each = 15)),
+                dose = runif(30), id = seq_len(30))
+m <- coda_logistic_regression(x, d, ~group)
+head(coda_residuals(m))
+```
+
+### `coda_equivalence()` | Scalar and joint ILR equivalence
+
+**Cross-module recipe.** Primary treatment: [uncertainty](uncertainty.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_equivalence(estimate, margin, se = NULL, df = Inf, alpha = 0.05, covariance = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `estimate` | Scalar effect or vector of ILR contrast estimates. |
+| `margin` | Positive pre-specified equivalence margin. |
+| `se` | Positive scalar standard error for TOST. |
+| `df` | Residual degrees of freedom or Inf for normal/known covariance approximation. |
+| `alpha` | Test significance in (0,0.5). |
+| `covariance` | Symmetric positive-definite covariance of joint contrast estimate, mutually exclusive with se. |
+
+**What comes back.** List with equivalence decision, margin, interval or upper bound and method.
+
+**Interpretation and restrictions.** Scalar TOST tests equivalence in (-margin, margin). Joint ILR procedure uses a conservative upper bound for norm over a confidence ellipsoid. For finite df the covariance is h times the independent Gaussian regression residual covariance; df must be residual degrees of freedom. Infinite df uses a known/asymptotic covariance. Failure to establish equivalence does not demonstrate difference.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_equivalence(c(0.01, 0.02), 0.5, covariance = diag(0.001, 2), df = 30)
+```
+
+### `coda_bayes_diagnostics()` | Bayesian sampling diagnostics
+
+**Cross-module recipe.** Primary treatment: [uncertainty](uncertainty.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_bayes_diagnostics(object)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `object` | Compatible fitted model or bootstrap result, as described below. |
+
+**What comes back.** List containing estimates, draws or scenario results and audit metadata.
+
+**Interpretation and restrictions.** For Gibbs sampling, optional posterior package computes rank-normalized split Rhat, bulk/tail ESS and MCSE for stored parameters. Thresholds are screening only. Direct independent conjugate draws do not require MCMC convergence diagnostics. No automatic model adequacy or posterior predictive checks.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_bayes_diagnostics(coda_bayes(x, draws = 20, chains = 1, seed = 1))
+```
+
+### `coda_cluster_stability()` | Subsampling stability of clusters
+
+**Cross-module recipe.** Primary treatment: [multivariate-analysis](multivariate-analysis.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_cluster_stability(object, B = 100L, fraction = 0.8, seed = NULL)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `object` | Fitted object returned by the indicated fitting function. |
+| `B` | Number of independent resampling replicates. |
+| `fraction` | Fraction of rows sampled without replacement. |
+| `seed` | Optional integer seed; a supplied seed preserves the caller RNG state. |
+
+**What comes back.** Clusterwise mean Jaccard overlap, empirical quantiles, valid counts, replicate matrix and failure reasons.
+
+**Interpretation and restrictions.** IID subsampling of rows, matching each original cluster to its best resampled cluster on common observations. Matching is not one-to-one. Quantiles are descriptive, not confidence intervals. Not appropriate for dependent units without redesigned sampling.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+coda_cluster_stability(coda_cluster(x), B = 5, seed = 42)
+```
+
+### `coda_nested_cv()` | Nested group-aware evaluation and final refit
+
+**Cross-module recipe.** Primary treatment: [prediction](prediction.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_nested_cv(x,
+  y,
+  candidates,
+  family=c("gaussian","binomial"),
+  group=NULL,
+  outer_k=5L,
+  inner_k=4L,
+  outer_folds=NULL,
+  seed=123L,
+  refit=TRUE)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Numeric matrix or data frame, rows as samples and named columns as parts. Supply raw finite nonnegative observations to learning workflows; direct logratio methods require positive data. |
+| `y` | Aligned numeric outcome vector. Binary training outcomes must be coded 0/1 and contain both classes; otherwise continuous. |
+| `candidates` | Named list of prespecified balances (numerator and denominator character vectors), or named model configurations for nested CV, as appropriate. |
+| `family` | Gaussian continuous outcome or binomial binary outcome. |
+| `group` | Row-aligned independent group identifiers; NULL means individual rows for resampling. For differential analysis, two group labels. |
+| `outer_k` | Number of outer folds. |
+| `inner_k` | Number of inner folds, also used for final tuning. |
+| `outer_folds` | Optional outer train/test partition (each row tested once). |
+| `seed` | Integer seed, or NULL to use current RNG state. |
+| `refit` | Whether to tune and fit a final model on all supplied observations, after outer evaluation. |
+
+**What comes back.** Out-of-fold predictions, pooled metrics, history, models and optional final refit.
+
+**Interpretation and restrictions.** Each inner/outer training fit learns screening and transforms from training rows. Failed inner candidates are ineligible; no outer failures are silently discarded. Final tuning is separate from outer evaluation. Metrics weight rows equally. Groups must encode independent sampling units.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(606)
+x <- matrix(exp(rnorm(90)),30,3,
+            dimnames=list(NULL,c("A","B","C")))
+y <- log(x[,"A"]/x[,"B"])+rnorm(30)/3
+coda_nested_cv(x,y,list(ridge=list(method="ridge")),outer_k=3,inner_k=2,refit=FALSE)
+```
+
+### `coda_spatial_cv()` | Spatial hold-group-out validation
+
+**Cross-module recipe.** Primary treatment: [spatial-temporal](spatial-temporal.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_spatial_cv(x, coords, group, range, nugget = 0.05, shrinkage = 0, basis = NULL, total = 1)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Numeric matrix/data frame of named parts (rows are observations), or fitted series/block object where required. Positive parts for ILR; complete Hellinger and mixture methods admit zeros. |
+| `coords` | Two-column matrix of projected coordinates in a common distance unit; rows aligned to x. |
+| `group` | Spatial group label per row; groups are held out whole. |
+| `range` | Positive exponential e-folding distance, in coordinate units. |
+| `nugget` | Nonnegative independent nugget-to-spatial variance ratio. |
+| `shrinkage` | Isotropic covariance shrinkage fraction between zero and one. |
+| `basis` | Named orthonormal ILR basis or NULL for default Helmert. |
+| `total` | Positive closure total. |
+
+**What comes back.** Predictions, Aitchison errors and RMSE.
+
+**Interpretation and restrictions.** Groups must be defined independently of response. All sites of each group held out. Range, nugget and shrinkage fixed in advance; no buffered or nested tuning.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(707)
+x <- matrix(exp(rnorm(96)), 32, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+xy <- cbind(seq_len(32), rep(0,32))
+coda_spatial_cv(x, xy, rep(1:4, each = 8), range = 5)$rmse
+```
+
+### `coda_temporal_cv()` | Expanding-window compositional validation
+
+**Cross-module recipe.** Primary treatment: [spatial-temporal](spatial-temporal.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_temporal_cv(x, initial, h = 1, step = 1, lag = 1, lambda = 0, shrinkage = 0)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Numeric matrix/data frame of named parts (rows are observations), or fitted series/block object where required. Positive parts for ILR; complete Hellinger and mixture methods admit zeros. |
+| `initial` | Initial training length. |
+| `h` | Forecast horizon in observation steps. |
+| `step` | Spacing between forecast origins, in rows. |
+| `lag` | Positive integer VAR order. |
+| `lambda` | Nonnegative ridge penalty on lag coefficients (unscaled sum of squares). |
+| `shrinkage` | Isotropic covariance shrinkage fraction between zero and one. |
+
+**What comes back.** Aitchison errors by origin and horizon, horizon-specific RMSE.
+
+**Interpretation and restrictions.** Fixed model settings; refit at each origin using only earlier data. Overlapping horizons are not independent.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(707)
+x <- matrix(exp(rnorm(96)), 32, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+s <- coda_ts(x, seq_len(32))
+coda_temporal_cv(s, initial = 20, h = 2, lambda = 1)$rmse
+```
+
+### `coda_probability_relevance()` | Paired-draw compositional relevance
+
+**Cross-module recipe.** Primary treatment: [uncertainty](uncertainty.html).
+
+**Interface (reference, not a call):**
+
+```r
+coda_probability_relevance(x, y, threshold, source = c("posterior", "bootstrap", "simulation"), iid = FALSE)
+```
+
+**Arguments.**
+
+| Argument | Meaning in this interface |
+|---|---|
+| `x` | Composition matrix or supported data object; in relevance, paired positive draw matrix or three-dimensional array. For sensitivity, raw matrix may contain missing values requiring explicit handling. |
+| `y` | Positive compositional responses aligned with metadata; for relevance, paired draws matched to x. |
+| `threshold` | Positive pre-specified Aitchison distance threshold. |
+| `source` | Explicit draw provenance: posterior, bootstrap or simulation. |
+| `iid` | Compute binomial Monte Carlo standard error only if independent draws. |
+
+**What comes back.** List with comparison table, paired distance draws, provenance and interpretation.
+
+**Interpretation and restrictions.** Computes fraction of paired Aitchison distances at or above threshold. Source must be explicitly supplied. Bootstrap fraction is not posterior probability or frequentist p-value. IID Monte Carlo SE is meaningful only for independent draws, not autocorrelated MCMC.
+
+**Standalone help example (display only; local execution pending).**
+
+```r
+set.seed(505)
+x <- matrix(exp(rnorm(72)), 24, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+d <- data.frame(group = rep(1:8, each = 3), dose = rep(1:3, 8))
+coda_probability_relevance(x, x, 0.2, source = "simulation")
+```
+
+
+## References and further reading
+
+The bibliographic core is taken from the release candidate's recorded reference checks; technical documentation links are retained as sources for local verification. The entire historical bibliography has not been newly audited for this documentation update.
+
+- NIST/SEMATECH. Two-sample Hotelling T-squared test (technical reference). [https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/2samphot.htm](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/2samphot.htm)
+- CRAN. Repository policies. [https://cran.r-project.org/web/packages/policies.html](https://cran.r-project.org/web/packages/policies.html)
+- R Core Team. Writing R Extensions. [https://cran.r-project.org/doc/manuals/R-exts.html](https://cran.r-project.org/doc/manuals/R-exts.html)
+- CRAN. Submission checklist. [https://cran.r-project.org/web/packages/submission_checklist.html](https://cran.r-project.org/web/packages/submission_checklist.html)
+- Varma, S., & Simon, R. (2006). Bias in error estimation when using cross-validation for model selection. *BMC Bioinformatics*, 7, 91. [https://doi.org/10.1186/1471-2105-7-91](https://doi.org/10.1186/1471-2105-7-91)
+
+## Where to go next
+
+[Main tutorial](00-foundations-to-advanced-tutorial.html) · [Foundations and Aitchison geometry](fundamentals.html) · [Zeros, censoring, logratios and alternative geometry](preprocessing-transformations.html) · [Distributions, ordination and multivariate structure](multivariate-analysis.html) · [Regression and agricultural experimental design](experiment.html) · [Bootstrap, Bayesian inference, uncertainty and sensitivity](uncertainty.html) · [Selection, balances and compositional machine learning](prediction.html) · [Omics, relative differential analysis and interpretability](omics-interpretability.html) · [Spatial and temporal compositional workflows](spatial-temporal.html) · [Multiblock analysis, size-shape and mixture experiments](multiblock-mixtures.html) · [Real-data case studies: botanical morphometry and agricultural soils](real-cases.html)

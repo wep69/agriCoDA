@@ -1,0 +1,13 @@
+Independent NumPy/SciPy reference, 100 matrices (40 rows, D=2,3,5,10,30); seed=3030
+pca_total_variation: 2.48689957516e-14
+clr_reconstruction: 2.53130849615e-14
+pca_distance: 2.6645352591e-14
+pcoa_distance: 1.42108547152e-14
+basis_eigenvalues: 1.11022302463e-14
+basis_distance: 5.3290705182e-15
+biplot_reconstruction: 8.881784197e-16
+rho_symmetry: 0
+rho_identity: 2.49800180541e-16
+center_closure: 3.33066907388e-16
+One separated synthetic example: adjusted Rand index=1.000000; mean silhouette=0.921158; minimum silhouette=0.857831
+PASS: all 10 numerical identities within 1e-9. No R or optional backend runtime execution.

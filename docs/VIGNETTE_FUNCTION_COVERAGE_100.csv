@@ -1,0 +1,148 @@
+function,source_module,primary_vignette,documented_title,runtime_status
+coda_allometry,complete-mixtures,multiblock-mixtures.Rmd,Descriptive loglinear size-shape allometry,not_run
+coda_alpha,alternative,preprocessing-transformations.Rmd,Alpha power transformation,not_run
+coda_alpha_inv,alternative,preprocessing-transformations.Rmd,Inverse alpha transformation,not_run
+coda_alr,transformations,preprocessing-transformations.Rmd,Additive logratio coordinates,not_run
+coda_alr_inv,transformations,preprocessing-transformations.Rmd,Inverse additive logratio,not_run
+coda_amalgamation,selection,fundamentals.Rmd,Amalgamate composition parts by summation,not_run
+coda_anova,experiment,experiment.Rmd,Analysis of variance or deviance for compositional models,not_run
+coda_assumption_audit,uncertainty,uncertainty.Rmd,Audit compositional assumptions,not_run
+coda_audit,data,fundamentals.Rmd,Audit compositional input,not_run
+coda_balance,bases,preprocessing-transformations.Rmd,Compute a logratio balance,not_run
+coda_balance_learning,selection,prediction.Rmd,Greedy learning of an interpretable balance,not_run
+coda_basis,bases,preprocessing-transformations.Rmd,Construct an orthonormal Helmert basis,not_run
+coda_bayes,bayesian,uncertainty.Rmd,Conjugate Bayesian compositional center model,not_run
+coda_bayes_diagnostics,bayesian,uncertainty.Rmd,Bayesian sampling diagnostics,not_run
+coda_bayes_mixed,bayesian,uncertainty.Rmd,Bayesian multivariate random-intercept model,not_run
+coda_bayes_regression,bayesian,uncertainty.Rmd,Conjugate Bayesian joint logistic-normal regression,not_run
+coda_biplot,ordination,multivariate-analysis.Rmd,Compositional covariance biplot,not_run
+coda_block_bootstrap,bootstrap,uncertainty.Rmd,Circular moving-block bootstrap,not_run
+coda_bootstrap,bootstrap,uncertainty.Rmd,Row and stratified compositional bootstrap,not_run
+coda_bootstrap_ci,bootstrap,uncertainty.Rmd,Pointwise bootstrap confidence intervals,not_run
+coda_center,geometry,fundamentals.Rmd,Aitchison center,not_run
+coda_changepoint,temporal,spatial-temporal.Rmd,Descriptive compositional mean-change scan,not_run
+coda_chipower,alternative,preprocessing-transformations.Rmd,Fit a reusable ChiPower transformation,not_run
+coda_chipower_apply,alternative,preprocessing-transformations.Rmd,Apply fitted ChiPower transformation,not_run
+coda_close,data,fundamentals.Rmd,Close a composition,not_run
+coda_clr,geometry,fundamentals.Rmd,Centered logratio coordinates,not_run
+coda_clr_inv,geometry,fundamentals.Rmd,Inverse centered logratio,not_run
+coda_cluster,clustering,multivariate-analysis.Rmd,Clustering in Aitchison geometry,not_run
+coda_cluster_bootstrap,clustering,multivariate-analysis.Rmd,Bootstrap stability of clusters,not_run
+coda_cluster_stability,clustering,multivariate-analysis.Rmd,Subsampling stability of clusters,not_run
+coda_clustered_bootstrap,bootstrap,uncertainty.Rmd,Whole-cluster compositional bootstrap,not_run
+coda_cokriging,spatial,spatial-temporal.Rmd,Collocated separable compositional cokriging,not_run
+coda_complete_analysis,complete-mixtures,multiblock-mixtures.Rmd,Hellinger analysis of complete compositions,not_run
+coda_contrasts,inference,experiment.Rmd,Joint compositional contrasts,not_run
+coda_data,data,fundamentals.Rmd,Construct a compositional data object,not_run
+coda_density,distributions,multivariate-analysis.Rmd,Evaluate fitted compositional density,not_run
+coda_design,experiment,experiment.Rmd,Specify and validate an agricultural experimental design,not_run
+coda_differential,omics,omics-interpretability.Rmd,Two-group relative differential logratio tests,not_run
+coda_dirichlet,distributions,multivariate-analysis.Rmd,Fit a Dirichlet distribution by maximum likelihood,not_run
+coda_dirichlet_regression,regression,experiment.Rmd,Dirichlet regression,not_run
+coda_discriminant,multivariate-models,multivariate-analysis.Rmd,Discriminant analysis of compositions,not_run
+coda_dispersion,multivariate-models,multivariate-analysis.Rmd,Multivariate group dispersion,not_run
+coda_dist,geometry,fundamentals.Rmd,Aitchison distance,not_run
+coda_dynamic,temporal,spatial-temporal.Rmd,Vector autoregression in ILR,not_run
+coda_eda,visualization,fundamentals.Rmd,Exploratory compositional summaries,not_run
+coda_effect_size,inference,experiment.Rmd,Aitchison effect size between compositions,not_run
+coda_elasticnet,selection,prediction.Rmd,Constrained Gaussian elastic net,not_run
+coda_emmeans,inference,experiment.Rmd,Adjusted compositional centers on an explicit reference grid,not_run
+coda_equivalence,uncertainty,uncertainty.Rmd,Scalar and joint ILR equivalence,not_run
+coda_experiment,experiment,experiment.Rmd,Fit a model respecting the specified experimental design,not_run
+coda_feature_importance,learning,omics-interpretability.Rmd,Held-out pivot logratio permutation importance,not_run
+coda_forecast,temporal,spatial-temporal.Rmd,Joint compositional forecasts,not_run
+coda_glm,regression,experiment.Rmd,Generalized log-contrast regression,not_run
+coda_grouped_cv,learning,prediction.Rmd,Construct independent-group cross-validation folds,not_run
+coda_heatmap,multivariate-models,multivariate-analysis.Rmd,Heatmap of compositional variation or coordinates,not_run
+coda_highdim_benchmark,omics,omics-interpretability.Rmd,Compare learning strategies on shared outer folds,not_run
+coda_ilr,transformations,preprocessing-transformations.Rmd,Isometric logratio coordinates,not_run
+coda_ilr_inv,transformations,preprocessing-transformations.Rmd,Inverse isometric logratio,not_run
+coda_impute,preprocessing,preprocessing-transformations.Rmd,Reference logratio imputation of missing parts,not_run
+coda_inverse,transformations,preprocessing-transformations.Rmd,Invert a fitted transformation,not_run
+coda_isometry,comparison,preprocessing-transformations.Rmd,Compare coordinate distance geometry,not_run
+coda_joint_analysis,multiblock,multiblock-mixtures.Rmd,Descriptive multiblock RV association,not_run
+coda_kriging,spatial,spatial-temporal.Rmd,Separable compositional ordinary kriging,not_run
+coda_lasso,selection,prediction.Rmd,Constrained Gaussian LASSO,not_run
+coda_lm,regression,experiment.Rmd,Linear log-contrast regression,not_run
+coda_logcontrast,regression,experiment.Rmd,Log-contrast regression,not_run
+coda_logcontrast_penalized,selection,prediction.Rmd,Constrained Gaussian elastic-net logcontrast,not_run
+coda_logistic_normal,distributions,multivariate-analysis.Rmd,Fit a logistic-normal composition distribution,not_run
+coda_logistic_regression,regression,experiment.Rmd,Joint logistic-normal linear regression,not_run
+coda_manova,experiment,experiment.Rmd,Joint tests for multivariate linear models,not_run
+coda_map,spatial,spatial-temporal.Rmd,Plot spatial compositional predictions,not_run
+coda_methods,reporting,release-validation.Rmd,Inspect the agriCoDA method registry,not_run
+coda_mixed,experiment,experiment.Rmd,Coordinate-wise Gaussian mixed models,not_run
+coda_mixture,clustering,multivariate-analysis.Rmd,Logistic-normal mixture clustering,not_run
+coda_mixture_design,complete-mixtures,multiblock-mixtures.Rmd,Simplex-lattice mixture candidate design,not_run
+coda_mixture_regression,complete-mixtures,multiblock-mixtures.Rmd,Scheffe linear and quadratic mixture regression,not_run
+coda_ml,learning,prediction.Rmd,Fit a frozen compositional learning workflow,not_run
+coda_ml_unsupervised,learning,prediction.Rmd,Exploratory compositional PCA and clustering,not_run
+coda_model_compare,inference,experiment.Rmd,Compare nested compositional linear models,not_run
+coda_model_diagnostics,inference,experiment.Rmd,Exploratory model diagnostics,not_run
+coda_model_explain,learning,omics-interpretability.Rmd,Relative multiplicative prediction scenarios,not_run
+coda_multiblock,multiblock,multiblock-mixtures.Rmd,Aligned compositional multiblock preprocessing,not_run
+coda_multiblock_pca,multiblock,multiblock-mixtures.Rmd,Weighted concatenated multiblock PCA,not_run
+coda_multiblock_pls,multiblock,multiblock-mixtures.Rmd,Weighted multiblock PLS1,not_run
+coda_multinomial,regression,experiment.Rmd,Multinomial regression for compositional counts,not_run
+coda_multiverse,uncertainty,uncertainty.Rmd,Compositional multiverse analysis,not_run
+coda_nested_cv,learning,prediction.Rmd,Nested group-aware evaluation and final refit,not_run
+coda_network,omics,omics-interpretability.Rmd,Descriptive compositional association network,not_run
+coda_omics,omics,omics-interpretability.Rmd,Store raw omics measurements and library totals,not_run
+coda_omics_filter,omics,omics-interpretability.Rmd,Filter omics parts without losing raw totals,not_run
+coda_optimize,complete-mixtures,multiblock-mixtures.Rmd,Optimize a mixture over a finite candidate set,not_run
+coda_outliers,distributions,multivariate-analysis.Rmd,Exploratory compositional outlier flags,not_run
+coda_parametric_bootstrap,bootstrap,uncertainty.Rmd,Parametric compositional bootstrap,not_run
+coda_pareto,complete-mixtures,multiblock-mixtures.Rmd,Finite-candidate Pareto nondominance,not_run
+coda_pca,ordination,multivariate-analysis.Rmd,Principal component analysis in Aitchison geometry,not_run
+coda_pcoa,ordination,multivariate-analysis.Rmd,Classical principal coordinates analysis,not_run
+coda_permanova,multivariate-models,multivariate-analysis.Rmd,Permutational multivariate analysis of variance,not_run
+coda_perturb,geometry,fundamentals.Rmd,Aitchison perturbation,not_run
+coda_plr,transformations,preprocessing-transformations.Rmd,Pairwise logratios,not_run
+coda_pls,multivariate-models,multivariate-analysis.Rmd,Partial least squares with compositional predictors,not_run
+coda_posterior,bayesian,uncertainty.Rmd,Summarize Bayesian parameter draws,not_run
+coda_posterior_predict,bayesian,uncertainty.Rmd,Joint posterior predictions,not_run
+coda_power,geometry,fundamentals.Rmd,Aitchison powering,not_run
+coda_predict,regression,experiment.Rmd,Predict using a fitted compositional model,not_run
+coda_prior_sensitivity,bayesian,uncertainty.Rmd,Compare Bayesian prior specifications,not_run
+coda_probability_relevance,uncertainty,uncertainty.Rmd,Paired-draw compositional relevance,not_run
+coda_procrustes,comparison,preprocessing-transformations.Rmd,Symmetric Procrustes geometry comparison,not_run
+coda_proportionality,multivariate-models,multivariate-analysis.Rmd,Logratio variation or symmetric proportionality,not_run
+coda_random_forest,learning,prediction.Rmd,Optional compositional random forest,not_run
+coda_relevance,inference,experiment.Rmd,Assess point-estimate agronomic relevance,not_run
+coda_report,reporting,release-validation.Rmd,Export explicitly selected analytical results,not_run
+coda_residuals,inference,experiment.Rmd,Extract model residuals,not_run
+coda_robust_pca,ordination,multivariate-analysis.Rmd,MCD covariance principal component analysis,not_run
+coda_sbp,bases,preprocessing-transformations.Rmd,Construct a basis from a signed partition matrix,not_run
+coda_select_alr,comparison,preprocessing-transformations.Rmd,Rank candidate ALR denominators,not_run
+coda_select_balances,selection,prediction.Rmd,Rank prespecified balances using selection CV,not_run
+coda_select_parts,selection,prediction.Rmd,Training-only part screening,not_run
+coda_sensitivity,uncertainty,uncertainty.Rmd,Auditable compositional sensitivity analysis,not_run
+coda_simulate,distributions,multivariate-analysis.Rmd,Generate compositions from a fitted distribution,not_run
+coda_size_shape,complete-mixtures,multiblock-mixtures.Rmd,Geometric mean size and logratio shape,not_run
+coda_sparse_pca,ordination,multivariate-analysis.Rmd,Sparse PCA of ILR coordinates,not_run
+coda_spatial_cv,spatial,spatial-temporal.Rmd,Spatial hold-group-out validation,not_run
+coda_spatial_simulate,spatial,spatial-temporal.Rmd,Joint conditional spatial simulation,not_run
+coda_stability_selection,selection,prediction.Rmd,Descriptive stability of selected logcontrast parts,not_run
+coda_subcomposition,geometry,fundamentals.Rmd,Extract a subcomposition,not_run
+coda_svm,learning,prediction.Rmd,Optional compositional support vector machine,not_run
+coda_temporal_cv,temporal,spatial-temporal.Rmd,Expanding-window compositional validation,not_run
+coda_ternary,visualization,fundamentals.Rmd,Plot a three-part composition,not_run
+coda_total_relative,complete-mixtures,multiblock-mixtures.Rmd,Separate total magnitude from relative composition,not_run
+coda_total_variation,geometry,fundamentals.Rmd,Total compositional variation,not_run
+coda_transform,transformations,preprocessing-transformations.Rmd,Create a reusable transformation specification,not_run
+coda_transform_apply,transformations,preprocessing-transformations.Rmd,Apply a transformation to new data,not_run
+coda_transform_benchmark,comparison,preprocessing-transformations.Rmd,Compare candidate compositional transformations,not_run
+coda_ts,temporal,spatial-temporal.Rmd,Regular compositional time series,not_run
+coda_uncertainty,uncertainty,uncertainty.Rmd,Summarize uncertainty draws,not_run
+coda_uncertainty_propagate,uncertainty,uncertainty.Rmd,Monte Carlo propagation of input uncertainty,not_run
+coda_variation,geometry,fundamentals.Rmd,Logratio variation matrix,not_run
+coda_variogram,spatial,spatial-temporal.Rmd,Empirical ILR cross-variograms,not_run
+coda_wavelet,temporal,spatial-temporal.Rmd,Multivariate Haar wavelet decomposition,not_run
+coda_weighted_clr,weights,preprocessing-transformations.Rmd,Weighted centered logratios,not_run
+coda_weighted_ilr,weights,preprocessing-transformations.Rmd,Weighted isometric logratio coordinates,not_run
+coda_weighted_ilr_inv,weights,preprocessing-transformations.Rmd,Inverse weighted ILR,not_run
+coda_xgboost,learning,prediction.Rmd,Optional compositional gradient boosting,not_run
+coda_zero_audit,data,preprocessing-transformations.Rmd,Locate zeros without replacement,not_run
+coda_zero_censored,preprocessing,preprocessing-transformations.Rmd,Detection-limit multiplicative replacement,not_run
+coda_zero_replace,preprocessing,preprocessing-transformations.Rmd,Explicit multiplicative zero replacement,not_run
+coda_zero_sensitivity,preprocessing,preprocessing-transformations.Rmd,Sensitivity to multiplicative zero replacement,not_run

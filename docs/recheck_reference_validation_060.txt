@@ -1,0 +1,12 @@
+constraint: 2.22044604925e-16
+objective_gap: 7.5529860144e-13
+scale_prediction: 2.72004641033e-15
+ridge_rotation: 3.10862446895e-15
+pivot_preservation: 1.94908554001e-15
+amalgamation_closure: 4.4408920985e-16
+balance_scale: 9.99200722163e-16
+prox_residual: 9.96853202733e-10
+fixture coefficients: [ 0.92393966  0.89116241 -0.89116241  0.         -0.         -0.        ]
+illustrative_row_cv_rmse: 0.13624462; group_overlap_sum: 137
+illustrative_group_cv_rmse: 1.08315798; group_overlap_sum: 0
+PASS independent checks; no R execution.

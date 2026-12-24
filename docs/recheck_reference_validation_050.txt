@@ -1,0 +1,14 @@
+100 matrices; 7 numerical identities; absolute max error:
+posterior_scale_identity 4.26325641456e-14
+rotation_mean 3.33066907388e-16
+rotation_scale 4.26325641456e-14
+predictive_closure 4.4408920985e-16
+contrast_variance 6.93889390391e-17
+scalar_tost_identity 0
+joint_bound 0
+Prior-predictive 95% marginal interval coverage: 948/1000 = 0.9480
+Direct posterior sample mean max abs error B: 0.0010673831
+Direct posterior sample mean max abs error Sigma: 0.0018973251
+Gibbs independent smoke test: 4 x 800 retained draws; minimum covariance eigenvalue: 0.046713461
+Gibbs posterior mean of slope and first variances: [0.61108, 0.20542, 0.2077, 0.52349]
+Clustered normal mean example (300 repetitions; 399 bootstrap replicates): row=185/300, cluster=281/300

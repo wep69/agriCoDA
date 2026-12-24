@@ -1,0 +1,71 @@
+# agriCoDA 1.0.0 RC | local execution pending
+# Run in a fresh R session after installation. Optional backends are guarded.
+library(agriCoDA)
+set.seed(260818)
+f <- read.csv(system.file("extdata","reference_060.csv",package="agriCoDA"))
+x <- as.matrix(f[c("A","B","C","D","E")]); y <- f$y
+lc <- coda_logcontrast(x,y)
+print(lc$part_coefficients)
+stopifnot(abs(sum(lc$part_coefficients))<1e-8)
+print(coda_predict(lc,x[1:4,,drop=FALSE]))
+print(coda_model_diagnostics(lc))
+# Synthetic binary outcome for demonstrating a link, not a disease study.
+yb <- rbinom(nrow(x),1,plogis(log(x[,"A"]/x[,"B"])))
+gl <- coda_glm(x,yb)
+print(head(predict(gl,x)))
+
+f <- read.csv(system.file("extdata","reference_040.csv",package="agriCoDA"))
+x <- as.matrix(f[c("A","B","C")]); dat <- data.frame(group=factor(f$group))
+fit <- coda_logistic_regression(x,dat,~group)
+print(coda_manova(fit))
+if(requireNamespace("DirichletReg",quietly=TRUE)) {
+  dr <- coda_dirichlet_regression(x,dat,~group)
+  print(head(predict(dr,dat)))
+} else message("SKIP: DirichletReg unavailable")
+if(requireNamespace("nnet",quietly=TRUE)) {
+  counts <- t(vapply(seq_len(nrow(x)),function(i) as.numeric(rmultinom(1,100,x[i,])),numeric(3)))
+  colnames(counts)<-colnames(x)
+  mn <- coda_multinomial(counts,dat,~group)
+  print(head(predict(mn,dat)))
+} else message("SKIP: nnet unavailable")
+
+set.seed(404)
+V <- coda_basis(c("leaf","stem","root"))
+d <- expand.grid(trt=factor(c("A","B","C")),block=factor(1:20))
+d$id <- seq_len(nrow(d))
+z <- matrix(rnorm(nrow(d)*2,sd=.5),nrow(d),2,dimnames=list(NULL,colnames(V)))
+z[,1] <- z[,1]+.5*as.integer(d$trt)
+Y <- coda_ilr_inv(z,V,total=100)
+spec <- coda_design(d,"DBC","trt","id",block="block")
+m <- coda_experiment(Y,spec,total=100)
+print(coda_manova(m,test="Pillai"))
+print(coda_anova(m))
+print(coda_model_diagnostics(m))
+
+sq <- expand.grid(row=1:4,col=1:4)
+sq$trt <- factor((sq$row+sq$col-2)%%4)
+sq$id <- seq_len(nrow(sq))
+print(coda_design(sq,"DQL","trt","id",row="row",column="col"))
+fac <- expand.grid(a=c("A","B"),b=c("C","D"),block=1:4)
+fac$id <- seq_len(nrow(fac))
+print(coda_design(fac,"factorial",c("a","b"),"id",block="block"))
+if(requireNamespace("nlme",quietly=TRUE)) {
+  sp <- expand.grid(sub=c("L","H"),main=c("A","B"),block=1:12)
+  sp$whole <- interaction(sp$block,sp$main); sp$id<-seq_len(nrow(sp))
+  ds <- coda_design(sp,"splitplot",c("main","sub"),"id",block="block",wholeplot="whole")
+  zs <- matrix(rnorm(nrow(sp)*2),ncol=2,dimnames=list(NULL,colnames(V)))
+  zs <- zs+matrix(rnorm(nlevels(sp$whole)*2),ncol=2)[as.integer(sp$whole),]
+  ms <- coda_experiment(coda_ilr_inv(zs,V),ds)
+  print(coda_anova(ms))
+}
+
+red <- coda_logistic_regression(Y,spec$data,~block,total=100)
+print(coda_model_compare(red,m,test="Pillai"))
+means <- coda_emmeans(m,spec$data,group=spec$data$trt)
+print(means$centers)
+cc <- coda_contrasts(means,adjust="holm")
+print(cc$table)
+print(cc$clr_difference)
+print(cc$perturbation)
+print(coda_effect_size(means$centers,means$centers))
+print(coda_relevance(means$centers,means$centers,threshold=.3))

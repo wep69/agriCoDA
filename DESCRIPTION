@@ -1,0 +1,35 @@
+Package: agriCoDA
+Type: Package
+Title: Compositional Data Analysis for Agricultural and Environmental Sciences
+Version: 1.0.0
+Authors@R: person("agriCoDA", "Development Team", email = "maintainer@example.invalid", role = c("aut", "cre"))
+Description: Provides a lightweight foundation for compositional data analysis,
+    including validated data containers, closure, logratio transformations,
+    orthonormal bases, balances, Aitchison geometry, exploratory summaries and
+    ternary visualization, explicit zero replacement, missing data reference
+    imputation, power transformations, weighted geometry, comparative
+    diagnostics, fitted compositional distributions, multivariate ordination,
+    clustering and stability, and optional engines for sparse and robust PCA,
+    Gaussian mixtures, PLS, discriminant analysis and permutation tests,
+    log-contrast regression, joint logistic-normal linear models, explicit
+    experimental designs, compositional contrasts and optional Dirichlet,
+    multinomial and coordinate-wise mixed models, plus explicit bootstrap,
+    conjugate Bayesian and joint random-intercept ILR models, uncertainty
+    propagation, equivalence and sensitivity audits, plus constrained
+    log-contrast regularization, balance learning, fold-local supervised
+    learning, grouped nested validation and relative omics workflows, plus
+    separable spatial prediction, vector autoregression, multiblock ordination,
+    complete compositions, size-shape analysis and mixture experiments,
+    with a method registry and portable reporting.
+    Preserves original totals and makes preprocessing
+    decisions explicit. Intended for scientific workflows in agriculture and
+    environmental sciences.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: stats, graphics, utils, grDevices, tools
+Suggests: compositions, coda.base, easyCODA, Compositional, MASS, cluster, elasticnet, mclust, pls, vegan,
+    DirichletReg, nnet, nlme, posterior, ranger, xgboost, e1071,
+    robCompositions, zCompositions, gstat, vars, waveslim, multiblock, mixexp,
+    knitr, rmarkdown, datasets
+VignetteBuilder: knitr

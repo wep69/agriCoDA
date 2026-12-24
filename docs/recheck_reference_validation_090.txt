@@ -1,0 +1,12 @@
+Python 3.13.5, NumPy 2.3.5, SciPy 1.17.0, sklearn 1.8.0
+24 scenarios, 9600 replications; seed 9090; no R runtime.
+('power', 'gaussian') range 0.1225 0.8175
+('power', 't5') range 0.145 0.82
+('type_I', 'gaussian') range 0.03 0.0675
+('type_I', 't5') range 0.04 0.0725
+Iris n= 150 PCA fractions= [0.96799262 0.02734587 0.00466152]
+   species  n  geometric_mean_size_cm  shape_1  shape_2  shape_3  shape_4
+    setosa 50                1.538092 0.495458 0.338030 0.144032 0.022480
+versicolor 50                3.082886 0.416181 0.193656 0.297892 0.092271
+ virginica 50                3.829568 0.384671 0.173454 0.324135 0.117740
+Pooled allometry slopes= [ 0.3030086  -0.12945307  1.4291879   2.39725657]

@@ -1,0 +1,13 @@
+zero_sum: 2.02615701994e-15
+scalar_basis_invariance: 1.31006316906e-14
+scalar_covariance_invariance: 3.12250225676e-17
+scale_invariance: 2.44249065418e-15
+center_invariance: 1.66533453694e-16
+center_closure: 4.4408920985e-16
+contrast_distance_invariance: 2.22044604925e-16
+contrast_F_invariance: 3.10862446895e-15
+contrast_p_invariance: 1.7763568394e-15
+contrast_QR_variance: 1.21430643318e-17
+null_calibration: B=2000, rejection_rate=0.047000, MCSE=0.004732
+fixture: distance=1.035956679, F=14.20598507, p=9.866186269e-06
+PASS: independent numerical specification only; R implementation not executed.
