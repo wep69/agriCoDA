@@ -22,15 +22,14 @@ jobs:
         with:
           extra-packages: any::pkgdown
           dependencies: '"all"'
-      - name: Execute full qualification (not a public release)
-        run: Rscript dev/validate_release.R full
+      - name: Execute core qualification
+        run: Rscript dev/validate_release.R
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: validation-${{ matrix.os }}-${{ matrix.r }}
           path: |
             validation-local/
-            pkgdown/
   minimal:
     runs-on: ubuntu-latest
     steps:

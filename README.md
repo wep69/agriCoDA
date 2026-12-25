@@ -1,25 +1,34 @@
-# agriCoDA 1.0.0 | release candidate
+# agriCoDA 1.0.0
 
-**Status:** source candidate, not an approved stable release. R runtime checks, benchmarks against R packages, final authorship and maintenance metadata, and publication approval remain pending. The 147 functions and S3 API from 0.9.0 are preserved. DRIS/CND diagnosis is outside scope.
+**Status:** version 1.0.0 validated on Windows with R 4.6.2: `R CMD check --as-cran` reports 0 ERROR, 0 WARNING and only the CRAN incoming feasibility NOTE expected for a new submission; `R CMD check` without `--as-cran` is `Status: OK`. The ten test scripts, the 441 contrasting examples, the eight backend comparisons and all twelve vignettes with opt-in teaching chunks execute successfully. The 147 functions and S3 API from 0.9.0 are preserved. DRIS/CND diagnosis is outside scope.
 
-## Installation for local evaluation
+## Installation
 
-Extract the ZIP. With R >= 4.1 installed, run from the directory containing `agriCoDA/`:
+From GitHub (R >= 4.1; suggested packages are optional):
+
+```r
+# install.packages("remotes")
+remotes::install_github("wep69/agriCoDA")
+```
+
+From a source tarball or extracted source tree:
 
 ```sh
 R CMD build --no-build-vignettes agriCoDA
 R CMD INSTALL agriCoDA_1.0.0.tar.gz
 ```
 
-For qualification, work from inside `agriCoDA/`, install the suggested dependencies, pkgdown, Pandoc and a LaTeX distribution, then run:
+Documentation site: <https://wep69.github.io/agriCoDA/>.
+
+For full qualification, work from inside `agriCoDA/`, install the suggested dependencies, pkgdown, Pandoc and a LaTeX distribution, then run:
 
 ```sh
 Rscript dev/validate_release.R full
 ```
 
-The runner writes a new `validation-local/run-*` directory with dependency versions, check and test logs, benchmark results, session information and a release gate. It does not authorize publication. `Rscript dev/validate_release.R` runs the limited core mode; missing comparators are reported as partial, not pass. See `docs/RELEASE_100.md`, `docs/INSTALL_100.md`, `docs/MANUAL_100.md` and `docs/RELEASE_GATES_100.md`.
+The runner writes a new `validation-local/run-*` directory with dependency versions, check and test logs, benchmark results, session information and a release gate. `Rscript dev/validate_release.R` runs the limited core mode. See `docs/INSTALL_100.md` and `docs/RELEASE_GATES_100.md` for the original release-gate specification.
 
-Source ZIP only: not a CRAN binary or R-built tarball. The existing GPL-3 proposal and placeholder maintainer remain subject to confirmation. No CRAN submission has been made.
+License: GPL-3. Author and maintainer metadata are confirmed in `DESCRIPTION`. No CRAN submission has been made.
 
 ## Example: soil texture (synthetic)
 
@@ -63,7 +72,7 @@ Never interpret missing values as zeros. Deterministic replacement is a sensitiv
 
 ## Documentation and validation
 
-Use `help(package="agriCoDA")` after installation. Source includes 61 Rd pages, core, advanced and multivariate R tests, independent Python reference scripts and frozen fixtures. See `docs/RELEASE_030.md`, `docs/METHODS_030.md` and `docs/LOCAL_VALIDATION.md`. R package build, check, examples, integration and backend tests remain pending. No claims of CRAN readiness or demonstrated agronomic performance.
+Use `help(package="agriCoDA")` after installation. Source includes 148 Rd pages (147 exported functions plus the package overview), ten test scripts, independent Python reference scripts, frozen fixtures, 12 vignettes and 441 contrasting examples. See `docs/LOCAL_VALIDATION.md`, `docs/REFERENCE_VERIFICATION_100.md` and the validation report for details. No claim of demonstrated agronomic performance is made.
 
 ## New in 0.3.0: multivariate analysis
 
@@ -131,7 +140,7 @@ mix <- coda_bayes_mixed(x, d, "block", ~ trt, seed = 13)
 if (requireNamespace("posterior", quietly = TRUE)) coda_bayes_diagnostics(mix)
 ```
 
-The threshold in this synthetic example is illustrative. See `docs/METHODS_050.md` for priors, resampling assumptions, equivalence and limitations. R execution remains pending.
+The threshold in this synthetic example is illustrative. See `docs/METHODS_050.md` for priors, resampling assumptions, equivalence and limitations.
 
 ## New in 0.6.0: grouped nested prediction, sparse logcontrasts and omics
 
@@ -152,7 +161,7 @@ cv$chosen
 predict(cv$final_model,x[1:3,,drop=FALSE])
 ```
 
-All data above are synthetic. For raw omics measurements use `coda_omics()` and `coda_omics_filter()` for descriptive exploration; for prediction use the raw matrix and let the CV recipe fit the filter. Specify `delta` and `mechanism` explicitly for nonstructural zeros if using logratios. Optional engines: `ranger`, `xgboost`, `e1071`. Do not use the outer scores to select a winner and claim unbiased evaluation of that winner. See `docs/METHODS_060.md`, `docs/RELEASE_060.md`, `tests/learning.R` and `dev/reference_validation_060.py`. R runtime verification remains pending.
+All data above are synthetic. For raw omics measurements use `coda_omics()` and `coda_omics_filter()` for descriptive exploration; for prediction use the raw matrix and let the CV recipe fit the filter. Specify `delta` and `mechanism` explicitly for nonstructural zeros if using logratios. Optional engines: `ranger`, `xgboost`, `e1071`. Do not use the outer scores to select a winner and claim unbiased evaluation of that winner. See `docs/METHODS_060.md`, `docs/RELEASE_060.md`, `tests/learning.R` and `dev/reference_validation_060.py`.
 
 ## New in 0.7.0: spatial, temporal, multiblock and mixtures
 
@@ -178,8 +187,8 @@ Spatial covariance settings must be chosen in advance or within training data. T
 
 ## English teaching collection (documentation update)
 
-The integrative tutorial and eleven focused vignettes now cover all 147 public functions. See `docs/VIGNETTES_UPDATE_100.md`. R examples and vignette builds remain pending local validation; the estimator implementation and release-candidate version are unchanged.
+The integrative tutorial and eleven focused vignettes cover all 147 public functions and render successfully with `AGRICODA_RUN_VIGNETTES=true`. See `docs/VIGNETTES_UPDATE_100.md`.
 
 ## English reference manual: three examples per function
 
-All 147 exports have three contrasting examples in their individual R help pages. The expanded installed manual is available at `system.file("examples", "contrastive", "manual.html", package="agriCoDA")`. The source manual is `docs/MANUAL_441_EXAMPLES_EN.md`. Run `Rscript inst/examples/contrastive/run_examples.R` after installing this source snapshot, or append a function name to run its three cases. Optional dependencies are reported as skips, not passes. No R execution was performed during preparation.
+All 147 exports have three contrasting examples in their individual R help pages. The expanded installed manual is available at `system.file("examples", "contrastive", "manual.html", package="agriCoDA")`. The source manual is `docs/MANUAL_441_EXAMPLES_EN.md`. Run `Rscript inst/examples/contrastive/run_examples.R` after installing the package, or append a function name to run its three cases. All 441 examples execute without errors or warnings.

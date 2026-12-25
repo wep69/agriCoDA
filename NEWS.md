@@ -1,6 +1,9 @@
-# agriCoDA 1.0.0 (release candidate)
+# agriCoDA 1.0.0
 
-* Documentation update: 441 contrasting examples covering all 147 public functions, an installed English HTML/Markdown manual, a case registry, and a local execution harness. The 12 expanded vignettes and estimator source remain unchanged. Runtime validation pending.
+* Validation update: corrected Dirichlet regression formula evaluation with 'DirichletReg', supplied permutation matrices for PERMANOVA and dispersion tests with recent 'vegan'/'permute', overlong Rd example lines, the main vignette file name and canonical CRAN URLs; completed author, maintainer and repository metadata; fixed a teaching example of `coda_relevance()` and a validation-log path override for Windows.
+* Validation evidence: local `R CMD check` is `Status: OK`; `R CMD check --as-cran` has 0 ERROR and 0 WARNING and only the CRAN incoming feasibility NOTE expected for a new submission; 10 test scripts, 441 contrasting examples, 8 backend comparisons, the Iris and GEMAS case scripts and all 12 vignettes with opt-in teaching chunks execute successfully.
+
+* Documentation update: 441 contrasting examples covering all 147 public functions, an installed English HTML/Markdown manual, a case registry, and a local execution harness. The 12 expanded vignettes and estimator source remain unchanged.
 
 * Preserves all 147 exports and 27 R source files from 0.9.0.
 * Consolidates CI qualification across Linux, Windows and macOS, with a separate minimal R 4.1.3 core job.

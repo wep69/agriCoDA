@@ -21,11 +21,11 @@ Description: Provides a lightweight foundation for compositional data analysis,
     random-intercept isometric log-ratio models, uncertainty propagation,
     equivalence and sensitivity audits, plus constrained log-contrast
     regularization, balance learning, fold-local supervised learning, grouped
-    nested validation and relative omics workflows, plus separable spatial
-    prediction, vector autoregression, multi-block ordination, complete
-    compositions, size-shape analysis and mixture experiments, with a method
-    registry and portable reporting. Preserves original totals and makes
-    preprocessing decisions explicit. Intended for scientific workflows in
+    nested validation and relative high-throughput workflows, plus separable
+    spatial prediction, vector autoregressive models, multi-block ordination,
+    complete compositions, size-shape analysis and mixture experiments, with a
+    method registry and portable reporting. Preserves original totals and makes
+    pre-processing decisions explicit. Intended for scientific workflows in
     agriculture and environmental sciences.
 License: GPL-3
 Encoding: UTF-8
