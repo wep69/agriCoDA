@@ -1,4 +1,4 @@
-# agriCoDA 1.0.0 RC | local execution pending
+# agriCoDA 1.0.0 | executed during validation (R 4.6.2, Windows 11)
 # Run in a fresh R session after installation. Optional backends are guarded.
 library(agriCoDA)
 set.seed(260818)

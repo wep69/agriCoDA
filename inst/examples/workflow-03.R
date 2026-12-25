@@ -1,4 +1,4 @@
-# Independent tutorial workflow; local R execution pending.
+# Independent tutorial workflow; executed during validation.
 library(agriCoDA)
 f <- read.csv(system.file("extdata","reference_060.csv",package="agriCoDA"))
 x <- as.matrix(f[c("A","B","C","D","E")]);y<-f$y

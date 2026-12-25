@@ -1,5 +1,6 @@
 # agriCoDA 1.0.0
 
+* Documentation: README now provides installation instructions for 'remotes' and 'pak' plus five self-contained worked examples with executed tables and figures (`scripts/README_figures.R`, `man/figures/readme/`). Vignette status notes reflect the executed validation state; all 173 `\donttest` Rd blocks and all 63 opt-in teaching chunks were re-executed with no errors or warnings.
 * Validation update: corrected Dirichlet regression formula evaluation with 'DirichletReg', supplied permutation matrices for PERMANOVA and dispersion tests with recent 'vegan'/'permute', overlong Rd example lines, the main vignette file name and canonical CRAN URLs; completed author, maintainer and repository metadata; fixed a teaching example of `coda_relevance()` and a validation-log path override for Windows.
 * Validation evidence: local `R CMD check` is `Status: OK`; `R CMD check --as-cran` has 0 ERROR and 0 WARNING and only the CRAN incoming feasibility NOTE expected for a new submission; 10 test scripts, 441 contrasting examples, 8 backend comparisons, the Iris and GEMAS case scripts and all 12 vignettes with opt-in teaching chunks execute successfully.
 

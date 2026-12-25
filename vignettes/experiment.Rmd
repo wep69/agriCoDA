@@ -14,7 +14,7 @@ knitr::opts_chunk$set(eval = FALSE, error = FALSE, collapse = TRUE, comment = "#
 run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false")), "true")
 ```
 
-> **Execution status.** Written for agriCoDA 1.0.0 RC. R/Rscript were unavailable during preparation. Teaching chunks and help examples are supplied for local evaluation, not represented as executed R results. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines may be absent. No specialized DRIS/CND diagnosis is included.
+> **Execution status.** Written for agriCoDA 1.0.0. Teaching chunks are opt-in: set the environment variable `AGRICODA_RUN_VIGNETTES=true` before rendering to execute them. All teaching chunks and 441 contrasting help examples were executed during validation with R 4.6.2. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines are checked with `requireNamespace()`. No specialized DRIS/CND diagnosis is included.
 
 **Learning level:** Intermediate to advanced.
 
@@ -143,13 +143,13 @@ The Aitchison effect size is the norm of the difference of centers in ILR space.
 
 Check the model matrix rank, residual degrees of freedom, residual covariance, outliers and the match between fitted and observed designs before interpreting a treatment test. Marginal Shapiro-Wilk tests, even adjusted for multiplicity, cannot establish joint normality. Inspect residuals along chosen balances and their joint geometry. A coordinate-wise mixed-model fit requires inspection of its backend variance components, convergence and residual correlation. Do not remove unusual observations automatically. Inference must remain conditional on the design, scientific population and observed support.
 
-The independent reference fixture `reference_040_expected.csv` contains a distance of approximately 1.036, global F of 14.206, and p about 0.00000987 for its particular two-group synthetic contrast. These are independent Python reference results, not outputs of the RC package. The exact values are supplied as an equality target for local R verification. An applied report would describe how the composition changed, whether this magnitude matters, which assumptions were checked and what cannot be concluded about absolute biomass or causal mechanisms. A synthetic example cannot establish agronomic evidence.
+The independent reference fixture `reference_040_expected.csv` contains a distance of approximately 1.036, global F of 14.206, and p about 0.00000987 for its particular two-group synthetic contrast. These are independent Python reference results, not outputs of the R package. The exact values are supplied as an equality target for local R verification. An applied report would describe how the composition changed, whether this magnitude matters, which assumptions were checked and what cannot be concluded about absolute biomass or causal mechanisms. A synthetic example cannot establish agronomic evidence.
 
 **Exercise 1.** Why is a DBC not a DIC with extra observations? Blocks encode restricted randomization and provide within-block comparisons. Model and resampling must preserve the experimental unit. **Exercise 2.** Why does a model of percentages not automatically answer a question about productivity? The total biomass is a separate variable. **Exercise 3.** Compare reduced and full fixed models. State the estimand before reading p-values. **Exercise 4.** For an interaction, construct balanced versus observed-frequency reference grids and describe how weighting changes the marginal question. **Exercise 5.** Explain why separate coordinate tests from a split-plot model cannot be labeled a joint multivariate test. Cross-coordinate covariance and joint calibration are absent. **Exercise 6.** Propose a biologically meaningful equivalence margin and identify what data are needed to justify it.
 
 ## Function reference and independent practice recipes
 
-The reference cards reproduce the actual RC interfaces, documented returns, and restrictions. Each example is independent. Reference signatures are not calls, and local runtime validation is pending. Cross-module recipes are identified explicitly.
+The reference cards reproduce the actual 1.0.0 interfaces, documented returns, and restrictions. Each example is independent; reference signatures are not calls, and all 441 contrasting help examples were executed during validation. Cross-module recipes are identified explicitly.
 
 ### `coda_anova()` | Analysis of variance or deviance for compositional models
 
@@ -170,7 +170,7 @@ coda_anova(object, test = c("Pillai", "Wilks", "Hotelling-Lawley", "Roy"))
 
 **Interpretation and restrictions.** Fixed independent models use sequential tests; coordinate-wise mixed models use approximate marginal F with Holm adjustment across non-intercept terms and coordinates. No joint mixed inference.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -203,7 +203,7 @@ coda_contrasts(object, contrasts = NULL, adjust = "holm", level = 0.95)
 
 **Interpretation and restrictions.** Uses rank-one multivariate general linear hypotheses (Hotelling-type F). Independent Gaussian errors and full covariance assumed. Pairwise contrasts default; custom named zero-sum rows accepted. Multiplicity adjustment applies to global p-values, not intervals.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -241,7 +241,7 @@ coda_design(data, type = c("DIC", "DBC", "DQL", "factorial", "splitplot", "repea
 
 **Interpretation and restrictions.** DIC requires replication; DBC and DQL require complete layouts; blocked factorial requires complete cells once per block. Splitplot requires globally unique wholeplot identifiers with a complete subplot factorial. Repeated design requires integer time indices, constant treatment within unit and replicated units per treatment. Layout checks do not prove randomization.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -273,7 +273,7 @@ coda_dirichlet_regression(y, data, rhs = ~1, total = 1)
 
 **Interpretation and restrictions.** Strictly positive response, closed to one. Alternative mean/precision parametrization with constant precision. No automatic zero replacement, random effects, or dispersion formula. Inspect backend fit.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -306,7 +306,7 @@ coda_effect_size(x, y)
 
 **Interpretation and restrictions.** Aligned strictly positive compositions. Distance is a magnitude, not a signed or causal effect. Relative change is centered by geometric mean; it is not raw partwise fold change.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -339,7 +339,7 @@ coda_emmeans(object, grid, group = NULL, weights = NULL, level = 0.95)
 
 **Interpretation and restrictions.** Only for joint independent Gaussian ILR model. Grid and scientific weights must be supplied; equal weights within group by default. Inverse averaged linear predictor is not arithmetic mean. Intervals are coordinate-wise, not simultaneous simplex regions.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -372,7 +372,7 @@ coda_experiment(y, design, basis = NULL, total = 1)
 
 **Interpretation and restrictions.** Fixed-effects designs fit Gaussian ILR errors jointly; mixed designs fit coordinate-wise. No silent simplification of strata.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -408,7 +408,7 @@ coda_glm(x, y, family = stats::binomial(), data = NULL, rhs = ~1, basis = NULL)
 
 **Interpretation and restrictions.** Independent scalar responses; binary, Poisson, Gaussian, Gamma and quasi families. Binary response is 0/1; no grouped trials, offsets or weights. Check separation and overdispersion.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -446,7 +446,7 @@ predict(object, newdata, data = NULL, type = c("response", "link"), ...)
 
 **Interpretation and restrictions.** Fits independent Gaussian errors with a complete unscaled ILR block and additive ordinary covariates. No imputation or variable selection.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -479,7 +479,7 @@ coda_logcontrast(x, y, data = NULL, rhs = ~1, basis = NULL)
 
 **Interpretation and restrictions.** Alias for ordinary linear log-contrast regression. Coefficients sum to zero and are invariant to common positive rescaling.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -517,7 +517,7 @@ predict(object, newdata, type = NULL, ...)
 
 **Interpretation and restrictions.** Assumes independent Gaussian ILR errors with common covariance. Requires full rank and nonsingular residual covariance. Inverse mean in ILR gives the compositional center, not the arithmetic mean. Two parts reduce to ordinary linear regression.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -548,7 +548,7 @@ coda_manova(object, test = c("Pillai", "Wilks", "Hotelling-Lawley", "Roy"))
 
 **Interpretation and restrictions.** Joint independent Gaussian ILR model only. Type I tests are order dependent in nonorthogonal designs. Two-part responses use ordinary F. Coordinate-wise mixed models are refused.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -590,7 +590,7 @@ predict(object, newdata, type = c("center", "ilr"), ...)
 
 **Interpretation and restrictions.** Separate fits do not model cross-coordinate residual or random-effect covariance. Estimates and tests may depend on basis. No joint MANOVA or global contrasts. Correlation is an optional AR1 formula; prediction uses fixed effects only. Inspect convergence and grouping.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -626,7 +626,7 @@ coda_model_compare(reduced, full, test = c("Pillai", "Wilks", "Hotelling-Lawley"
 
 **Interpretation and restrictions.** Only joint Gaussian ILR fixed models with identical data, response and basis. Reduced design must be strictly nested. No cross-family AIC or REML comparison.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -657,7 +657,7 @@ coda_model_diagnostics(object)
 
 **Interpretation and restrictions.** Shapiro tests are marginal, adjusted by Holm; they do not establish joint normality. GLM uses Pearson dispersion, not Shapiro tests. Mixed-model covariance and convergence require backend inspection.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -691,7 +691,7 @@ coda_multinomial(y, data, rhs = ~1, total = 1, maxit = 200L)
 
 **Interpretation and restrictions.** Nonnegative integer counts with positive row totals; sampling zeros allowed. All categories observed in training. Conditional multinomial likelihood, not Dirichlet-multinomial or zero-inflated.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -726,7 +726,7 @@ coda_predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Scalar models receive new compositions and optional ordinary covariates through data. Composition-response models receive new metadata. Logistic-normal and coordinate-wise mixed models return centers by default; Dirichlet and multinomial return means.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -758,7 +758,7 @@ coda_relevance(x, y, threshold)
 
 **Interpretation and restrictions.** Threshold must be scientifically justified and specified before analysis. No uncertainty, equivalence claim or causal interpretation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -787,7 +787,7 @@ coda_residuals(object)
 
 **Interpretation and restrictions.** Raw ILR residuals for joint Gaussian model, normalized coordinate residuals for nlme, backend default for scalar lm/glm. Dirichlet/count residuals not standardized here.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(404)
@@ -819,7 +819,7 @@ coda_basis(parts)
 
 **Interpretation and restrictions.** Column k contrasts the first k parts positively against part k+1. Other orthonormal bases can be supplied to ILR.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 v <- coda_basis(c("A", "B", "C"))
@@ -848,7 +848,7 @@ coda_ilr_inv(z, basis = attr(z, "basis"), total = 1)
 
 **Interpretation and restrictions.** Requires exact correspondence between coordinate names and basis columns.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 z <- coda_ilr(c(A = 2, B = 3, C = 5))
@@ -884,7 +884,7 @@ coda_clustered_bootstrap(x, cluster, statistic = .unc_default, data = NULL, B = 
 
 **Interpretation and restrictions.** Samples independent clusters within strata, preserving all rows in each sampled cluster. Duplicate copies have distinct index$group IDs. A refit callback must use these IDs rather than merge repeated original cluster labels. Default row-weighted estimand may be inappropriate for informative cluster size.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -919,7 +919,7 @@ coda_equivalence(estimate, margin, se = NULL, df = Inf, alpha = 0.05, covariance
 
 **Interpretation and restrictions.** Scalar TOST tests equivalence in (-margin, margin). Joint ILR procedure uses a conservative upper bound for norm over a confidence ellipsoid. For finite df the covariance is h times the independent Gaussian regression residual covariance; df must be residual degrees of freedom. Infinite df uses a known/asymptotic covariance. Failure to establish equivalence does not demonstrate difference.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -932,7 +932,7 @@ coda_equivalence(c(0.01, 0.02), 0.5, covariance = diag(0.001, 2), df = 30)
 
 ## References and further reading
 
-The bibliographic core is taken from the release candidate's recorded reference checks; technical documentation links are retained as sources for local verification. The entire historical bibliography has not been newly audited for this documentation update.
+The bibliographic core is taken from the 1.0.0 release's recorded reference checks; technical documentation links are retained as sources for verification. The entire historical bibliography has not been newly audited for this documentation update.
 
 - Aitchison, J. (1982). The Statistical Analysis of Compositional Data. *Journal of the Royal Statistical Society: Series B*, 44(2), 139–160. [https://doi.org/10.1111/j.2517-6161.1982.tb01195.x](https://doi.org/10.1111/j.2517-6161.1982.tb01195.x)
 - Egozcue, J. J., et al. (2003). Isometric Logratio Transformations for Compositional Data Analysis. *Mathematical Geology*, 35(3), 279–300. [https://doi.org/10.1023/A:1023818214614](https://doi.org/10.1023/A:1023818214614)

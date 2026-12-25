@@ -14,7 +14,7 @@ knitr::opts_chunk$set(eval = FALSE, error = FALSE, collapse = TRUE, comment = "#
 run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false")), "true")
 ```
 
-> **Execution status.** Written for agriCoDA 1.0.0 RC. R/Rscript were unavailable during preparation. Teaching chunks and help examples are supplied for local evaluation, not represented as executed R results. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines may be absent. No specialized DRIS/CND diagnosis is included.
+> **Execution status.** Written for agriCoDA 1.0.0. Teaching chunks are opt-in: set the environment variable `AGRICODA_RUN_VIGNETTES=true` before rendering to execute them. All teaching chunks and 441 contrasting help examples were executed during validation with R 4.6.2. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines are checked with `requireNamespace()`. No specialized DRIS/CND diagnosis is included.
 
 **Learning level:** Intermediate to advanced.
 
@@ -164,7 +164,7 @@ coda_heatmap(xx,method="rho")
 
 ## Function reference and independent practice recipes
 
-The reference cards reproduce the actual RC interfaces, documented returns, and restrictions. Each example is independent. Reference signatures are not calls, and local runtime validation is pending. Cross-module recipes are identified explicitly.
+The reference cards reproduce the actual 1.0.0 interfaces, documented returns, and restrictions. Each example is independent; reference signatures are not calls, and all 441 contrasting help examples were executed during validation. Cross-module recipes are identified explicitly.
 
 ### `coda_biplot()` | Compositional covariance biplot
 
@@ -189,7 +189,7 @@ coda_biplot(object, axes = c(1L, 2L), scaling = 0.5,
 
 **Interpretation and restrictions.** Classical PCA only. Row and part coordinates reconstruct the rank-two centered CLR matrix; differences between part vectors describe logratio contrasts. Equal aspect ratio, no arbitrary arrow magnification. Colors identify supplied groups in factor order.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -226,7 +226,7 @@ plot(x, ...)
 
 **Interpretation and restrictions.** All distances are Euclidean on unscaled ILR. Reported centers are Aitchison means even for PAM; medoids remain in the backend. plot(object) draws a dendrogram for hierarchical fits.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -255,7 +255,7 @@ coda_cluster_bootstrap(object, B = 100L, seed = NULL)
 
 **Interpretation and restrictions.** IID in-bag row bootstrap, duplicates contribute to refitting but overlap uses unique sampled rows. Ambiguous duplicate assignment is a failed replicate. Not out-of-bag prediction or confidence intervals.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -285,7 +285,7 @@ coda_cluster_stability(object, B = 100L, fraction = 0.8, seed = NULL)
 
 **Interpretation and restrictions.** IID subsampling of rows, matching each original cluster to its best resampled cluster on common observations. Matching is not one-to-one. Quantiles are descriptive, not confidence intervals. Not appropriate for dependent units without redesigned sampling.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -314,7 +314,7 @@ coda_density(object, x, log = FALSE)
 
 **Interpretation and restrictions.** Input is closed to one. Density is with respect to Lebesgue measure in first D-1 proportions; logistic-normal includes Jacobian 1/(sqrt(D) times product of proportions).
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
@@ -340,7 +340,7 @@ coda_dirichlet(x, maxit = 1000L)
 
 **Interpretation and restrictions.** Optimizes log concentrations with numerical bounds and verifies convergence and score. No zeros or covariates; no confidence intervals in this release.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3),c(3,1,5))
@@ -374,7 +374,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Requires MASS. Full within-group covariance rank is mandatory (pooled for LDA; per class for QDA). No automatic regularization or model selection. Apparent classification is not validated prediction.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -408,7 +408,7 @@ coda_dispersion(x, group, permutations = 999L, basis = NULL,
 
 **Interpretation and restrictions.** Requires vegan. Uses betadisper and residual permutation test. No automatic block adjustment; supplied permutation schemes require scientific justification.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -439,7 +439,7 @@ coda_heatmap(x, method = c("variation", "rho", "clr"),
 
 **Interpretation and restrictions.** No automatic scaling. Symmetric matrices share one row and column order. Undefined rho entries are rejected. Matrix-profile clustering is descriptive, not a test of association.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -467,7 +467,7 @@ coda_logistic_normal(x, shrinkage = 0)
 
 **Interpretation and restrictions.** Uses maximum-likelihood covariance divided by n, then optional shrinkage. Singular fits fail unless regularization makes the covariance positive definite.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
@@ -501,7 +501,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Requires mclust. Gaussian mixtures in ILR imply logistic-normal mixtures on the simplex. BIC compares candidate models on the same coordinate data. Mixtures are not evidence of distinct biological populations. Singular fits may fail. Predict on new positive compositions using predict.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -532,7 +532,7 @@ coda_outliers(x, probability = 0.975, shrinkage = 0,
 
 **Interpretation and restrictions.** Exploratory in-sample flags, not calibrated hypothesis tests. MCD requires optional MASS. No observations removed.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
@@ -563,7 +563,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Covariance PCA of unscaled ILR coordinates. Eigenvalues and fitted subspaces are invariant to orthonormal basis changes, up to numerical precision and tied axes. The sign of an axis is arbitrary. Predict on new compositions with predict(object, newdata).
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -592,7 +592,7 @@ coda_pcoa(x, ncomp = NULL, basis = NULL)
 
 **Interpretation and restrictions.** Classical scaling of Aitchison distances. Requires quadratic memory in sample size. Positive rank limits the number of axes.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -625,7 +625,7 @@ coda_permanova(x, group, permutations = 999L, basis = NULL,
 
 **Interpretation and restrictions.** Requires vegan. One-way test for independent exchangeable units; complete randomized blocks use a marginal treatment test adjusting for block with within-block permutations. Block p-values are not returned. Arbitrary repeated or split-plot designs are unsupported. Check differences in group dispersion.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -659,7 +659,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Requires pls; SIMPLS with no coordinate scaling. The fitted values are apparent performance only. Component selection and preprocessing must be performed within training folds. Predict on new compositions with predict.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -687,7 +687,7 @@ coda_proportionality(x, method = c("rho", "variation"))
 
 **Interpretation and restrictions.** Rho is twice CLR covariance divided by sum of CLR variances. It is reference-dependent; variation of logratios is subcompositionally coherent. Neither implies biological interaction or causation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -719,7 +719,7 @@ coda_robust_pca(x, ncomp = 2L, basis = NULL, alpha = 0.75,
 
 **Interpretation and restrictions.** Requires MASS. This is PCA of the MCD covariance, not ROBPCA. For low to moderate dimensions with full rank. Variance fractions refer to the robust covariance. No observations are deleted from the returned scores.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -748,7 +748,7 @@ coda_simulate(object, n = 100L, total = 1)
 
 **Interpretation and restrictions.** Uses current R RNG state; set.seed explicitly for reproducibility. Fails on unrepresentable values rather than adding pseudocounts.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
@@ -777,7 +777,7 @@ coda_sparse_pca(x, ncomp = 2L, nonzero = 2L, basis = NULL)
 
 **Interpretation and restrictions.** Requires elasticnet. Sparsity is relative to the chosen ILR basis, not necessarily to original parts. Scores need not be orthogonal. No classical additive variance fractions are reported.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -806,7 +806,7 @@ coda_dist(x)
 
 **Interpretation and restrictions.** Euclidean distances in CLR coordinates equal Aitchison distances.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_dist(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -833,7 +833,7 @@ coda_center(x, total = 1)
 
 **Interpretation and restrictions.** Closed componentwise geometric means, not arithmetic mean proportions.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_center(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -859,7 +859,7 @@ coda_variation(x)
 
 **Interpretation and restrictions.** The diagonal is zero. Sample variances use n-1.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_variation(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -885,7 +885,7 @@ coda_total_variation(x)
 
 **Interpretation and restrictions.** Equals the trace of the CLR covariance and the sum of the variation matrix divided by twice the number of parts.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_total_variation(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -911,7 +911,7 @@ coda_basis(parts)
 
 **Interpretation and restrictions.** Column k contrasts the first k parts positively against part k+1. Other orthonormal bases can be supplied to ILR.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 v <- coda_basis(c("A", "B", "C"))
@@ -921,7 +921,7 @@ crossprod(v)
 
 ## References and further reading
 
-The bibliographic core is taken from the release candidate's recorded reference checks; technical documentation links are retained as sources for local verification. The entire historical bibliography has not been newly audited for this documentation update.
+The bibliographic core is taken from the 1.0.0 release's recorded reference checks; technical documentation links are retained as sources for verification. The entire historical bibliography has not been newly audited for this documentation update.
 
 - Aitchison, J. (1982). The Statistical Analysis of Compositional Data. *Journal of the Royal Statistical Society: Series B*, 44(2), 139–160. [https://doi.org/10.1111/j.2517-6161.1982.tb01195.x](https://doi.org/10.1111/j.2517-6161.1982.tb01195.x)
 - Egozcue, J. J., et al. (2003). Isometric Logratio Transformations for Compositional Data Analysis. *Mathematical Geology*, 35(3), 279–300. [https://doi.org/10.1023/A:1023818214614](https://doi.org/10.1023/A:1023818214614)

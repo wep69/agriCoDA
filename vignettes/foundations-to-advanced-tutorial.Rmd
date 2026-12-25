@@ -14,7 +14,7 @@ knitr::opts_chunk$set(eval = FALSE, error = FALSE, collapse = TRUE, comment = "#
 run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false")), "true")
 ```
 
-> **Execution status.** Written for agriCoDA 1.0.0 RC. R/Rscript were unavailable during preparation. Teaching chunks and help examples are supplied for local evaluation, not represented as executed R results. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines may be absent. No specialized DRIS/CND diagnosis is included.
+> **Execution status.** Written for agriCoDA 1.0.0. Teaching chunks are opt-in: set the environment variable `AGRICODA_RUN_VIGNETTES=true` before rendering to execute them. All teaching chunks and 441 contrasting help examples were executed during validation with R 4.6.2. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines are checked with `requireNamespace()`. No specialized DRIS/CND diagnosis is included.
 
 ## 1. Why this tutorial exists
 
@@ -223,7 +223,7 @@ For paired posterior composition draws $x_s,y_s$, calculate $d_s=d_A(x_s,y_s)$. 
 
 Scalar TOST tests both sides of a prespecified interval $(-\delta,\delta)$; equivalence requires rejection of both nulls. For a vector of ILR effects, the package uses a conservative upper bound $U=\|\widehat d\|+\sqrt{r^2\lambda_{\max}(C)}$, where $C$ is the contrast covariance and $r^2=q\nu F_{q,\nu-q+1;1-\alpha}/(\nu-q+1)$. If $U<\delta$, the entire confidence ellipsoid is within the equivalence ball. Failure to establish equivalence is inconclusive; it does not prove an important difference. With many dimensions and small samples the bound may be very wide.
 
-![Figure 5. Independent frozen RC equivalence simulation, true distance 0.25, margin 0.50. Error bars are Wilson intervals for the simulated declaration rate.](figures/05-equivalence.png)
+![Figure 5. Independent frozen equivalence simulation, true distance 0.25, margin 0.50. Error bars are Wilson intervals for the simulated declaration rate.](figures/05-equivalence.png)
 
 In the earlier 48,000-repetition study, 2,000 replicates per scenario, the six-part scenario with n=300 and true distance 0.25 declared equivalence only 10.45% of the time, compared with 88.05% for three parts. No false equivalence declarations were observed in 24,000 null repetitions across different scenarios; this does not imply zero risk or uniform control beyond the assumed Gaussian setting. The simulated power depends on the covariance, margin, contrast and sample design. Do not reuse these numbers for arbitrary sample-size calculations.
 
@@ -363,7 +363,7 @@ Read the [focused vignette](release-validation.html) for complete setup, detaile
 
 ## Statistical calibration is a different experiment
 
-The joint Gaussian contrast statistic follows an F law under independent multivariate normal errors, common covariance and estimable parameters. The RC simulation varied total sample size n=24,60,120, parts D=3,6, Gaussian or rescaled t with five degrees of freedom, and effect 0 or 0.5 on the first ILR coordinate. There were 400 replications per cell and 24 cells, or 9,600 replications. For a rejection count k out of R, $\widehat p=k/R$ and Monte Carlo standard error is $\sqrt{\widehat p(1-\widehat p)/R}$. A Wilson interval is useful even for zero counts. These intervals describe uncertainty about the simulated rejection frequency, not uncertainty about a particular composition or field treatment.
+The joint Gaussian contrast statistic follows an F law under independent multivariate normal errors, common covariance and estimable parameters. The validation simulation varied total sample size n=24,60,120, parts D=3,6, Gaussian or rescaled t with five degrees of freedom, and effect 0 or 0.5 on the first ILR coordinate. There were 400 replications per cell and 24 cells, or 9,600 replications. For a rejection count k out of R, $\widehat p=k/R$ and Monte Carlo standard error is $\sqrt{\widehat p(1-\widehat p)/R}$. A Wilson interval is useful even for zero counts. These intervals describe uncertainty about the simulated rejection frequency, not uncertainty about a particular composition or field treatment.
 
 ![Figure 12. Independently simulated Gaussian null rejection rates from the frozen 0.9.0 table, with 95% Wilson intervals. The dotted line is the nominal 5% rate.](figures/11-calibration.png)
 
@@ -580,7 +580,7 @@ Before releasing a result, document the following. These checks are not intercha
 - [ ] Package/backend versions, code, session information and reproducible report.
 - [ ] Explicit limitations on interpretation, transport, causality and extrapolation.
 
-The package's native report provides a convenient portable container, but cannot write a scientifically defensible conclusion automatically. The analyst is responsible for choosing the outputs and explaining their assumptions. The local release validator and external benchmark scripts are discussed in the final focused vignette. Do not interpret the release candidate as a validated stable version merely because the documentation is extensive.
+The package's native report provides a convenient portable container, but cannot write a scientifically defensible conclusion automatically. The analyst is responsible for choosing the outputs and explaining their assumptions. The local release validator and external benchmark scripts are discussed in the final focused vignette. Do not interpret documentation volume as a substitute for the validation evidence reported for version 1.0.0.
 
 # Appendix A. Complete public function register
 
@@ -607,7 +607,7 @@ The 30 earlier Portuguese infographics are a separate companion collection. They
 
 ## References and further reading
 
-The bibliographic core is taken from the release candidate's recorded reference checks; technical documentation links are retained as sources for local verification. The entire historical bibliography has not been newly audited for this documentation update.
+The bibliographic core is taken from the 1.0.0 release's recorded reference checks; technical documentation links are retained as sources for verification. The entire historical bibliography has not been newly audited for this documentation update.
 
 - Aitchison, J. (1982). The Statistical Analysis of Compositional Data. *Journal of the Royal Statistical Society: Series B*, 44(2), 139–160. [https://doi.org/10.1111/j.2517-6161.1982.tb01195.x](https://doi.org/10.1111/j.2517-6161.1982.tb01195.x)
 - Egozcue, J. J., et al. (2003). Isometric Logratio Transformations for Compositional Data Analysis. *Mathematical Geology*, 35(3), 279–300. [https://doi.org/10.1023/A:1023818214614](https://doi.org/10.1023/A:1023818214614)

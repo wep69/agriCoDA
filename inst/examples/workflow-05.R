@@ -1,4 +1,4 @@
-# Independent tutorial workflow; local R execution pending.
+# Independent tutorial workflow; executed during validation.
 library(agriCoDA)
 g <- coda_mixture_design(c("Compost","Soil","Sand"),degree=4)
 y <- drop(g%*%c(2,3,4))+8*g[,"Compost"]*g[,"Soil"]

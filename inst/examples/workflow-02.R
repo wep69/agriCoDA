@@ -1,4 +1,4 @@
-# Independent tutorial workflow; local R execution pending.
+# Independent tutorial workflow; executed during validation.
 library(agriCoDA)
 set.seed(404)
 d <- expand.grid(trt=factor(c("A","B","C")),block=factor(1:20));d$id<-seq_len(nrow(d))

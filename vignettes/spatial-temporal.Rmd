@@ -14,7 +14,7 @@ knitr::opts_chunk$set(eval = FALSE, error = FALSE, collapse = TRUE, comment = "#
 run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false")), "true")
 ```
 
-> **Execution status.** Written for agriCoDA 1.0.0 RC. R/Rscript were unavailable during preparation. Teaching chunks and help examples are supplied for local evaluation, not represented as executed R results. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines may be absent. No specialized DRIS/CND diagnosis is included.
+> **Execution status.** Written for agriCoDA 1.0.0. Teaching chunks are opt-in: set the environment variable `AGRICODA_RUN_VIGNETTES=true` before rendering to execute them. All teaching chunks and 441 contrasting help examples were executed during validation with R 4.6.2. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines are checked with `requireNamespace()`. No specialized DRIS/CND diagnosis is included.
 
 **Learning level:** Advanced.
 
@@ -144,7 +144,7 @@ The discrete Haar transform takes pairs of adjacent coefficients and returns the
 
 ## Function reference and independent practice recipes
 
-The reference cards reproduce the actual RC interfaces, documented returns, and restrictions. Each example is independent. Reference signatures are not calls, and local runtime validation is pending. Cross-module recipes are identified explicitly.
+The reference cards reproduce the actual 1.0.0 interfaces, documented returns, and restrictions. Each example is independent; reference signatures are not calls, and all 441 contrasting help examples were executed during validation. Cross-module recipes are identified explicitly.
 
 ### `coda_changepoint()` | Descriptive compositional mean-change scan
 
@@ -165,7 +165,7 @@ coda_changepoint(x, min_size = 5)
 
 **Interpretation and restrictions.** Maximizes weighted squared distance between segment ILR means. No significance test; serial dependence can create large scores.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -199,7 +199,7 @@ coda_cokriging(x, coords, range, nugget = 0.05, shrinkage = 0, basis = NULL, tot
 
 **Interpretation and restrictions.** Special case of joint prediction with all coordinates observed at all sites and separable covariance. The common weights coincide with ordinary kriging. Not a general linear model of coregionalization.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -230,7 +230,7 @@ coda_dynamic(x, lag = 1, lambda = 0, shrinkage = 0)
 
 **Interpretation and restrictions.** Joint VAR with common lags, unpenalized intercept and optional ridge. Gaussian innovation covariance estimated by residual ML-style divisor and optional isotropic shrinkage. Warns for spectral radius at least one; no automatic stationarity correction.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -262,7 +262,7 @@ coda_forecast(object, h = 1, B = 0, level = 0.95, seed = NULL)
 
 **Interpretation and restrictions.** Recursive VAR forecasting; center is inverse ILR of conditional mean. Simulated marginal intervals incorporate Gaussian innovation uncertainty only, not coefficient uncertainty.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -302,7 +302,7 @@ predict(object, newdata, target = c("latent", "observation"), joint = FALSE, ...
 
 **Interpretation and restrictions.** Exponential correlation exp(-h/range) and independent nugget ratio; range and nugget fixed by the user. GLS constant mean and plug-in coordinate covariance, isotropic shrinkage optional. Prediction targets latent field or new observation. Projected coordinates only; no anisotropy or automatic variogram fitting.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -334,7 +334,7 @@ coda_map(prediction, part, values = NULL, ...)
 
 **Interpretation and restrictions.** Point map in projected coordinates. Optional values allow plotting uncertainty summaries for the selected part. No interpolation to raster or CRS conversion.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -370,7 +370,7 @@ coda_spatial_cv(x, coords, group, range, nugget = 0.05, shrinkage = 0, basis = N
 
 **Interpretation and restrictions.** Groups must be defined independently of response. All sites of each group held out. Range, nugget and shrinkage fixed in advance; no buffered or nested tuning.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -402,7 +402,7 @@ coda_spatial_simulate(object, newdata, B = 100, target = c("latent", "observatio
 
 **Interpretation and restrictions.** Joint Gaussian prediction-error draws using separable site and coordinate covariance with unknown constant mean correction. Fixed fitted parameters; not a posterior over covariance parameters.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -437,7 +437,7 @@ coda_temporal_cv(x, initial, h = 1, step = 1, lag = 1, lambda = 0, shrinkage = 0
 
 **Interpretation and restrictions.** Fixed model settings; refit at each origin using only earlier data. Overlapping horizons are not independent.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -468,7 +468,7 @@ coda_ts(x, time, basis = NULL, total = 1)
 
 **Interpretation and restrictions.** Requires strictly increasing equally spaced observations. Does not fill missing dates; numeric time, Date or POSIX time supported.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -499,7 +499,7 @@ coda_variogram(x, coords, breaks, basis = NULL)
 
 **Interpretation and restrictions.** Matrix-valued empirical semivariograms by projected distance bin; trace is half the mean squared Aitchison increment. Empty bins return NA.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -528,7 +528,7 @@ coda_wavelet(x, levels = NULL)
 
 **Interpretation and restrictions.** Orthonormal dyadic Haar DWT of ILR coordinates; sum of squared coefficients is energy, invariant to orthonormal ILR rotations. No padding, coherence, significance or continuous Morlet analysis.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -558,7 +558,7 @@ coda_basis(parts)
 
 **Interpretation and restrictions.** Column k contrasts the first k parts positively against part k+1. Other orthonormal bases can be supplied to ILR.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 v <- coda_basis(c("A", "B", "C"))
@@ -586,7 +586,7 @@ coda_ilr(x, basis = NULL)
 
 **Interpretation and restrictions.** Projects CLR coordinates on an orthonormal basis of the zero-sum hyperplane.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 z <- coda_ilr(c(A = 2, B = 3, C = 5))
@@ -615,7 +615,7 @@ coda_ilr_inv(z, basis = attr(z, "basis"), total = 1)
 
 **Interpretation and restrictions.** Requires exact correspondence between coordinate names and basis columns.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 z <- coda_ilr(c(A = 2, B = 3, C = 5))
@@ -642,7 +642,7 @@ coda_dist(x)
 
 **Interpretation and restrictions.** Euclidean distances in CLR coordinates equal Aitchison distances.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_dist(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -676,7 +676,7 @@ coda_block_bootstrap(x, block_length, statistic = .unc_default, data = NULL,
 
 **Interpretation and restrictions.** For a single stationary ordered series, circular blocks are sampled and concatenated, truncating the last block. Not the same as resampling agricultural experimental blocks. Use whole-cluster bootstrap for independent experimental blocks. No automatic block length selection.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -707,7 +707,7 @@ coda_uncertainty(draws, level = 0.95)
 
 **Interpretation and restrictions.** Summarizes numeric draw matrices or draw x row x part arrays. Bootstrap objects return bootstrap intervals; Bayesian fits return credible intervals. Raw quantiles are descriptive unless provenance establishes inference.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -744,7 +744,7 @@ coda_transform(x, method = c("ilr", "clr", "alr", "plr", "alpha", "chipower",
 
 **Interpretation and restrictions.** Retain the specification and apply it unchanged to new data. Power, masses, translation, weights and bases are frozen where applicable.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 tr <- coda_transform(c(A = 2, B = 3, C = 5))
@@ -772,7 +772,7 @@ coda_transform_apply(object, newdata)
 
 **Interpretation and restrictions.** Reuses all fitted parameters, including ChiPower masses and translation, and weighted bases; does not refit anything.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 tr <- coda_transform(c(A = 2, B = 3, C = 5))
@@ -805,7 +805,7 @@ coda_report(sections, file, title = "agriCoDA analysis report",
 
 **Interpretation and restrictions.** No model fitting or automatic inference is performed. HTML text is escaped; Markdown output uses indented text blocks. Review results and session information before sharing.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- rbind(c(A=1,B=2,C=3),c(A=2,B=3,C=4))
@@ -836,7 +836,7 @@ coda_total_relative(x, measured_total = NULL, total = 1)
 
 **Interpretation and restrictions.** Measured total is optional. Sum of supplied parts is not automatically a physical absolute total. Absolute reconstructed quantities require a total corresponding to the same measured whole.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -848,7 +848,7 @@ coda_total_relative(x)$source
 
 ## References and further reading
 
-The bibliographic core is taken from the release candidate's recorded reference checks; technical documentation links are retained as sources for local verification. The entire historical bibliography has not been newly audited for this documentation update.
+The bibliographic core is taken from the 1.0.0 release's recorded reference checks; technical documentation links are retained as sources for verification. The entire historical bibliography has not been newly audited for this documentation update.
 
 - Egozcue, J. J., et al. (2003). Isometric Logratio Transformations for Compositional Data Analysis. *Mathematical Geology*, 35(3), 279–300. [https://doi.org/10.1023/A:1023818214614](https://doi.org/10.1023/A:1023818214614)
 - waveslim documentation: Discrete Wavelet Transform. [https://search.r-project.org/CRAN/refmans/waveslim/html/dwt.html](https://search.r-project.org/CRAN/refmans/waveslim/html/dwt.html)

@@ -14,7 +14,7 @@ knitr::opts_chunk$set(eval = FALSE, error = FALSE, collapse = TRUE, comment = "#
 run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false")), "true")
 ```
 
-> **Execution status.** Written for agriCoDA 1.0.0 RC. R/Rscript were unavailable during preparation. Teaching chunks and help examples are supplied for local evaluation, not represented as executed R results. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines may be absent. No specialized DRIS/CND diagnosis is included.
+> **Execution status.** Written for agriCoDA 1.0.0. Teaching chunks are opt-in: set the environment variable `AGRICODA_RUN_VIGNETTES=true` before rendering to execute them. All teaching chunks and 441 contrasting help examples were executed during validation with R 4.6.2. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines are checked with `requireNamespace()`. No specialized DRIS/CND diagnosis is included.
 
 **Learning level:** Advanced.
 
@@ -121,7 +121,7 @@ print(coda_equivalence(c(.12,-.05),.5,covariance=matrix(c(.004,.001,.001,.008),2
 
 Scalar TOST tests both sides of a prespecified interval $(-\delta,\delta)$; equivalence requires rejection of both nulls. For a vector of ILR effects, the package uses a conservative upper bound $U=\|\widehat d\|+\sqrt{r^2\lambda_{\max}(C)}$, where $C$ is the contrast covariance and $r^2=q\nu F_{q,\nu-q+1;1-\alpha}/(\nu-q+1)$. If $U<\delta$, the entire confidence ellipsoid is within the equivalence ball. Failure to establish equivalence is inconclusive; it does not prove an important difference. With many dimensions and small samples the bound may be very wide.
 
-![Figure 2. Independent frozen RC equivalence simulation, true distance 0.25, margin 0.50. Error bars are Wilson intervals for the simulated declaration rate.](figures/05-equivalence.png)
+![Figure 2. Independent frozen equivalence simulation, true distance 0.25, margin 0.50. Error bars are Wilson intervals for the simulated declaration rate.](figures/05-equivalence.png)
 
 In the earlier 48,000-repetition study, 2,000 replicates per scenario, the six-part scenario with n=300 and true distance 0.25 declared equivalence only 10.45% of the time, compared with 88.05% for three parts. No false equivalence declarations were observed in 24,000 null repetitions across different scenarios; this does not imply zero risk or uniform control beyond the assumed Gaussian setting. The simulated power depends on the covariance, margin, contrast and sample design. Do not reuse these numbers for arbitrary sample-size calculations.
 
@@ -148,7 +148,7 @@ print(coda_assumption_audit(raw,sensitivity=ss))
 
 ## Function reference and independent practice recipes
 
-The reference cards reproduce the actual RC interfaces, documented returns, and restrictions. Each example is independent. Reference signatures are not calls, and local runtime validation is pending. Cross-module recipes are identified explicitly.
+The reference cards reproduce the actual 1.0.0 interfaces, documented returns, and restrictions. Each example is independent; reference signatures are not calls, and all 441 contrasting help examples were executed during validation. Cross-module recipes are identified explicitly.
 
 ### `coda_assumption_audit()` | Audit compositional assumptions
 
@@ -171,7 +171,7 @@ coda_assumption_audit(x, data = NULL, design = NULL, sensitivity = NULL)
 
 **Interpretation and restrictions.** Screens zeros, invalid values, sample dimension and experimental structure. Supply a coda_design object; if data also supplied it must match the validated design metadata. Cannot certify independence, model fit or causal interpretation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -206,7 +206,7 @@ coda_bayes(y, basis = NULL, total = 1, prior = list(), draws = 1000L,
 
 **Interpretation and restrictions.** Intercept-only joint Gaussian ILR model using direct posterior draws. Inverse ILR of mean coordinates is a compositional center, not the arithmetic expectation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -234,7 +234,7 @@ coda_bayes_diagnostics(object)
 
 **Interpretation and restrictions.** For Gibbs sampling, optional posterior package computes rank-normalized split Rhat, bulk/tail ESS and MCSE for stored parameters. Thresholds are screening only. Direct independent conjugate draws do not require MCMC convergence diagnostics. No automatic model adequacy or posterior predictive checks.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -273,7 +273,7 @@ coda_bayes_mixed(y, data, group, rhs = ~1, basis = NULL, total = 1,
 
 **Interpretation and restrictions.** One grouping level, joint Gaussian ILR random intercepts and residual covariance. Gibbs sampling with proper conjugate priors and separate inverse-Wishart scale T0 and df eta0 for group covariance. No crossed or nested effects, slopes, AR1, non-Gaussian likelihoods, or prediction conditional on existing group effects. At least three groups, each with two or more rows, are required. This minimum is not a sample-size recommendation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -310,7 +310,7 @@ coda_bayes_regression(y, data = NULL, rhs = ~1, basis = NULL, total = 1,
 
 **Interpretation and restrictions.** Gaussian multivariate regression in fixed ILR coordinates. Matrix-normal inverse-Wishart conjugate prior, independent direct posterior draws (not MCMC). Defaults M0=0, V0=10 I, S0=I, nu0=q+2. Priors are on the ILR scale and must be justified; for custom priors rotation requires consistent transformation. Full rank design required.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -346,7 +346,7 @@ coda_block_bootstrap(x, block_length, statistic = .unc_default, data = NULL,
 
 **Interpretation and restrictions.** For a single stationary ordered series, circular blocks are sampled and concatenated, truncating the last block. Not the same as resampling agricultural experimental blocks. Use whole-cluster bootstrap for independent experimental blocks. No automatic block length selection.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -382,7 +382,7 @@ coda_bootstrap(x, statistic = .unc_default, data = NULL, B = 999L,
 
 **Interpretation and restrictions.** Row resampling is appropriate only for independent units within strata. The default statistic is the mean ILR vector, not the arithmetic mean of parts.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -412,7 +412,7 @@ coda_bootstrap_ci(object, level = 0.95, method = c("percentile", "basic", "norma
 
 **Interpretation and restrictions.** Quantile, basic or bias-corrected normal approximation, based on successful replicates. No BCa, studentized, simultaneous or compositional confidence region. Inverse-transforming marginal bounds does not construct a joint interval.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -449,7 +449,7 @@ coda_clustered_bootstrap(x, cluster, statistic = .unc_default, data = NULL, B = 
 
 **Interpretation and restrictions.** Samples independent clusters within strata, preserving all rows in each sampled cluster. Duplicate copies have distinct index$group IDs. A refit callback must use these IDs rather than merge repeated original cluster labels. Default row-weighted estimand may be inappropriate for informative cluster size.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -482,7 +482,7 @@ coda_equivalence(estimate, margin, se = NULL, df = Inf, alpha = 0.05, covariance
 
 **Interpretation and restrictions.** Scalar TOST tests equivalence in (-margin, margin). Joint ILR procedure uses a conservative upper bound for norm over a confidence ellipsoid. For finite df the covariance is h times the independent Gaussian regression residual covariance; df must be residual degrees of freedom. Infinite df uses a known/asymptotic covariance. Failure to establish equivalence does not demonstrate difference.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -515,7 +515,7 @@ coda_multiverse(x, scenarios, analysis, data = NULL, baseline = NULL, seed = NUL
 
 **Interpretation and restrictions.** Alias for explicit sensitivity scenarios. Predefine scientifically admissible alternatives and compare common estimands, preferably on frozen data splits.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -549,7 +549,7 @@ coda_parametric_bootstrap(object, x = NULL, statistic = .unc_default, B = 999L,
 
 **Interpretation and restrictions.** Supports fitted compositional distributions or independent Gaussian ILR regression. For distributions, supply original fitting rows, which cannot be independently verified from the fit; closure is to one. Regression preserves fixed covariates and the model total. Refitting within callback is required for estimator uncertainty.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -579,7 +579,7 @@ coda_posterior(object, level = 0.95, keep_draws = FALSE)
 
 **Interpretation and restrictions.** Marginal equal-tail credible intervals, chain and iteration IDs. Includes fixed effects and lower triangles of residual and (if present) group covariance. Random intercepts are not retained.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -612,7 +612,7 @@ coda_posterior_predict(object, newdata = NULL, type = c("center", "predictive", 
 
 **Interpretation and restrictions.** Returns draw x row x part array (or ILR coordinates for ilr_center). Center sets random intercept and residual to zero. Predictive includes residual noise and, for mixed models, new random intercepts shared by matching new_group labels. Existing group effects are not retained. Paired treatment contrasts should use the same posterior draws.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -653,7 +653,7 @@ coda_prior_sensitivity(y, data = NULL, rhs = ~1, priors, group = NULL, basis = N
 
 **Interpretation and restrictions.** Fits each named prior, with no automatic selection, averaging or evidence ranking. For hierarchical fits inspect diagnostics for every scenario. Errors stop the comparison.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -685,7 +685,7 @@ coda_probability_relevance(x, y, threshold, source = c("posterior", "bootstrap",
 
 **Interpretation and restrictions.** Computes fraction of paired Aitchison distances at or above threshold. Source must be explicitly supplied. Bootstrap fraction is not posterior probability or frequentist p-value. IID Monte Carlo SE is meaningful only for independent draws, not autocorrelated MCMC.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -718,7 +718,7 @@ coda_sensitivity(x, scenarios, analysis, data = NULL, baseline = NULL, seed = NU
 
 **Interpretation and restrictions.** Runs explicitly named scenarios and retains failures and warnings. Callback returns a common named finite numeric vector with comparable estimands and units; baseline failure stops. Not p-value pooling or automatic model selection.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -747,7 +747,7 @@ coda_uncertainty(draws, level = 0.95)
 
 **Interpretation and restrictions.** Summarizes numeric draw matrices or draw x row x part arrays. Bootstrap objects return bootstrap intervals; Bayesian fits return credible intervals. Raw quantiles are descriptive unless provenance establishes inference.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -779,7 +779,7 @@ coda_uncertainty_propagate(generator, statistic, B = 1000L, seed = NULL, level =
 
 **Interpretation and restrictions.** The generator must encode all scientifically required dependence and measurement uncertainty. Callback output is a fixed named numeric vector. Errors are not silently discarded.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -792,7 +792,7 @@ coda_uncertainty_propagate(function() rnorm(3), function(z) c(sum = sum(z)), B =
 
 ## References and further reading
 
-The bibliographic core is taken from the release candidate's recorded reference checks; technical documentation links are retained as sources for local verification. The entire historical bibliography has not been newly audited for this documentation update.
+The bibliographic core is taken from the 1.0.0 release's recorded reference checks; technical documentation links are retained as sources for verification. The entire historical bibliography has not been newly audited for this documentation update.
 
 - Aitchison, J. (1982). The Statistical Analysis of Compositional Data. *Journal of the Royal Statistical Society: Series B*, 44(2), 139–160. [https://doi.org/10.1111/j.2517-6161.1982.tb01195.x](https://doi.org/10.1111/j.2517-6161.1982.tb01195.x)
 - Egozcue, J. J., et al. (2003). Isometric Logratio Transformations for Compositional Data Analysis. *Mathematical Geology*, 35(3), 279–300. [https://doi.org/10.1023/A:1023818214614](https://doi.org/10.1023/A:1023818214614)

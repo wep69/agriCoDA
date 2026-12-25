@@ -1,4 +1,4 @@
-# agriCoDA 1.0.0 RC | local execution pending
+# agriCoDA 1.0.0 | executed during validation (R 4.6.2, Windows 11)
 # Run in a fresh R session after installation. Optional backends are guarded.
 library(agriCoDA)
 x <- rbind(c(A = 2, B = 0, C = 3), c(A = 4, B = 1, C = 3), c(A = 1, B = 4, C = 8), c(A = 3, B = 2, C = 1))

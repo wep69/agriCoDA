@@ -14,7 +14,7 @@ knitr::opts_chunk$set(eval = FALSE, error = FALSE, collapse = TRUE, comment = "#
 run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false")), "true")
 ```
 
-> **Execution status.** Written for agriCoDA 1.0.0 RC. R/Rscript were unavailable during preparation. Teaching chunks and help examples are supplied for local evaluation, not represented as executed R results. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines may be absent. No specialized DRIS/CND diagnosis is included.
+> **Execution status.** Written for agriCoDA 1.0.0. Teaching chunks are opt-in: set the environment variable `AGRICODA_RUN_VIGNETTES=true` before rendering to execute them. All teaching chunks and 441 contrasting help examples were executed during validation with R 4.6.2. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines are checked with `requireNamespace()`. No specialized DRIS/CND diagnosis is included.
 
 **Learning level:** Beginner to intermediate.
 
@@ -151,7 +151,7 @@ Compare site A with site C. A high sand fraction can occur because more sand was
 
 ## Function reference and independent practice recipes
 
-The reference cards reproduce the actual RC interfaces, documented returns, and restrictions. Each example is independent. Reference signatures are not calls, and local runtime validation is pending. Cross-module recipes are identified explicitly.
+The reference cards reproduce the actual 1.0.0 interfaces, documented returns, and restrictions. Each example is independent; reference signatures are not calls, and all 441 contrasting help examples were executed during validation. Cross-module recipes are identified explicitly.
 
 ### `coda_amalgamation()` | Amalgamate composition parts by summation
 
@@ -175,7 +175,7 @@ coda_amalgamation(x,
 
 **Interpretation and restrictions.** Amalgamation sums amounts, not geometric means. The groups must cover all parts. Distances need not preserve Aitchison geometry.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -203,7 +203,7 @@ coda_audit(x)
 
 **Interpretation and restrictions.** Inspects observed data, not closed values, for a compositional object. Does not infer the mechanism of zeros or verify scientific suitability.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_audit(rbind(c(3, 0, 7), c(2, NA, 8)))
@@ -228,7 +228,7 @@ coda_center(x, total = 1)
 
 **Interpretation and restrictions.** Closed componentwise geometric means, not arithmetic mean proportions.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_center(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -253,7 +253,7 @@ coda_close(x, total = 1)
 
 **Interpretation and restrictions.** Rows are scaled by their maxima before normalization. All-zero rows and unrepresentable underflow are rejected.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_close(c(sand = 50, silt = 30, clay = 20))
@@ -277,7 +277,7 @@ coda_clr(x)
 
 **Interpretation and restrictions.** Subtracts each row mean of log parts. The coordinate sum is zero; the covariance is singular.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_clr(c(A = 2, B = 3, C = 5))
@@ -303,7 +303,7 @@ coda_clr_inv(z, total = 1, tol = 1e-8)
 
 **Interpretation and restrictions.** Uses a stabilized exponential normalization. Invalid coordinates and unrepresentable numerical ranges are rejected.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 z <- coda_clr(c(A = 2, B = 3, C = 5))
@@ -331,7 +331,7 @@ coda_data(data, parts = NULL, units = NULL, total = 1)
 
 **Interpretation and restrictions.** Preserves the measured scale before closure. Nonnegative finite values and at least two parts are required. Missing values and all-zero rows are rejected. Zeros are retained, not imputed. Units and scientific relevance of ratios must be established by the user.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- coda_data(data.frame(site = c("A", "B"), sand = c(50, 40),
@@ -358,7 +358,7 @@ coda_dist(x)
 
 **Interpretation and restrictions.** Euclidean distances in CLR coordinates equal Aitchison distances.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_dist(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -383,7 +383,7 @@ coda_eda(x, total = 1)
 
 **Interpretation and restrictions.** Provides descriptive statistics only. Distance matrix uses quadratic memory in sample size.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 e <- coda_eda(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -410,7 +410,7 @@ coda_perturb(x, y, total = 1)
 
 **Interpretation and restrictions.** Computed in log space. A single row of y may be applied to all rows of x; multirow inputs require matching row names.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_perturb(c(A = 2, B = 3, C = 5), c(A = 1, B = 2, C = 1))
@@ -436,7 +436,7 @@ coda_power(x, alpha, total = 1)
 
 **Interpretation and restrictions.** Computed using scaled CLR coordinates, with stabilized inversion.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_power(c(A = 2, B = 3, C = 5), 0.5)
@@ -462,7 +462,7 @@ coda_subcomposition(x, parts, total = 1)
 
 **Interpretation and restrictions.** Subcomposition uses selected parts only. All-zero selected rows are rejected.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_subcomposition(c(A = 2, B = 3, C = 5), c("A", "C"))
@@ -490,7 +490,7 @@ coda_ternary(x, col = "#246B52", pch = 19, main = "Ternary composition", ...)
 
 **Interpretation and restrictions.** First part is left vertex, second right vertex, third top vertex. Boundary zeros are permitted. This is a barycentric plot, not an Aitchison isometric map.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_ternary(rbind(c(sand = 50, silt = 30, clay = 20),
@@ -515,7 +515,7 @@ coda_total_variation(x)
 
 **Interpretation and restrictions.** Equals the trace of the CLR covariance and the sum of the variation matrix divided by twice the number of parts.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_total_variation(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -539,7 +539,7 @@ coda_variation(x)
 
 **Interpretation and restrictions.** The diagonal is zero. Sample variances use n-1.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_variation(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -567,7 +567,7 @@ coda_total_relative(x, measured_total = NULL, total = 1)
 
 **Interpretation and restrictions.** Measured total is optional. Sum of supplied parts is not automatically a physical absolute total. Absolute reconstructed quantities require a total corresponding to the same measured whole.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -598,7 +598,7 @@ coda_size_shape(x, basis = NULL, total = 1)
 
 **Interpretation and restrictions.** Positive commensurable linear measurements. Geometric mean size and relative shape separated; not landmark-based shape analysis.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -628,7 +628,7 @@ coda_complete_analysis(x, complete = FALSE)
 
 **Interpretation and restrictions.** Requires explicit declaration of mutually exclusive exhaustive parts. Square-root proportions permit zeros; Hellinger distance is Euclidean distance between square roots divided by sqrt(2). Not subcomposition-invariant.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -657,7 +657,7 @@ coda_basis(parts)
 
 **Interpretation and restrictions.** Column k contrasts the first k parts positively against part k+1. Other orthonormal bases can be supplied to ILR.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 v <- coda_basis(c("A", "B", "C"))
@@ -685,7 +685,7 @@ coda_ilr(x, basis = NULL)
 
 **Interpretation and restrictions.** Projects CLR coordinates on an orthonormal basis of the zero-sum hyperplane.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 z <- coda_ilr(c(A = 2, B = 3, C = 5))
@@ -714,7 +714,7 @@ coda_ilr_inv(z, basis = attr(z, "basis"), total = 1)
 
 **Interpretation and restrictions.** Requires exact correspondence between coordinate names and basis columns.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 z <- coda_ilr(c(A = 2, B = 3, C = 5))
@@ -742,7 +742,7 @@ coda_alr(x, denominator)
 
 **Interpretation and restrictions.** Log ratios of each nonreference part to the denominator. Not generally isometric.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 z <- coda_alr(c(A = 2, B = 3, C = 5), "C")
@@ -771,7 +771,7 @@ coda_balance(x, numerator, denominator)
 
 **Interpretation and restrictions.** Uses sqrt(r*s/(r+s)) times the difference of mean log parts of the two groups. A single balance does not itself define a full basis.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_balance(c(A = 2, B = 3, C = 5), c("A", "B"), "C")
@@ -804,7 +804,7 @@ coda_transform(x, method = c("ilr", "clr", "alr", "plr", "alpha", "chipower",
 
 **Interpretation and restrictions.** Retain the specification and apply it unchanged to new data. Power, masses, translation, weights and bases are frozen where applicable.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 tr <- coda_transform(c(A = 2, B = 3, C = 5))
@@ -832,7 +832,7 @@ coda_transform_apply(object, newdata)
 
 **Interpretation and restrictions.** Reuses all fitted parameters, including ChiPower masses and translation, and weighted bases; does not refit anything.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 tr <- coda_transform(c(A = 2, B = 3, C = 5))
@@ -861,7 +861,7 @@ coda_inverse(object, z = object$coordinates, total = object$total)
 
 **Interpretation and restrictions.** Supports CLR, ALR, ILR, weighted CLR and ILR, alpha and ChiPower. Rejects coordinates outside supported inverse domains. PLR inversion is intentionally unavailable.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 tr <- coda_transform(c(A = 2, B = 3, C = 5))
@@ -889,7 +889,7 @@ coda_proportionality(x, method = c("rho", "variation"))
 
 **Interpretation and restrictions.** Rho is twice CLR covariance divided by sum of CLR variances. It is reference-dependent; variation of logratios is subcompositionally coherent. Neither implies biological interaction or causation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -924,7 +924,7 @@ coda_transform_benchmark(x, methods = c("ilr","clr","alr","alpha","chipower"),
 
 **Interpretation and restrictions.** In-sample descriptive comparison. Errors are retained; no silent imputation or predictive selection. Weighted CLR uses the weighted metric.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
@@ -952,7 +952,7 @@ coda_weighted_clr(x, weights)
 
 **Interpretation and restrictions.** Subtracts weighted mean log abundance. For weighted Euclidean distance multiply columns by square roots of weights. Equal weights recover CLR.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_weighted_clr(c(A=1,B=2,C=4),c(A=1,B=2,C=1))
@@ -961,7 +961,7 @@ coda_weighted_clr(c(A=1,B=2,C=4),c(A=1,B=2,C=1))
 
 ## References and further reading
 
-The bibliographic core is taken from the release candidate's recorded reference checks; technical documentation links are retained as sources for local verification. The entire historical bibliography has not been newly audited for this documentation update.
+The bibliographic core is taken from the 1.0.0 release's recorded reference checks; technical documentation links are retained as sources for verification. The entire historical bibliography has not been newly audited for this documentation update.
 
 - Aitchison, J. (1982). The Statistical Analysis of Compositional Data. *Journal of the Royal Statistical Society: Series B*, 44(2), 139–160. [https://doi.org/10.1111/j.2517-6161.1982.tb01195.x](https://doi.org/10.1111/j.2517-6161.1982.tb01195.x)
 - Egozcue, J. J., et al. (2003). Isometric Logratio Transformations for Compositional Data Analysis. *Mathematical Geology*, 35(3), 279–300. [https://doi.org/10.1023/A:1023818214614](https://doi.org/10.1023/A:1023818214614)

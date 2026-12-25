@@ -14,7 +14,7 @@ knitr::opts_chunk$set(eval = FALSE, error = FALSE, collapse = TRUE, comment = "#
 run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false")), "true")
 ```
 
-> **Execution status.** Written for agriCoDA 1.0.0 RC. R/Rscript were unavailable during preparation. Teaching chunks and help examples are supplied for local evaluation, not represented as executed R results. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines may be absent. No specialized DRIS/CND diagnosis is included.
+> **Execution status.** Written for agriCoDA 1.0.0. Teaching chunks are opt-in: set the environment variable `AGRICODA_RUN_VIGNETTES=true` before rendering to execute them. All teaching chunks and 441 contrasting help examples were executed during validation with R 4.6.2. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines are checked with `requireNamespace()`. No specialized DRIS/CND diagnosis is included.
 
 **Learning level:** Intermediate to advanced.
 
@@ -27,7 +27,7 @@ run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false"))
 
 ## 1. Separate a software example from empirical evidence
 
-Real data can make a tutorial scientifically meaningful, but only when the provenance and the interpretation of the measurements are clear. The package's independent validation study used Iris, a well-known botanical morphometry dataset. A second example for European agricultural soils, GEMAS, was prepared but not executed. This vignette preserves that distinction. It does not report values for unavailable soil data or pretend that the earlier independent Python calculations are outputs from the RC R implementation. The code below is intended for local verification and extension.
+Real data can make a tutorial scientifically meaningful, but only when the provenance and the interpretation of the measurements are clear. The package's independent validation study used Iris, a well-known botanical morphometry dataset. A second example for European agricultural soils, GEMAS, is conditional on the optional `robCompositions` package and was executed during 1.0.0 validation. This vignette preserves the distinction between independent Python reference calculations and the R workflow: figures remain independent numerical illustrations or frozen reference results, and the code below is provided for local reproduction and extension.
 
 A real dataset is not automatically an appropriate experiment. Iris is a cross-sectional dataset with species labels, not a randomized treatment study. GEMAS is a soil survey with a spatial sampling design, not a collection of independent treatment replicates. For both cases, identify the scientific unit and measurement process. A descriptive result can be valuable without claiming causal inference. If a future study adds a hypothesis test, design and sampling assumptions must be considered separately.
 
@@ -97,7 +97,7 @@ Comparing the pooled slopes with within-species slopes is a descriptive sensitiv
 
 ## 5. Case B: GEMAS, a prepared agricultural soil survey analysis
 
-The European GEMAS dataset is distributed by the optional `robCompositions` package. It is not redistributed in this update. The prior RC documentation identifies a soil dataset with sand, silt and clay measurements; verify the actual loaded schema and metadata locally before use. The purpose here is to demonstrate an auditable descriptive texture workflow. The original survey's documentation is needed to establish sampling frame, laboratory protocols, units, geographic coverage and interpretation of missing or censored values. No numerical result from GEMAS is claimed because it was not loaded or processed in this environment.
+The European GEMAS dataset is distributed by the optional `robCompositions` package. It is not redistributed in this update. The package documentation identifies a soil dataset with sand, silt and clay measurements; verify the actual loaded schema and metadata locally before use. The purpose here is to demonstrate an auditable descriptive texture workflow. The original survey's documentation is needed to establish sampling frame, laboratory protocols, units, geographic coverage and interpretation of missing or censored values. During 1.0.0 validation the GEMAS workflow ran conditionally with `robCompositions` installed and generated the descriptive report (see `case-studies/gemas.R` and the validation logs).
 
 ```{r teaching-04, eval=run_teaching}
 if(requireNamespace("robCompositions",quietly=TRUE)) {
@@ -153,7 +153,7 @@ print(path)
 
 ## Function reference and independent practice recipes
 
-The reference cards reproduce the actual RC interfaces, documented returns, and restrictions. Each example is independent. Reference signatures are not calls, and local runtime validation is pending. Cross-module recipes are identified explicitly.
+The reference cards reproduce the actual 1.0.0 interfaces, documented returns, and restrictions. Each example is independent; reference signatures are not calls, and all 441 contrasting help examples were executed during validation. Cross-module recipes are identified explicitly.
 
 ### `coda_data()` | Construct a compositional data object
 
@@ -178,7 +178,7 @@ coda_data(data, parts = NULL, units = NULL, total = 1)
 
 **Interpretation and restrictions.** Preserves the measured scale before closure. Nonnegative finite values and at least two parts are required. Missing values and all-zero rows are rejected. Zeros are retained, not imputed. Units and scientific relevance of ratios must be established by the user.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- coda_data(data.frame(site = c("A", "B"), sand = c(50, 40),
@@ -207,7 +207,7 @@ coda_audit(x)
 
 **Interpretation and restrictions.** Inspects observed data, not closed values, for a compositional object. Does not infer the mechanism of zeros or verify scientific suitability.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_audit(rbind(c(3, 0, 7), c(2, NA, 8)))
@@ -235,7 +235,7 @@ coda_size_shape(x, basis = NULL, total = 1)
 
 **Interpretation and restrictions.** Positive commensurable linear measurements. Geometric mean size and relative shape separated; not landmark-based shape analysis.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -270,7 +270,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Regresses ILR shape on log geometric mean size; log measurement slopes sum to D. No causal or errors-in-variables interpretation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -302,7 +302,7 @@ coda_total_relative(x, measured_total = NULL, total = 1)
 
 **Interpretation and restrictions.** Measured total is optional. Sum of supplied parts is not automatically a physical absolute total. Absolute reconstructed quantities require a total corresponding to the same measured whole.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -332,7 +332,7 @@ coda_center(x, total = 1)
 
 **Interpretation and restrictions.** Closed componentwise geometric means, not arithmetic mean proportions.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_center(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -358,7 +358,7 @@ coda_variation(x)
 
 **Interpretation and restrictions.** The diagonal is zero. Sample variances use n-1.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_variation(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -384,7 +384,7 @@ coda_total_variation(x)
 
 **Interpretation and restrictions.** Equals the trace of the CLR covariance and the sum of the variation matrix divided by twice the number of parts.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_total_variation(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -410,7 +410,7 @@ coda_dist(x)
 
 **Interpretation and restrictions.** Euclidean distances in CLR coordinates equal Aitchison distances.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_dist(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -437,7 +437,7 @@ coda_eda(x, total = 1)
 
 **Interpretation and restrictions.** Provides descriptive statistics only. Distance matrix uses quadratic memory in sample size.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 e <- coda_eda(rbind(c(2, 3, 5), c(4, 3, 3)))
@@ -468,7 +468,7 @@ coda_ternary(x, col = "#246B52", pch = 19, main = "Ternary composition", ...)
 
 **Interpretation and restrictions.** First part is left vertex, second right vertex, third top vertex. Boundary zeros are permitted. This is a barycentric plot, not an Aitchison isometric map.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_ternary(rbind(c(sand = 50, silt = 30, clay = 20),
@@ -501,7 +501,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Covariance PCA of unscaled ILR coordinates. Eigenvalues and fitted subspaces are invariant to orthonormal basis changes, up to numerical precision and tied axes. The sign of an axis is arbitrary. Predict on new compositions with predict(object, newdata).
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -535,7 +535,7 @@ coda_biplot(object, axes = c(1L, 2L), scaling = 0.5,
 
 **Interpretation and restrictions.** Classical PCA only. Row and part coordinates reconstruct the rank-two centered CLR matrix; differences between part vectors describe logratio contrasts. Equal aspect ratio, no arbitrary arrow magnification. Colors identify supplied groups in factor order.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -565,7 +565,7 @@ coda_proportionality(x, method = c("rho", "variation"))
 
 **Interpretation and restrictions.** Rho is twice CLR covariance divided by sum of CLR variances. It is reference-dependent; variation of logratios is subcompositionally coherent. Neither implies biological interaction or causation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -598,7 +598,7 @@ coda_outliers(x, probability = 0.975, shrinkage = 0,
 
 **Interpretation and restrictions.** Exploratory in-sample flags, not calibrated hypothesis tests. MCD requires optional MASS. No observations removed.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
@@ -635,7 +635,7 @@ plot(x, ...)
 
 **Interpretation and restrictions.** All distances are Euclidean on unscaled ILR. Reported centers are Aitchison means even for PAM; medoids remain in the backend. plot(object) draws a dendrogram for hierarchical fits.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -670,7 +670,7 @@ coda_transform_benchmark(x, methods = c("ilr","clr","alr","alpha","chipower"),
 
 **Interpretation and restrictions.** In-sample descriptive comparison. Errors are retained; no silent imputation or predictive selection. Weighted CLR uses the weighted metric.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
@@ -703,7 +703,7 @@ coda_report(sections, file, title = "agriCoDA analysis report",
 
 **Interpretation and restrictions.** No model fitting or automatic inference is performed. HTML text is escaped; Markdown output uses indented text blocks. Review results and session information before sharing.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- rbind(c(A=1,B=2,C=3),c(A=2,B=3,C=4))
@@ -735,7 +735,7 @@ coda_assumption_audit(x, data = NULL, design = NULL, sensitivity = NULL)
 
 **Interpretation and restrictions.** Screens zeros, invalid values, sample dimension and experimental structure. Supply a coda_design object; if data also supplied it must match the validated design metadata. Cannot certify independence, model fit or causal interpretation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(505)
@@ -772,7 +772,7 @@ coda_transform(x, method = c("ilr", "clr", "alr", "plr", "alpha", "chipower",
 
 **Interpretation and restrictions.** Retain the specification and apply it unchanged to new data. Power, masses, translation, weights and bases are frozen where applicable.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 tr <- coda_transform(c(A = 2, B = 3, C = 5))
@@ -800,7 +800,7 @@ coda_complete_analysis(x, complete = FALSE)
 
 **Interpretation and restrictions.** Requires explicit declaration of mutually exclusive exhaustive parts. Square-root proportions permit zeros; Hellinger distance is Euclidean distance between square roots divided by sqrt(2). Not subcomposition-invariant.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -830,7 +830,7 @@ coda_isometry(reference, candidate)
 
 **Interpretation and restrictions.** Zero rescaled stress only indicates equality up to scale. Unscaled error is needed to assess exact isometry.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 x <- cbind(1:4,c(1,3,2,5))
@@ -862,7 +862,7 @@ coda_robust_pca(x, ncomp = 2L, basis = NULL, alpha = 0.75,
 
 **Interpretation and restrictions.** Requires MASS. This is PCA of the MCD covariance, not ROBPCA. For low to moderate dimensions with full rank. Variance fractions refer to the robust covariance. No observations are deleted from the returned scores.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -874,7 +874,7 @@ if (requireNamespace("MASS", quietly = TRUE)) coda_robust_pca(x, seed = 42)
 
 ## References and further reading
 
-The bibliographic core is taken from the release candidate's recorded reference checks; technical documentation links are retained as sources for local verification. The entire historical bibliography has not been newly audited for this documentation update.
+The bibliographic core is taken from the 1.0.0 release's recorded reference checks; technical documentation links are retained as sources for verification. The entire historical bibliography has not been newly audited for this documentation update.
 
 - R datasets documentation: Edgar Anderson's Iris Data. [https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html)
 - scikit-learn documentation: load_iris. [https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html)

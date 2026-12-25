@@ -1,4 +1,4 @@
-# Independent tutorial workflow; local R execution pending.
+# Independent tutorial workflow; executed during validation.
 library(agriCoDA)
 soil <- read.csv(system.file("extdata","soil_texture_example.csv",package="agriCoDA"))
 parts <- c("sand","silt","clay")

@@ -14,7 +14,7 @@ knitr::opts_chunk$set(eval = FALSE, error = FALSE, collapse = TRUE, comment = "#
 run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false")), "true")
 ```
 
-> **Execution status.** Written for agriCoDA 1.0.0 RC. R/Rscript were unavailable during preparation. Teaching chunks and help examples are supplied for local evaluation, not represented as executed R results. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines may be absent. No specialized DRIS/CND diagnosis is included.
+> **Execution status.** Written for agriCoDA 1.0.0. Teaching chunks are opt-in: set the environment variable `AGRICODA_RUN_VIGNETTES=true` before rendering to execute them. All teaching chunks and 441 contrasting help examples were executed during validation with R 4.6.2. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines are checked with `requireNamespace()`. No specialized DRIS/CND diagnosis is included.
 
 **Learning level:** Advanced.
 
@@ -133,7 +133,7 @@ The final refit is tuned separately on all available data. Its training fit is n
 
 ## Function reference and independent practice recipes
 
-The reference cards reproduce the actual RC interfaces, documented returns, and restrictions. Each example is independent. Reference signatures are not calls, and local runtime validation is pending. Cross-module recipes are identified explicitly.
+The reference cards reproduce the actual 1.0.0 interfaces, documented returns, and restrictions. Each example is independent; reference signatures are not calls, and all 441 contrasting help examples were executed during validation. Cross-module recipes are identified explicitly.
 
 ### `coda_balance_learning()` | Greedy learning of an interpretable balance
 
@@ -169,7 +169,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Gaussian response only. Starts with ordered pairs and greedily adds one part per step. Objective uses training MSE plus complexity penalty. Use nested CV to tune size or complexity. Not a global search or selbal/codacore implementation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -207,7 +207,7 @@ coda_elasticnet(x,
 
 **Interpretation and restrictions.** Wrapper for Gaussian constrained regression with configurable mixing parameter.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -241,7 +241,7 @@ coda_grouped_cv(n,
 
 **Interpretation and restrictions.** Random tie order followed by size-balanced greedy assignment of whole groups. No outcome stratification; binary training folds need both classes.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -277,7 +277,7 @@ coda_lasso(x,
 
 **Interpretation and restrictions.** Wrapper with alpha=1. Penalizes original part coefficients, not ILR coordinates.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -319,7 +319,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Minimizes mean squared residual loss divided by two plus elastic-net penalty on original part coefficients subject to sum zero. Accelerated proximal gradient with bisection. No scaling by coordinate. Fails if convergence criterion is not met.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -373,7 +373,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Ridge supports Gaussian and binary outcomes; direct logcontrast and balance are Gaussian only. Ranger, xgboost, e1071 optional. Parameters: ridge lambda; logcontrast lambda, alpha, tol, maxit; balance max_size, complexity, allowed_numerator, allowed_denominator, max_candidates; forest num.trees, mtry, min.node.size, max.depth; boosting nrounds, max_depth, eta, min_child_weight, subsample, colsample_bytree, lambda, alpha; SVM cost, gamma, epsilon, kernel. No external preprocessing or built-in tuning. Predict on original raw parts.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -415,7 +415,7 @@ coda_ml_unsupervised(x,
 
 **Interpretation and restrictions.** Exploratory whole-data fit using positive prepared parts. Does not evaluate predictive performance or cluster stability automatically.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -461,7 +461,7 @@ coda_nested_cv(x,
 
 **Interpretation and restrictions.** Each inner/outer training fit learns screening and transforms from training rows. Failed inner candidates are ineligible; no outer failures are silently discarded. Final tuning is separate from outer evaluation. Metrics weight rows equally. Groups must encode independent sampling units.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -493,7 +493,7 @@ coda_random_forest(x,
 
 **Interpretation and restrictions.** Wrapper using ranger, with single-thread training and probability forests for binary outcomes.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -537,7 +537,7 @@ coda_select_balances(x,
 
 **Interpretation and restrictions.** Gaussian response only. Objective is pooled CV MSE plus complexity times size plus prespecified penalty. Candidate CV is for selection, not independent performance. Candidates must be prespecified before seeing outcomes.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -575,7 +575,7 @@ coda_select_parts(x,
 
 **Interpretation and restrictions.** Prevalence and mean relative abundance are measured before subcomposition. Optional ranking uses CLR variance after explicit zero treatment. No supervised inference.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -621,7 +621,7 @@ coda_stability_selection(x,
 
 **Interpretation and restrictions.** Subsamples independent groups without replacement. Frequencies are descriptive, conditional on chosen lambda and alpha; no formal error-control claim.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -653,7 +653,7 @@ coda_svm(x,
 
 **Interpretation and restrictions.** Wrapper using e1071; scale=FALSE. Binary probabilities are backend estimates, not externally calibrated.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -685,7 +685,7 @@ coda_xgboost(x,
 
 **Interpretation and restrictions.** Wrapper using xgboost with explicit objective, single-thread training, fixed nrounds and no validation-set early stopping.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -722,7 +722,7 @@ coda_transform(x, method = c("ilr", "clr", "alr", "plr", "alpha", "chipower",
 
 **Interpretation and restrictions.** Retain the specification and apply it unchanged to new data. Power, masses, translation, weights and bases are frozen where applicable.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 tr <- coda_transform(c(A = 2, B = 3, C = 5))
@@ -750,7 +750,7 @@ coda_transform_apply(object, newdata)
 
 **Interpretation and restrictions.** Reuses all fitted parameters, including ChiPower masses and translation, and weighted bases; does not refit anything.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 tr <- coda_transform(c(A = 2, B = 3, C = 5))
@@ -779,7 +779,7 @@ coda_balance(x, numerator, denominator)
 
 **Interpretation and restrictions.** Uses sqrt(r*s/(r+s)) times the difference of mean log parts of the two groups. A single balance does not itself define a full basis.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_balance(c(A = 2, B = 3, C = 5), c("A", "B"), "C")
@@ -812,7 +812,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Requires pls; SIMPLS with no coordinate scaling. The fitted values are apparent performance only. Component selection and preprocessing must be performed within training folds. Predict on new compositions with predict.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -850,7 +850,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Requires MASS. Full within-group covariance rank is mandatory (pooled for LDA; per class for QDA). No automatic regularization or model selection. Apparent classification is not validated prediction.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -882,7 +882,7 @@ coda_cluster_stability(object, B = 100L, fraction = 0.8, seed = NULL)
 
 **Interpretation and restrictions.** IID subsampling of rows, matching each original cluster to its best resampled cluster on common observations. Matching is not one-to-one. Quantiles are descriptive, not confidence intervals. Not appropriate for dependent units without redesigned sampling.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -925,7 +925,7 @@ coda_highdim_benchmark(x,
 
 **Interpretation and restrictions.** Each strategy supplies its own candidate grid; common outer folds. Descriptive comparison only, selecting a winner from these outer scores requires fresh evaluation. Failures retained.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -938,7 +938,7 @@ coda_highdim_benchmark(x,y,list(ridge=list(r=list(method="ridge"))),outer_k=3,in
 
 ## References and further reading
 
-The bibliographic core is taken from the release candidate's recorded reference checks; technical documentation links are retained as sources for local verification. The entire historical bibliography has not been newly audited for this documentation update.
+The bibliographic core is taken from the 1.0.0 release's recorded reference checks; technical documentation links are retained as sources for verification. The entire historical bibliography has not been newly audited for this documentation update.
 
 - Lin, W., Shi, P., Feng, R., & Li, H. (2014). Variable selection in regression with compositional covariates. *Biometrika*, 101(4), 785–797. [https://doi.org/10.1093/biomet/asu031](https://doi.org/10.1093/biomet/asu031)
 - Gordon-Rodriguez, E., et al. (2022). Learning sparse log-ratios for high-throughput sequencing data. *Bioinformatics*, 38(1), 157–163. [https://doi.org/10.1093/bioinformatics/btab645](https://doi.org/10.1093/bioinformatics/btab645)

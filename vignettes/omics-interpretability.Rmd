@@ -14,7 +14,7 @@ knitr::opts_chunk$set(eval = FALSE, error = FALSE, collapse = TRUE, comment = "#
 run_teaching <- identical(tolower(Sys.getenv("AGRICODA_RUN_VIGNETTES", "false")), "true")
 ```
 
-> **Execution status.** Written for agriCoDA 1.0.0 RC. R/Rscript were unavailable during preparation. Teaching chunks and help examples are supplied for local evaluation, not represented as executed R results. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines may be absent. No specialized DRIS/CND diagnosis is included.
+> **Execution status.** Written for agriCoDA 1.0.0. Teaching chunks are opt-in: set the environment variable `AGRICODA_RUN_VIGNETTES=true` before rendering to execute them. All teaching chunks and 441 contrasting help examples were executed during validation with R 4.6.2. Embedded statistical figures are independent numerical illustrations or frozen reference results; their captions identify the origin. Short bootstrap or MCMC settings teach syntax and do not qualify an analysis. Optional engines are checked with `requireNamespace()`. No specialized DRIS/CND diagnosis is included.
 
 **Learning level:** Advanced.
 
@@ -123,7 +123,7 @@ For a scientific report, state the data-generating technology, feature definitio
 
 ## Function reference and independent practice recipes
 
-The reference cards reproduce the actual RC interfaces, documented returns, and restrictions. Each example is independent. Reference signatures are not calls, and local runtime validation is pending. Cross-module recipes are identified explicitly.
+The reference cards reproduce the actual 1.0.0 interfaces, documented returns, and restrictions. Each example is independent; reference signatures are not calls, and all 441 contrasting help examples were executed during validation. Cross-module recipes are identified explicitly.
 
 ### `coda_differential()` | Two-group relative differential logratio tests
 
@@ -157,7 +157,7 @@ coda_differential(x,
 
 **Interpretation and restrictions.** Welch tests comparing the second factor level to the first. Prespecify stable reference and targets independently of outcomes. Independent rows only; no absolute abundance claim. Not ANCOM-BC or ALDEx2.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -193,7 +193,7 @@ coda_feature_importance(object,
 
 **Interpretation and restrictions.** Positive raw holdout data only, row exchangeability required. Permutes one normalized pivot direction, preserving the orthogonal logratio complement. Does not isolate an absolute part effect or establish causality. Binary evaluation requires both classes.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -235,7 +235,7 @@ coda_highdim_benchmark(x,
 
 **Interpretation and restrictions.** Each strategy supplies its own candidate grid; common outer folds. Descriptive comparison only, selecting a winner from these outer scores requires fresh evaluation. Failures retained.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -269,7 +269,7 @@ coda_model_explain(object,
 
 **Interpretation and restrictions.** Positive raw compositions only. Multiplies the chosen part and recloses; all other ratios among remaining parts stay unchanged. Not causal or a recommendation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -303,7 +303,7 @@ coda_network(x,
 
 **Interpretation and restrictions.** Dense pairwise rho or logratio variance; rho depends on the CLR reference. Thresholding is descriptive, not statistical or causal network inference.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -335,7 +335,7 @@ coda_omics(x,
 
 **Interpretation and restrictions.** No normalization or zero replacement. Totals are observed measurement totals, not estimates of absolute biological abundance.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -373,7 +373,7 @@ coda_omics_filter(object,
 
 **Interpretation and restrictions.** Errors if a row loses all mass; never silently drops a row. Fit filtering within training folds for prediction.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -413,7 +413,7 @@ coda_select_parts(x,
 
 **Interpretation and restrictions.** Prevalence and mean relative abundance are measured before subcomposition. Optional ranking uses CLR variance after explicit zero treatment. No supervised inference.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -443,7 +443,7 @@ coda_zero_audit(x)
 
 **Interpretation and restrictions.** Zeros are not replaced. Distinguishing structural absence, sampling and censoring requires scientific metadata.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_zero_audit(rbind(c(2, 0, 8), c(1, 3, 6)))
@@ -472,7 +472,7 @@ coda_zero_replace(x, delta, mechanism, total = .total_of(x))
 
 **Interpretation and restrictions.** Positive parts are proportionally rescaled, preserving their pairwise ratios. This is deterministic sensitivity preprocessing, not a model of count zeros.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 coda_zero_replace(c(A=1,B=0,C=3), 0.01, "rounded")
@@ -499,7 +499,7 @@ coda_proportionality(x, method = c("rho", "variation"))
 
 **Interpretation and restrictions.** Rho is twice CLR covariance divided by sum of CLR variances. It is reference-dependent; variation of logratios is subcompositionally coherent. Neither implies biological interaction or causation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -532,7 +532,7 @@ coda_heatmap(x, method = c("variation", "rho", "clr"),
 
 **Interpretation and restrictions.** No automatic scaling. Symmetric matrices share one row and column order. Undefined rho entries are rejected. Matrix-profile clustering is descriptive, not a test of association.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(17)
@@ -567,7 +567,7 @@ coda_grouped_cv(n,
 
 **Interpretation and restrictions.** Random tie order followed by size-balanced greedy assignment of whole groups. No outcome stratification; binary training folds need both classes.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -615,7 +615,7 @@ coda_nested_cv(x,
 
 **Interpretation and restrictions.** Each inner/outer training fit learns screening and transforms from training rows. Failed inner candidates are ineligible; no outer failures are silently discarded. Final tuning is separate from outer evaluation. Metrics weight rows equally. Groups must encode independent sampling units.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -671,7 +671,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Ridge supports Gaussian and binary outcomes; direct logcontrast and balance are Gaussian only. Ranger, xgboost, e1071 optional. Parameters: ridge lambda; logcontrast lambda, alpha, tol, maxit; balance max_size, complexity, allowed_numerator, allowed_denominator, max_candidates; forest num.trees, mtry, min.node.size, max.depth; boosting nrounds, max_depth, eta, min_child_weight, subsample, colsample_bytree, lambda, alpha; SVM cost, gamma, epsilon, kernel. No external preprocessing or built-in tuning. Predict on original raw parts.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -715,7 +715,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Minimizes mean squared residual loss divided by two plus elastic-net penalty on original part coefficients subject to sum zero. Accelerated proximal gradient with bisection. No scaling by coordinate. Fails if convergence criterion is not met.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -761,7 +761,7 @@ predict(object, newdata, ...)
 
 **Interpretation and restrictions.** Gaussian response only. Starts with ordered pairs and greedily adds one part per step. Objective uses training MSE plus complexity penalty. Use nested CV to tune size or complexity. Not a global search or selbal/codacore implementation.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(606)
@@ -793,7 +793,7 @@ coda_total_relative(x, measured_total = NULL, total = 1)
 
 **Interpretation and restrictions.** Measured total is optional. Sum of supplied parts is not automatically a physical absolute total. Absolute reconstructed quantities require a total corresponding to the same measured whole.
 
-**Standalone help example (display only; local execution pending).**
+**Standalone help example (executed during validation).**
 
 ```r
 set.seed(707)
@@ -805,7 +805,7 @@ coda_total_relative(x)$source
 
 ## References and further reading
 
-The bibliographic core is taken from the release candidate's recorded reference checks; technical documentation links are retained as sources for local verification. The entire historical bibliography has not been newly audited for this documentation update.
+The bibliographic core is taken from the 1.0.0 release's recorded reference checks; technical documentation links are retained as sources for verification. The entire historical bibliography has not been newly audited for this documentation update.
 
 - Lin, W., Shi, P., Feng, R., & Li, H. (2014). Variable selection in regression with compositional covariates. *Biometrika*, 101(4), 785–797. [https://doi.org/10.1093/biomet/asu031](https://doi.org/10.1093/biomet/asu031)
 - Gordon-Rodriguez, E., et al. (2022). Learning sparse log-ratios for high-throughput sequencing data. *Bioinformatics*, 38(1), 157–163. [https://doi.org/10.1093/bioinformatics/btab645](https://doi.org/10.1093/bioinformatics/btab645)

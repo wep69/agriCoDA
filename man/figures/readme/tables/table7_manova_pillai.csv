@@ -1,0 +1,5 @@
+"term","Df","Pillai","approx.F","num.Df","den.Df","p.value"
+"(Intercept)",1,0.8926,153.68,2,37,"1.19e-18"
+"block",19,0.5117,0.69,38,76,"8.97e-01"
+"trt",2,0.6053,8.25,4,76,"1.41e-05"
+"Residuals",38,NA,NA,NA,NA,"NA"

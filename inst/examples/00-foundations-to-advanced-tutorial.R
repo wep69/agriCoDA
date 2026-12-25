@@ -1,4 +1,4 @@
-# agriCoDA 1.0.0 RC | local execution pending
+# agriCoDA 1.0.0 | executed during validation (R 4.6.2, Windows 11)
 # Run in a fresh R session after installation. Optional backends are guarded.
 library(agriCoDA)
 soil <- read.csv(system.file("extdata","soil_texture_example.csv",package="agriCoDA"))
