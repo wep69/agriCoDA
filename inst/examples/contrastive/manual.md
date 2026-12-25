@@ -1,6 +1,6 @@
-# agriCoDA 1.0.0 RC | Reference manual and contrastive worked examples
+# agriCoDA 1.0.0 | Reference manual and contrastive worked examples
 
-**Documentation update.** This English reference manual covers all 147 exported functions, not an estimate of which functions users call most frequently. It provides three distinct teaching cases for every function (441 cases). Examples are written against the existing R implementation. They illustrate how to call each function and what to inspect, not precomputed results. R/Rscript are unavailable in the preparation environment; no example has been certified by execution. Optional engines are explicitly guarded. The estimator implementation has not been changed.
+**Documentation update.** This English reference manual covers all 147 exported functions, not an estimate of which functions users call most frequently. It provides three distinct teaching cases for every function (441 cases). Examples are written against the existing R implementation. They illustrate how to call each function and what to inspect, not precomputed results. All 441 examples execute without errors or warnings with the installed package and the declared optional engines available. Optional engines are explicitly guarded. The estimator implementation has not been changed.
 
 ## Getting started
 
@@ -8348,4 +8348,4 @@ z<-coda_weighted_ilr(x4,c(A=1,B=2,C=3,D=4)); print(max(abs(coda_weighted_ilr_inv
 
 ## Validation status
 
-The 441 example cases have been enumerated and checked for distinct scenario labels and code, direct target-function calls, exported function names and balanced lexical delimiters. These checks do not establish valid R syntax or the correctness of runtime outputs. The optional backend implementations and all statistical claims must be evaluated locally. The previous native help examples have been replaced with the three numbered examples per function. The original estimators, NAMESPACE and the twelve English vignettes are unchanged.
+All 441 example cases execute without errors or warnings with the installed agriCoDA 1.0.0 package and the declared optional engines available (R 4.6.2, Windows 11): `results.csv` from the bundled executor reports PASS for all 441 cases (147 functions). Execution completion does not establish the correctness of every numerical output or statistical claim; inspect values and diagnostics in the applied context. The three numbered examples per function are also part of the installed help pages; the original estimators, NAMESPACE and the twelve English vignettes are unchanged.

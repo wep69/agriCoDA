@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>agriCoDA 1.0.0 RC | Function manual and 441 examples</title>
+  <title>agriCoDA 1.0.0 | Function manual and 441 examples</title>
   <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -355,17 +355,17 @@ status</a></li>
 </ul></li>
 </ul>
 </nav>
-<h1 id="agricoda-100-rc--reference-manual-and-contrastive-worked-examples">agriCoDA
-1.0.0 RC | Reference manual and contrastive worked examples</h1>
+<h1 id="agricoda-100--reference-manual-and-contrastive-worked-examples">agriCoDA
+1.0.0 | Reference manual and contrastive worked examples</h1>
 <p><strong>Documentation update.</strong> This English reference manual
 covers all 147 exported functions, not an estimate of which functions
 users call most frequently. It provides three distinct teaching cases
 for every function (441 cases). Examples are written against the
 existing R implementation. They illustrate how to call each function and
-what to inspect, not precomputed results. R/Rscript are unavailable in
-the preparation environment; no example has been certified by execution.
-Optional engines are explicitly guarded. The estimator implementation
-has not been changed.</p>
+what to inspect, not precomputed results. All 441 examples execute
+without errors or warnings with the installed package and the declared
+optional engines available. Optional engines are explicitly guarded. The
+estimator implementation has not been changed.</p>
 <h2 id="getting-started">Getting started</h2>
 <p>Install the accompanying source package first. Use the new tutorial
 collection for conceptual learning and this manual for function-level
@@ -4481,13 +4481,14 @@ Return equal-weight coordinates to percentages</h4>
 round-trip in four parts</h4>
 <div class="sourceCode" id="cb739"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb739-1"><a href="#cb739-1" aria-hidden="true" tabindex="-1"></a>z<span class="ot">&lt;-</span><span class="fu">coda_weighted_ilr</span>(x4,<span class="fu">c</span>(<span class="at">A=</span><span class="dv">1</span>,<span class="at">B=</span><span class="dv">2</span>,<span class="at">C=</span><span class="dv">3</span>,<span class="at">D=</span><span class="dv">4</span>)); <span class="fu">print</span>(<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">coda_weighted_ilr_inv</span>(z)<span class="sc">-</span><span class="fu">coda_close</span>(x4))))</span></code></pre></div>
 <h2 id="validation-status">Validation status</h2>
-<p>The 441 example cases have been enumerated and checked for distinct
-scenario labels and code, direct target-function calls, exported
-function names and balanced lexical delimiters. These checks do not
-establish valid R syntax or the correctness of runtime outputs. The
-optional backend implementations and all statistical claims must be
-evaluated locally. The previous native help examples have been replaced
-with the three numbered examples per function. The original estimators,
-NAMESPACE and the twelve English vignettes are unchanged.</p>
+<p>All 441 example cases execute without errors or warnings with the
+installed agriCoDA 1.0.0 package and the declared optional engines
+available (R 4.6.2, Windows 11): <code>results.csv</code> from the
+bundled executor reports PASS for all 441 cases (147 functions).
+Execution completion does not establish the correctness of every
+numerical output or statistical claim; inspect values and diagnostics in
+the applied context. The three numbered examples per function are also
+part of the installed help pages; the original estimators, NAMESPACE and
+the twelve English vignettes are unchanged.</p>
 </body>
 </html>
