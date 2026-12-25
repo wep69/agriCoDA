@@ -68,9 +68,9 @@ local({
   print(coda_mixture_regression(mix,mix_y,degree=2)$coefficients)
 })
 #>      linear:A      linear:B      linear:C      pair:1:2      pair:1:3 
-#>  2.000000e+00  3.000000e+00  4.000000e+00  8.000000e+00 -1.816831e-15 
+#>  2.000000e+00  3.000000e+00  4.000000e+00  8.000000e+00 -1.703487e-15 
 #>      pair:2:3 
-#> -2.961707e-15 
+#> -3.058871e-15 
 
 # coda_mixture_regression-03: Predict candidate formulations on a finer lattice
 local({
