@@ -1,7 +1,12 @@
 cff-version: 1.2.0
-message: "Release candidate; validation and attribution pending. Do not cite as a certified release."
+message: "If you use agriCoDA in your research, please cite it as below."
 title: "agriCoDA: Compositional Data Analysis for Agricultural and Environmental Sciences"
 version: 1.0.0
 license: GPL-3.0-only
+type: software
 authors:
-  - name: "agriCoDA Development Team (provisional)"
+  - family-names: "Pereira"
+    given-names: "Walter Esfrain"
+    orcid: "https://orcid.org/0000-0003-1085-0191"
+repository-code: "https://github.com/wep69/agriCoDA"
+url: "https://wep69.github.io/agriCoDA/"

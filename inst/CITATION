@@ -1,4 +1,8 @@
-bibentry(bibtype = "Manual",
+bibentry(
+  bibtype = "Manual",
   title = "agriCoDA: Compositional Data Analysis for Agricultural and Environmental Sciences",
-  author = person("agriCoDA Development Team (provisional)"),
-  year = "2026", note = "Release candidate 1.0.0; R validation pending; authorship and maintenance metadata pending confirmation")
+  author = person(given = c("Walter", "Esfrain"), family = "Pereira",
+                  comment = c(ORCID = "0000-0003-1085-0191")),
+  year = "2026",
+  note = paste("R package version", meta$Version)
+)
