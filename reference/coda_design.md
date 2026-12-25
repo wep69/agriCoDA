@@ -74,7 +74,7 @@ local({
   print(coda_design(d,"DIC","trt","id")$rhs)
 })
 #> ~trt
-#> <environment: 0x55d4cf1d8398>
+#> <environment: 0x55e51f9e5238>
 
 # coda_design-02: Declare a randomized complete block design
 local({
@@ -83,7 +83,7 @@ local({
   print(coda_design(d,"DBC","trt","id",block="block")$rhs)
 })
 #> ~block + trt
-#> <environment: 0x55d4ce6966e8>
+#> <environment: 0x55e521154218>
 
 # coda_design-03: Declare a complete factorial design
 local({
@@ -92,5 +92,5 @@ local({
   print(coda_design(dfact,"factorial",c("a","b"),"id",block="block")$rhs)
 })
 #> ~block + a * b
-#> <environment: 0x55d4cecafe00>
+#> <environment: 0x55e5212ec198>
 ```
