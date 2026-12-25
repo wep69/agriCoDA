@@ -402,6 +402,7 @@ The package ships **12 English vignettes** (source files in `vignettes/`). Teach
 
 - **Help pages and contrasting examples:** all 147 exported functions have dedicated Rd pages with three contrasting examples each (441 cases; run `Rscript inst/examples/contrastive/run_examples.R` after installation, or append a function name to run its three cases). The installed HTML manual is at `system.file("examples", "contrastive", "manual.html", package = "agriCoDA")`.
 - **Documentation site:** <https://wep69.github.io/agriCoDA/> (built with pkgdown from the same README and reference pages).
+- **Infographics and cheatsheet:** a dense English infographic series (20 panels covering all 147 exported functions, with a single-PDF atlas) is in [`inst/infographics/image-en/`](https://github.com/wep69/agriCoDA/tree/main/inst/infographics/image-en) ([atlas PDF](https://github.com/wep69/agriCoDA/blob/main/inst/infographics/image-en/agriCoDA-infographics-en-1.0.0-atlas.pdf)); the function cheatsheet (147/147, 10 pages) is at [`inst/cheatsheets/agriCoDA-cheatsheet.pdf`](https://github.com/wep69/agriCoDA/blob/main/inst/cheatsheets/agriCoDA-cheatsheet.pdf).
 - **Standalone example scripts:** `inst/examples/` contains the 12 tutorial scripts and five workflow scripts (17 files), all executed during validation.
 - **Method notes and historical reports:** `docs/` in the repository holds design notes, method decisions and historical validation reports; they are not part of the installed package tarball.
 
