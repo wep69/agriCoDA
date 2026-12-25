@@ -14,23 +14,27 @@ coda_residuals(object)
 # coda_residuals-01: Inspect scalar regression residuals
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(head(coda_residuals(coda_lm(x,y))))
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(head(coda_residuals(coda_lm(x, y))))
 })
 
 # coda_residuals-02: Inspect joint ILR residuals
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(head(coda_residuals(coda_logistic_regression(x,d,~trt))))
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(head(coda_residuals(coda_logistic_regression(x, d, ~trt))))
 })
 
 \donttest{
 # coda_residuals-03: Inspect normalized mixed-model residuals
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("nlme",quietly=TRUE)) print(head(coda_residuals(coda_mixed(xb,d,~trt,~1|block)))) else message("Optional dependency unavailable: nlme")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("nlme", quietly = TRUE)) print(head(coda_residuals(coda_mixed(xb, d, ~trt,
+    ~ 1 | block)))) else message("Optional dependency unavailable: nlme")
 })
 }
 }

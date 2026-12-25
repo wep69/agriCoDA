@@ -23,26 +23,28 @@ coda_bootstrap(x, statistic = .unc_default, data = NULL, B = 999L,
 # coda_bootstrap-01: Resample independent rows for a compositional center
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_bootstrap(x,B=30,seed=12)$estimate)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_bootstrap(x, B = 30, seed = 12)$estimate)
 })
 }
-
 \donttest{
 # coda_bootstrap-02: Preserve treatment strata in an independent-unit example
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_bootstrap(x,B=30,strata=d$trt,seed=12)$estimate)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_bootstrap(x, B = 30, strata = d$trt, seed = 12)$estimate)
 })
 }
-
 \donttest{
 # coda_bootstrap-03: Estimate uncertainty in a specified logratio
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  s<-function(x,data,index)c(ratio=mean(log(x[,1]/x[,2]))); print(coda_bootstrap(x,statistic=s,B=30,seed=12)$draws[1:5,])
+    package = "agriCoDA"
+  ), local = TRUE)
+  s <- function(x, data, index) c(ratio = mean(log(x[, 1] / x[, 2])))
+  print(coda_bootstrap(x, statistic = s, B = 30, seed = 12)$draws[1:5, ])
 })
 }
 }

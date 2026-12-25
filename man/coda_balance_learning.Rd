@@ -32,26 +32,28 @@ coda_balance_learning(x,
 # coda_balance_learning-01: Learn a simple pair of components
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_balance_learning(x,y,max_size=2)$balance)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_balance_learning(x, y, max_size = 2)$balance)
 })
 }
-
 \donttest{
 # coda_balance_learning-02: Allow a three-part ratio with complexity penalty
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_balance_learning(x4,y,max_size=3,complexity=.02)$path)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_balance_learning(x4, y, max_size = 3, complexity = .02)$path)
 })
 }
-
 \donttest{
 # coda_balance_learning-03: Constrain scientific numerator and denominator sets
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_balance_learning(x4,y,max_size=3,allowed_numerator=c("A","C"),allowed_denominator=c("B","D"))$balance)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_balance_learning(x4, y, max_size = 3, allowed_numerator = c("A", "C"),
+    allowed_denominator = c("B", "D"))$balance)
 })
 }
 }

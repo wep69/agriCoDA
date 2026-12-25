@@ -19,26 +19,44 @@ coda_multinomial(y, data, rhs = ~1, total = 1, maxit = 200L)
 # coda_multinomial-01: Model original category counts by treatment
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("nnet",quietly=TRUE)) {f<-coda_multinomial(counts,d,~trt); print(head(predict(f,d)))} else message("Optional dependency unavailable: nnet")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("nnet", quietly = TRUE)) {
+    f <- coda_multinomial(counts, d, ~trt)
+    print(head(predict(f, d)))
+  } else {
+    message("Optional dependency unavailable: nnet")
+  }
 })
 }
-
 \donttest{
 # coda_multinomial-02: Model category probabilities across doses
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("nnet",quietly=TRUE)) {f<-coda_multinomial(counts,d,~dose,total=100); print(head(predict(f,d)))} else message("Optional dependency unavailable: nnet")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("nnet", quietly = TRUE)) {
+    f <- coda_multinomial(counts, d, ~dose, total = 100)
+    print(head(predict(f, d)))
+  } else {
+    message("Optional dependency unavailable: nnet")
+  }
 })
 }
-
 \donttest{
 # coda_multinomial-03: Retain sampling zeros in count responses
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("nnet",quietly=TRUE)) {a<-counts; a[1:5,1]<-0; f<-coda_multinomial(a,d,~1); print(head(predict(f,d)))} else message("Optional dependency unavailable: nnet")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("nnet", quietly = TRUE)) {
+    a <- counts
+    a[1:5, 1] <- 0
+    f <- coda_multinomial(a, d, ~1)
+    print(head(predict(f, d)))
+  } else {
+    message("Optional dependency unavailable: nnet")
+  }
 })
 }
 }

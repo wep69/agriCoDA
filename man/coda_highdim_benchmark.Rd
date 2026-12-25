@@ -29,26 +29,29 @@ coda_highdim_benchmark(x,
 # coda_highdim_benchmark-01: Compare strategies on shared independent folds
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_highdim_benchmark(x4,y,strategies,outer_k=3,inner_k=3)$table)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_highdim_benchmark(x4, y, strategies, outer_k = 3, inner_k = 3)$table)
 })
 }
-
 \donttest{
 # coda_highdim_benchmark-02: Compare strategies on new groups
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_highdim_benchmark(x4,y,strategies,group=d$block,outer_k=3,inner_k=3)$table)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_highdim_benchmark(x4, y, strategies, group = d$block, outer_k = 3, inner_k = 3)$table)
 })
 }
-
 \donttest{
 # coda_highdim_benchmark-03: Compare binary ridge representations
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  s<-list(ilr=list(a=list(method="ridge")),clr=list(a=list(method="ridge",transform="clr"))); print(coda_highdim_benchmark(x4,binary,s,family="binomial",outer_k=3,inner_k=3)$table)
+    package = "agriCoDA"
+  ), local = TRUE)
+  s <- list(ilr = list(a = list(method = "ridge")), clr = list(a = list(method = "ridge",
+    transform = "clr")))
+  print(coda_highdim_benchmark(x4, binary, s, family = "binomial", outer_k = 3, inner_k = 3)$table)
 })
 }
 }

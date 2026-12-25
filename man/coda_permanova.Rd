@@ -21,26 +21,30 @@ coda_permanova(x, group, permutations = 999L, basis = NULL,
 # coda_permanova-01: Test independent group differences in distances
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("vegan",quietly=TRUE)) print(coda_permanova(x,d$trt,permutations=49,seed=12)) else message("Optional dependency unavailable: vegan")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("vegan", quietly = TRUE)) print(coda_permanova(x, d$trt, permutations = 49,
+    seed = 12)) else message("Optional dependency unavailable: vegan")
 })
 }
-
 \donttest{
 # coda_permanova-02: Respect complete-block exchangeability
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("vegan",quietly=TRUE)) print(coda_permanova(x,d$trt,block=d$block,permutations=49,seed=12)) else message("Optional dependency unavailable: vegan")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("vegan", quietly = TRUE)) print(coda_permanova(x, d$trt, block = d$block,
+    permutations = 49, seed = 12)) else message("Optional dependency unavailable: vegan")
 })
 }
-
 \donttest{
 # coda_permanova-03: Use a two-part independent example
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("vegan",quietly=TRUE)) print(coda_permanova(two,rep(c("a","b"),each=3),permutations=19,seed=12)) else message("Optional dependency unavailable: vegan")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("vegan", quietly = TRUE)) print(coda_permanova(two, rep(c("a", "b"),
+    each = 3), permutations = 19, seed = 12)) else message("Optional dependency unavailable: vegan")
 })
 }
 }

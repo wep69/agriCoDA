@@ -5,7 +5,8 @@
 \description{Linear log-contrast regression.}
 \usage{
 coda_lm(x, y, data = NULL, rhs = ~1, basis = NULL)
-\method{predict}{agri_coda_reg}(object, newdata, data = NULL, type = c("response", "link"), ...)
+\method{predict}{agri_coda_reg}(object, newdata, data = NULL, type = c("response",
+  "link"), ...)
 }
 \arguments{
   \item{x}{Positive named composition rows, except where the fitted function explicitly allows zeros.}

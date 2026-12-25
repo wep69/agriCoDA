@@ -26,26 +26,31 @@ coda_bayes_mixed(y, data, group, rhs = ~1, basis = NULL, total = 1,
 # coda_bayes_mixed-01: Estimate multivariate block intercepts
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_posterior(coda_bayes_mixed(xb,d,"block",~trt,draws=40,chains=2,warmup=50,seed=12))$summary)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_posterior(coda_bayes_mixed(xb, d, "block", ~trt, draws = 40, chains = 2, warmup = 50,
+    seed = 12))$summary)
 })
 }
-
 \donttest{
 # coda_bayes_mixed-02: Estimate a continuous dose effect with grouped dependence
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_posterior(coda_bayes_mixed(xb,d,"block",~dose,draws=40,chains=2,warmup=50,seed=12))$summary)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_posterior(coda_bayes_mixed(xb, d, "block", ~dose, draws = 40, chains = 2, warmup = 50,
+    seed = 12))$summary)
 })
 }
-
 \donttest{
 # coda_bayes_mixed-03: Predict new grouped observations
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_bayes_mixed(xb,d,"block",~trt,draws=40,chains=2,warmup=50,seed=12); print(dim(coda_posterior_predict(f,d[1:3,],type="predictive",new_group=c("new1","new1","new2"),seed=12)))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_bayes_mixed(xb, d, "block", ~trt, draws = 40, chains = 2, warmup = 50, seed = 12)
+  print(dim(coda_posterior_predict(f, d[1:3, ], type = "predictive", new_group = c("new1", "new1",
+    "new2"), seed = 12)))
 })
 }
 }

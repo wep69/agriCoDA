@@ -19,26 +19,42 @@ coda_xgboost(x,
 # coda_xgboost-01: Fit continuous boosting with fixed iterations
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("xgboost",quietly=TRUE)) {f<-coda_xgboost(x,y,params=list(nrounds=20,max_depth=2)); print(head(predict(f,x)))} else message("Optional dependency unavailable: xgboost")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("xgboost", quietly = TRUE)) {
+    f <- coda_xgboost(x, y, params = list(nrounds = 20, max_depth = 2))
+    print(head(predict(f, x)))
+  } else {
+    message("Optional dependency unavailable: xgboost")
+  }
 })
 }
-
 \donttest{
 # coda_xgboost-02: Fit binary probabilities with logistic loss
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("xgboost",quietly=TRUE)) {f<-coda_xgboost(x,binary,family="binomial",params=list(nrounds=20)); print(head(predict(f,x)))} else message("Optional dependency unavailable: xgboost")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("xgboost", quietly = TRUE)) {
+    f <- coda_xgboost(x, binary, family = "binomial", params = list(nrounds = 20))
+    print(head(predict(f, x)))
+  } else {
+    message("Optional dependency unavailable: xgboost")
+  }
 })
 }
-
 \donttest{
 # coda_xgboost-03: Predict boundary samples after learning power coordinates
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("xgboost",quietly=TRUE)) {f<-coda_xgboost(xz,y,transform="alpha",params=list(nrounds=20)); print(head(predict(f,xz)))} else message("Optional dependency unavailable: xgboost")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("xgboost", quietly = TRUE)) {
+    f <- coda_xgboost(xz, y, transform = "alpha", params = list(nrounds = 20))
+    print(head(predict(f, xz)))
+  } else {
+    message("Optional dependency unavailable: xgboost")
+  }
 })
 }
 }

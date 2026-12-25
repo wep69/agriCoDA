@@ -17,21 +17,26 @@ coda_zero_replace(x, delta, mechanism, total = .total_of(x))
 # coda_zero_replace-01: Use a stated rounded-zero mechanism
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(head(coda_zero_replace(xz,.005,"rounded")$composition))
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(head(coda_zero_replace(xz, .005, "rounded")$composition))
 })
 
 # coda_zero_replace-02: Use a sampling-zero scenario with smaller replacement
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(head(coda_zero_replace(xz,.001,"sampling")$composition))
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(head(coda_zero_replace(xz, .001, "sampling")$composition))
 })
 
 # coda_zero_replace-03: Verify preservation of positive ratios
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  p <- coda_zero_replace(xz,.01,"rounded",total=100); print(p$composition[1,1]/p$composition[1,3]); print(xz[1,1]/xz[1,3])
+    package = "agriCoDA"
+  ), local = TRUE)
+  p <- coda_zero_replace(xz, .01, "rounded", total = 100)
+  print(p$composition[1, 1] / p$composition[1, 3])
+  print(xz[1, 1] / xz[1, 3])
 })
 }

@@ -25,26 +25,34 @@ coda_discriminant(x, group, method = c("lda", "qda"),
 # coda_discriminant-01: Classify treatment labels with pooled covariance
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("MASS",quietly=TRUE)) print(coda_discriminant(x,d$trt,method="lda")) else message("Optional dependency unavailable: MASS")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("MASS", quietly = TRUE)) print(coda_discriminant(x, d$trt,
+    method = "lda")) else message("Optional dependency unavailable: MASS")
 })
 }
-
 \donttest{
 # coda_discriminant-02: Allow class-specific covariance matrices
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("MASS",quietly=TRUE)) print(coda_discriminant(x,d$trt,method="qda")) else message("Optional dependency unavailable: MASS")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("MASS", quietly = TRUE)) print(coda_discriminant(x, d$trt,
+    method = "qda")) else message("Optional dependency unavailable: MASS")
 })
 }
-
 \donttest{
 # coda_discriminant-03: Predict held-out class probabilities
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("MASS",quietly=TRUE)) {f<-coda_discriminant(x[1:45,],d$trt[1:45]); print(predict(f,x[46:60,]))} else message("Optional dependency unavailable: MASS")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("MASS", quietly = TRUE)) {
+    f <- coda_discriminant(x[1:45, ], d$trt[1:45])
+    print(predict(f, x[46:60, ]))
+  } else {
+    message("Optional dependency unavailable: MASS")
+  }
 })
 }
 }

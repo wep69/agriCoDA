@@ -54,6 +54,13 @@ predict.agri_coda_discriminant <- function(object,newdata,...){
   B <- .mv_integer(permutations,1,.Machine$integer.max,"permutations")
   .mv_seed(seed,t(replicate(B,sample.int(n))))
 }
+# Attach the supplied-matrix control expected by recent 'permute' releases.
+.mv_supplied_matrix <- function(pm) {
+  attr(pm, "control") <- structure(list(
+    within = structure(list(type = "supplied matrix"), class = "Within"),
+    nperm = nrow(pm)), class = "how")
+  pm
+}
 coda_permanova <- function(x,group,permutations=999L,basis=NULL,seed=NULL,block=NULL) {
   .mv_require("vegan"); m <- .mv_input(x,basis,min_n=4L); n <- nrow(m$z); g <- .mv_group(group,n,2L)
   if(!is.null(block)) {
@@ -68,13 +75,13 @@ coda_permanova <- function(x,group,permutations=999L,basis=NULL,seed=NULL,block=
       pm <- .mv_seed(seed,t(replicate(B,{v<-seq_len(n); for(ii in split(seq_len(n),b)) v[ii]<-sample(ii,length(ii)); v})))
     }
     dat <- data.frame(block=b,group=g); d <- stats::dist(m$z)
-    fit <- vegan::adonis2(d ~ block + group,data=dat,permutations=pm,by="margin")
+    fit <- vegan::adonis2(d ~ block + group,data=dat,permutations=.mv_supplied_matrix(pm),by="margin")
     # Block term is not tested meaningfully under within-block permutations; suppress it.
     result <- fit[rownames(fit) %in% c("group","Residual","Total"),,drop=FALSE]
     design <- "complete randomized blocks; marginal treatment test; within-block permutation"
   } else {
     pm <- .mv_permutations(permutations,n,seed); dat <- data.frame(group=g); d <- stats::dist(m$z)
-    fit <- vegan::adonis2(d ~ group,data=dat,permutations=pm,by=NULL)
+    fit <- vegan::adonis2(d ~ group,data=dat,permutations=.mv_supplied_matrix(pm),by=NULL)
     result <- fit; design <- if(is.matrix(permutations)) "user permutation matrix; verify exchangeability" else "independent exchangeable units"
   }
   list(table=result,design=design,permutations=pm,transform=m$tr,seed=seed,
@@ -84,7 +91,7 @@ coda_dispersion <- function(x,group,permutations=999L,basis=NULL,seed=NULL,type=
   .mv_require("vegan"); type <- match.arg(type); m <- .mv_input(x,basis,min_n=4L)
   g <- .mv_group(group,nrow(m$z),2L); pm <- .mv_permutations(permutations,nrow(m$z),seed)
   fit <- vegan::betadisper(stats::dist(m$z),g,type=type,bias.adjust=bias_adjust)
-  tst <- vegan::permutest(fit,permutations=pm)
+  tst <- vegan::permutest(fit,permutations=.mv_supplied_matrix(pm))
   list(table=tst$tab,distances=fit$distances,group=g,backend=fit,test=tst,permutations=pm,
     design="Independent units unless a scientifically valid residual-permutation matrix is supplied; no automatic block adjustment.")
 }

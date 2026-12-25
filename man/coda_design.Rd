@@ -3,7 +3,8 @@
 \title{Specify and validate an agricultural experimental design}
 \description{Specify and validate an agricultural experimental design.}
 \usage{
-coda_design(data, type = c("DIC", "DBC", "DQL", "factorial", "splitplot", "repeated"), treatment, unit, block = NULL, row = NULL, column = NULL, wholeplot = NULL, time = NULL)
+coda_design(data, type = c("DIC", "DBC", "DQL", "factorial", "splitplot", "repeated"),
+  treatment, unit, block = NULL, row = NULL, column = NULL, wholeplot = NULL, time = NULL)
 }
 \arguments{
   \item{data}{Complete ordinary metadata data frame aligned by row position. No implicit joins or deletion.}

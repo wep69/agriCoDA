@@ -15,21 +15,30 @@ coda_wavelet(x, levels = NULL)
 # coda_wavelet-01: Decompose all dyadic Haar scales
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  ts1 <- coda_ts(xt, 1:32); print(coda_wavelet(ts1)$energy)
+    package = "agriCoDA"
+  ), local = TRUE)
+  ts1 <- coda_ts(xt, 1:32)
+  print(coda_wavelet(ts1)$energy)
 })
 
 # coda_wavelet-02: Retain only two levels
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  ts1 <- coda_ts(xt, 1:32); print(coda_wavelet(ts1,levels=2)$energy)
+    package = "agriCoDA"
+  ), local = TRUE)
+  ts1 <- coda_ts(xt, 1:32)
+  print(coda_wavelet(ts1, levels = 2)$energy)
 })
 
 # coda_wavelet-03: Check energy conservation and rotation invariance
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  ts1 <- coda_ts(xt, 1:32); a<-coda_wavelet(ts1); b<-coda_wavelet(coda_ts(xt,1:32,basis=coda_sbp(sbp))); print(sum(a$energy)+a$approximation_energy-a$total_energy); print(max(abs(a$energy-b$energy)))
+    package = "agriCoDA"
+  ), local = TRUE)
+  ts1 <- coda_ts(xt, 1:32)
+  a <- coda_wavelet(ts1)
+  b <- coda_wavelet(coda_ts(xt, 1:32, basis = coda_sbp(sbp)))
+  print(sum(a$energy) + a$approximation_energy - a$total_energy)
+  print(max(abs(a$energy - b$energy)))
 })
 }

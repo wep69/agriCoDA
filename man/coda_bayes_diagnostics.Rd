@@ -15,26 +15,33 @@ coda_bayes_diagnostics(object)
 # coda_bayes_diagnostics-01: Recognize direct independent posterior draws
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_bayes_diagnostics(coda_bayes(x,draws=40,chains=2,seed=12)))
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_bayes_diagnostics(coda_bayes(x, draws = 40, chains = 2, seed = 12)))
 })
 }
-
 \donttest{
 # coda_bayes_diagnostics-02: Inspect a short hierarchical chain diagnostic demonstration
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("posterior",quietly=TRUE)) print(coda_bayes_diagnostics(coda_bayes_mixed(xb,d,"block",~trt,draws=100,chains=2,warmup=100,seed=12))) else message("Optional dependency unavailable: posterior")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("posterior",
+    quietly = TRUE)) print(coda_bayes_diagnostics(coda_bayes_mixed(xb, d, "block", ~trt,
+    draws = 100, chains = 2, warmup = 100,
+      seed = 12))) else message("Optional dependency unavailable: posterior")
 })
 }
-
 \donttest{
 # coda_bayes_diagnostics-03: Inspect diagnostics with four chains and a different model
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("posterior",quietly=TRUE)) print(coda_bayes_diagnostics(coda_bayes_mixed(xb,d,"block",~dose,draws=100,chains=4,warmup=100,seed=12))) else message("Optional dependency unavailable: posterior")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("posterior",
+    quietly = TRUE)) print(coda_bayes_diagnostics(coda_bayes_mixed(xb, d, "block", ~dose,
+    draws = 100, chains = 4, warmup = 100,
+      seed = 12))) else message("Optional dependency unavailable: posterior")
 })
 }
 }

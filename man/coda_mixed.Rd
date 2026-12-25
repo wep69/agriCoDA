@@ -4,7 +4,8 @@
 \title{Coordinate-wise Gaussian mixed models}
 \description{Coordinate-wise Gaussian mixed models.}
 \usage{
-coda_mixed(y, data, rhs, random, correlation = NULL, basis = NULL, total = 1, method = c("REML", "ML"))
+coda_mixed(y, data, rhs, random, correlation = NULL, basis = NULL, total = 1,
+  method = c("REML", "ML"))
 \method{predict}{agri_coda_mixed}(object, newdata, type = c("center", "ilr"), ...)
 }
 \arguments{
@@ -28,26 +29,30 @@ coda_mixed(y, data, rhs, random, correlation = NULL, basis = NULL, total = 1, me
 # coda_mixed-01: Fit block random intercepts by ILR coordinate
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("nlme",quietly=TRUE)) print(coda_mixed(xb,d,~trt,~1|block)) else message("Optional dependency unavailable: nlme")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("nlme", quietly = TRUE)) print(coda_mixed(xb, d, ~trt,
+    ~ 1 | block)) else message("Optional dependency unavailable: nlme")
 })
 }
-
 \donttest{
 # coda_mixed-02: Fit a dose response with random blocks using ML
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("nlme",quietly=TRUE)) print(coda_mixed(xb,d,~dose,~1|block,method="ML")) else message("Optional dependency unavailable: nlme")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("nlme", quietly = TRUE)) print(coda_mixed(xb, d, ~dose, ~ 1 | block,
+    method = "ML")) else message("Optional dependency unavailable: nlme")
 })
 }
-
 \donttest{
 # coda_mixed-03: Fit repeated observations with AR1 errors
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("nlme",quietly=TRUE)) print(coda_mixed(xr,dr,~trt*time,~1|unit,correlation=~time|unit)) else message("Optional dependency unavailable: nlme")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("nlme", quietly = TRUE)) print(coda_mixed(xr, dr, ~ trt * time, ~ 1 | unit,
+    correlation = ~ time | unit)) else message("Optional dependency unavailable: nlme")
 })
 }
 }

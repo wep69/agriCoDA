@@ -19,26 +19,42 @@ coda_random_forest(x,
 # coda_random_forest-01: Fit continuous forest with fixed training observations
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("ranger",quietly=TRUE)) {f<-coda_random_forest(x[1:40,],y[1:40],params=list(num.trees=100)); print(predict(f,x[41:60,]))} else message("Optional dependency unavailable: ranger")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("ranger", quietly = TRUE)) {
+    f <- coda_random_forest(x[1:40, ], y[1:40], params = list(num.trees = 100))
+    print(predict(f, x[41:60, ]))
+  } else {
+    message("Optional dependency unavailable: ranger")
+  }
 })
 }
-
 \donttest{
 # coda_random_forest-02: Fit binary probabilities
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("ranger",quietly=TRUE)) {f<-coda_random_forest(x,binary,family="binomial",params=list(num.trees=100)); print(head(predict(f,x)))} else message("Optional dependency unavailable: ranger")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("ranger", quietly = TRUE)) {
+    f <- coda_random_forest(x, binary, family = "binomial", params = list(num.trees = 100))
+    print(head(predict(f, x)))
+  } else {
+    message("Optional dependency unavailable: ranger")
+  }
 })
 }
-
 \donttest{
 # coda_random_forest-03: Use declared zero-compatible alpha geometry
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("ranger",quietly=TRUE)) {f<-coda_random_forest(xz,y,transform="alpha",params=list(num.trees=100)); print(head(predict(f,xz)))} else message("Optional dependency unavailable: ranger")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("ranger", quietly = TRUE)) {
+    f <- coda_random_forest(xz, y, transform = "alpha", params = list(num.trees = 100))
+    print(head(predict(f, xz)))
+  } else {
+    message("Optional dependency unavailable: ranger")
+  }
 })
 }
 }

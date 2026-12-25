@@ -5,7 +5,8 @@
 \description{Separable compositional ordinary kriging.}
 \usage{
 coda_kriging(x, coords, range, nugget = 0.05, shrinkage = 0, basis = NULL, total = 1)
-\method{predict}{agri_coda_spatial}(object, newdata, target = c("latent", "observation"), joint = FALSE, ...)
+\method{predict}{agri_coda_spatial}(object, newdata, target = c("latent", "observation"),
+  joint = FALSE, ...)
 }
 \arguments{
   \item{x}{Numeric matrix/data frame of named parts (rows are observations), or fitted series/block object where required. Positive parts for ILR; complete Hellinger and mixture methods admit zeros.}
@@ -27,21 +28,27 @@ coda_kriging(x, coords, range, nugget = 0.05, shrinkage = 0, basis = NULL, total
 # coda_kriging-01: Predict latent soil composition at new sites
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_kriging(xt,xy,range=5); print(predict(f,newxy)$center)
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_kriging(xt, xy, range = 5)
+  print(predict(f, newxy)$center)
 })
 
 # coda_kriging-02: Check exact interpolation without nugget
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_kriging(xt,xy,range=5,nugget=0); print(max(abs(predict(f,xy)$center-coda_close(xt))))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_kriging(xt, xy, range = 5, nugget = 0)
+  print(max(abs(predict(f, xy)$center - coda_close(xt))))
 })
 
 # coda_kriging-03: Predict new observations with nugget and joint covariance
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_kriging(xt,xy,range=5,nugget=.1); print(predict(f,newxy,target="observation",joint=TRUE)$variance_factor)
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_kriging(xt, xy, range = 5, nugget = .1)
+  print(predict(f, newxy, target = "observation", joint = TRUE)$variance_factor)
 })
 }

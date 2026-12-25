@@ -18,21 +18,28 @@ coda_emmeans(object, grid, group = NULL, weights = NULL, level = 0.95)
 # coda_emmeans-01: Estimate centers for each treatment
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_logistic_regression(x,d,~trt); print(coda_emmeans(f,d,d$trt)$centers)
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_logistic_regression(x, d, ~trt)
+  print(coda_emmeans(f, d, d$trt)$centers)
 })
 
 # coda_emmeans-02: Average over blocks explicitly
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_logistic_regression(x,d,~block+trt); print(coda_emmeans(f,d,d$trt)$centers)
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_logistic_regression(x, d, ~ block + trt)
+  print(coda_emmeans(f, d, d$trt)$centers)
 })
 
 # coda_emmeans-03: Weight a dose reference grid
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_logistic_regression(x,d,~dose); g<-data.frame(dose=c(.2,.8)); print(coda_emmeans(f,g,weights=c(3,1))$centers)
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_logistic_regression(x, d, ~dose)
+  g <- data.frame(dose = c(.2, .8))
+  print(coda_emmeans(f, g, weights = c(3, 1))$centers)
 })
 }

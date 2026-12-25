@@ -89,7 +89,7 @@ coda_dirichlet_regression <- function(y,data,rhs=~1,total=1) {
   .mv_require("DirichletReg"); .check_total(total); a<-coda_close(.check_parts(y,TRUE)); dat<-.reg_data(data,nrow(a)); rhs<-.reg_rhs(rhs,dat)
   if(".ac_y"%in%names(dat)||"|"%in%all.names(rhs)) stop("Reserved response name or unsupported precision formula.",call.=FALSE)
   dat$.ac_y<-DirichletReg::DR_data(a,trafo=FALSE)
-  fit<-DirichletReg::DirichReg(.reg_formula(rhs,".ac_y"),data=dat,model="alternative")
+  fit<-do.call(DirichletReg::DirichReg,list(formula=.reg_formula(rhs,".ac_y"),data=dat,model="alternative"))
   structure(list(backend=fit,parts=colnames(a),total=total,data=data,y=a,kind="dirichlet",assumptions="Independent positive proportions, Dirichlet likelihood; constant precision; inspect backend convergence."),class="agri_coda_response")
 }
 coda_multinomial <- function(y,data,rhs=~1,total=1,maxit=200L) {

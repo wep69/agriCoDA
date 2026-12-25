@@ -3,7 +3,8 @@
 \title{Aligned compositional multiblock preprocessing}
 \description{Aligned compositional multiblock preprocessing.}
 \usage{
-coda_multiblock(blocks, weighting = c("equal_inertia", "equal", "first_singular"), weights = NULL)
+coda_multiblock(blocks, weighting = c("equal_inertia", "equal", "first_singular"),
+  weights = NULL)
 }
 \arguments{
   \item{blocks}{Named list of at least two aligned positive compositional matrices.}

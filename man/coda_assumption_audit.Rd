@@ -18,26 +18,29 @@ coda_assumption_audit(x, data = NULL, design = NULL, sensitivity = NULL)
 # coda_assumption_audit-01: Identify zeros before transformation
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
+    package = "agriCoDA"
+  ), local = TRUE)
   print(coda_assumption_audit(xz))
 })
 }
-
 \donttest{
 # coda_assumption_audit-02: Record complete-block design
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_assumption_audit(x,design=coda_design(d,"DBC","trt","id",block="block")))
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_assumption_audit(x, design = coda_design(d, "DBC", "trt", "id", block = "block")))
 })
 }
-
 \donttest{
 # coda_assumption_audit-03: Attach a sensitivity analysis to the audit
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  s<-coda_sensitivity(xz,list(a=.001,b=.01),function(x,data,spec)c(v=coda_total_variation(coda_zero_replace(x,spec,"rounded")))); print(coda_assumption_audit(xz,sensitivity=s))
+    package = "agriCoDA"
+  ), local = TRUE)
+  s <- coda_sensitivity(xz, list(a = .001, b = .01), function(x, data,
+    spec) c(v = coda_total_variation(coda_zero_replace(x, spec, "rounded"))))
+  print(coda_assumption_audit(xz, sensitivity = s))
 })
 }
 }

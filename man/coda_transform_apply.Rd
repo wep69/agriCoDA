@@ -15,21 +15,27 @@ coda_transform_apply(object, newdata)
 # coda_transform_apply-01: Apply frozen ILR to held-out profiles
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  t <- coda_transform(x[1:40,]); print(head(coda_transform_apply(t,x[41:60,])))
+    package = "agriCoDA"
+  ), local = TRUE)
+  t <- coda_transform(x[1:40, ])
+  print(head(coda_transform_apply(t, x[41:60, ])))
 })
 
 # coda_transform_apply-02: Keep a training ALR reference fixed
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  t <- coda_transform(x[1:40,],"alr",denominator="B"); print(head(coda_transform_apply(t,x[41:60,])))
+    package = "agriCoDA"
+  ), local = TRUE)
+  t <- coda_transform(x[1:40, ], "alr", denominator = "B")
+  print(head(coda_transform_apply(t, x[41:60, ])))
 })
 
 # coda_transform_apply-03: Reuse training ChiPower masses on new observations
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  t <- coda_transform(x[1:40,],"chipower",power=.5); print(head(coda_transform_apply(t,x[41:60,])))
+    package = "agriCoDA"
+  ), local = TRUE)
+  t <- coda_transform(x[1:40, ], "chipower", power = .5)
+  print(head(coda_transform_apply(t, x[41:60, ])))
 })
 }

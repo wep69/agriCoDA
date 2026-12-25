@@ -25,26 +25,34 @@ coda_mixture(x, G = 1:3, basis = NULL,
 # coda_mixture-01: Compare one to three spherical Gaussian components in ILR
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("mclust",quietly=TRUE)) print(coda_mixture(x,G=1:3,seed=12)) else message("Optional dependency unavailable: mclust")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("mclust", quietly = TRUE)) print(coda_mixture(x, G = 1:3,
+    seed = 12)) else message("Optional dependency unavailable: mclust")
 })
 }
-
 \donttest{
 # coda_mixture-02: Fit a fixed two-component mixture
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("mclust",quietly=TRUE)) print(coda_mixture(x,G=2,modelNames="EII",seed=12)) else message("Optional dependency unavailable: mclust")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("mclust", quietly = TRUE)) print(coda_mixture(x, G = 2, modelNames = "EII",
+    seed = 12)) else message("Optional dependency unavailable: mclust")
 })
 }
-
 \donttest{
 # coda_mixture-03: Predict memberships for held-out profiles
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("mclust",quietly=TRUE)) {f<-coda_mixture(x4[1:40,],G=2,seed=12); print(predict(f,x4[41:60,]))} else message("Optional dependency unavailable: mclust")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("mclust", quietly = TRUE)) {
+    f <- coda_mixture(x4[1:40, ], G = 2, seed = 12)
+    print(predict(f, x4[41:60, ]))
+  } else {
+    message("Optional dependency unavailable: mclust")
+  }
 })
 }
 }

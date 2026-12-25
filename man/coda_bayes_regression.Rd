@@ -24,26 +24,30 @@ coda_bayes_regression(y, data = NULL, rhs = ~1, basis = NULL, total = 1,
 # coda_bayes_regression-01: Estimate group effects jointly
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_posterior(coda_bayes_regression(x,d,~trt,draws=40,chains=2,seed=12))$summary)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_posterior(coda_bayes_regression(x, d, ~trt, draws = 40, chains = 2,
+    seed = 12))$summary)
 })
 }
-
 \donttest{
 # coda_bayes_regression-02: Model a continuous dose
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_posterior(coda_bayes_regression(x,d,~dose,draws=40,chains=2,seed=12))$summary)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_posterior(coda_bayes_regression(x, d, ~dose, draws = 40, chains = 2,
+    seed = 12))$summary)
 })
 }
-
 \donttest{
 # coda_bayes_regression-03: Compare adjusted centers conditional on blocks
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_bayes_regression(x,d,~block+trt,draws=40,chains=2,seed=12); print(dim(coda_posterior_predict(f,d[1:3,])))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_bayes_regression(x, d, ~ block + trt, draws = 40, chains = 2, seed = 12)
+  print(dim(coda_posterior_predict(f, d[1:3, ])))
 })
 }
 }

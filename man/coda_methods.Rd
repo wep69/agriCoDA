@@ -4,7 +4,8 @@
 \description{Return the versioned inventory of exported functions and their structural audit status.}
 \usage{coda_methods(module = NULL)}
 \arguments{\item{module}{Character vector of source module names, or NULL for all.}}
-\value{A data frame of function names, source modules, documentation titles and audit information.}
+\value{A data frame of function names, source modules,
+  documentation titles and audit information.}
 \details{A static inventory is not certification of numerical or statistical correctness. Runtime validation is recorded separately.}
 \examples{
 # coda_methods-01: Inspect complete installed function registry

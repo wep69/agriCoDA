@@ -18,26 +18,30 @@ coda_sparse_pca(x, ncomp = 2L, nonzero = 2L, basis = NULL)
 # coda_sparse_pca-01: Fit a single sparse balance-space component
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("elasticnet",quietly=TRUE)) print(coda_sparse_pca(x4,ncomp=1,nonzero=1)) else message("Optional dependency unavailable: elasticnet")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("elasticnet", quietly = TRUE)) print(coda_sparse_pca(x4, ncomp = 1,
+    nonzero = 1)) else message("Optional dependency unavailable: elasticnet")
 })
 }
-
 \donttest{
 # coda_sparse_pca-02: Allow two active ILR coordinates
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("elasticnet",quietly=TRUE)) print(coda_sparse_pca(x4,ncomp=1,nonzero=2)) else message("Optional dependency unavailable: elasticnet")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("elasticnet", quietly = TRUE)) print(coda_sparse_pca(x4, ncomp = 1,
+    nonzero = 2)) else message("Optional dependency unavailable: elasticnet")
 })
 }
-
 \donttest{
 # coda_sparse_pca-03: Compare basis-dependent sparsity
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("elasticnet",quietly=TRUE)) print(coda_sparse_pca(x,ncomp=1,nonzero=1,basis=coda_sbp(sbp))) else message("Optional dependency unavailable: elasticnet")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("elasticnet", quietly = TRUE)) print(coda_sparse_pca(x, ncomp = 1,
+    nonzero = 1, basis = coda_sbp(sbp))) else message("Optional dependency unavailable: elasticnet")
 })
 }
 }

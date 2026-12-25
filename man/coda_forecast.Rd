@@ -19,26 +19,31 @@ coda_forecast(object, h = 1, B = 0, level = 0.95, seed = NULL)
 # coda_forecast-01: Generate one-step center forecasts
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  ts1 <- coda_ts(xt, 1:32); print(coda_forecast(coda_dynamic(ts1,lambda=1),h=1)$center)
+    package = "agriCoDA"
+  ), local = TRUE)
+  ts1 <- coda_ts(xt, 1:32)
+  print(coda_forecast(coda_dynamic(ts1, lambda = 1), h = 1)$center)
 })
 }
-
 \donttest{
 # coda_forecast-02: Simulate multi-step predictive uncertainty
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  ts1 <- coda_ts(xt, 1:32); print(coda_forecast(coda_dynamic(ts1,lambda=1),h=4,B=50,seed=12)$lower)
+    package = "agriCoDA"
+  ), local = TRUE)
+  ts1 <- coda_ts(xt, 1:32)
+  print(coda_forecast(coda_dynamic(ts1, lambda = 1), h = 4, B = 50, seed = 12)$lower)
 })
 }
-
 \donttest{
 # coda_forecast-03: Verify closure of simulated percentage paths
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_dynamic(coda_ts(xt,1:32,total=100),lambda=1); a<-coda_forecast(f,h=3,B=30,seed=12); print(range(apply(a$draws,c(1,2),sum)))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_dynamic(coda_ts(xt, 1:32, total = 100), lambda = 1)
+  a <- coda_forecast(f, h = 3, B = 30, seed = 12)
+  print(range(apply(a$draws, c(1, 2), sum)))
 })
 }
 }

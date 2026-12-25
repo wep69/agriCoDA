@@ -20,26 +20,32 @@ coda_sensitivity(x, scenarios, analysis, data = NULL, baseline = NULL, seed = NU
 # coda_sensitivity-01: Assess rounded-zero replacement effects on dispersion
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  s<-function(x,data,spec)c(total=coda_total_variation(coda_zero_replace(x,spec,"rounded"))); print(coda_sensitivity(xz,list(low=.001,high=.01),s)$change)
+    package = "agriCoDA"
+  ), local = TRUE)
+  s <- function(x, data, spec) c(total = coda_total_variation(coda_zero_replace(x, spec,
+    "rounded")))
+  print(coda_sensitivity(xz, list(low = .001, high = .01), s)$change)
 })
 }
-
 \donttest{
 # coda_sensitivity-02: Compare equivalent bases using a common estimand
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  s<-function(x,data,spec)c(total=sum(diag(cov(coda_ilr(x,spec))))); print(coda_sensitivity(x,list(default=coda_basis(colnames(x)),balance=coda_sbp(sbp)),s)$change)
+    package = "agriCoDA"
+  ), local = TRUE)
+  s <- function(x, data, spec) c(total = sum(diag(cov(coda_ilr(x, spec)))))
+  print(coda_sensitivity(x, list(default = coda_basis(colnames(x)), balance = coda_sbp(sbp)),
+    s)$change)
 })
 }
-
 \donttest{
 # coda_sensitivity-03: Evaluate reference-dependent ALR coordinate magnitude
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  s<-function(x,data,spec)c(stress=coda_isometry(coda_ilr(x),coda_alr(x,spec))$stress); print(coda_sensitivity(x,list(A="A",C="C"),s)$estimates)
+    package = "agriCoDA"
+  ), local = TRUE)
+  s <- function(x, data, spec) c(stress = coda_isometry(coda_ilr(x), coda_alr(x, spec))$stress)
+  print(coda_sensitivity(x, list(A = "A", C = "C"), s)$estimates)
 })
 }
 }

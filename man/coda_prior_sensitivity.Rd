@@ -28,26 +28,30 @@ coda_prior_sensitivity(y, data = NULL, rhs = ~1, priors, group = NULL, basis = N
 # coda_prior_sensitivity-01: Contrast two intercept prior scales
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_prior_sensitivity(x,priors=list(wide=list(),tight=list(V0=matrix(.5,1,1))),draws=40,chains=2,seed=12)$summaries)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_prior_sensitivity(x, priors = list(wide = list(), tight = list(V0 = matrix(.5, 1, 1))),
+    draws = 40, chains = 2, seed = 12)$summaries)
 })
 }
-
 \donttest{
 # coda_prior_sensitivity-02: Contrast prior scales for a slope model
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_prior_sensitivity(x,d,~dose,priors=list(wide=list(V0=diag(10,2)),tight=list(V0=diag(1,2))),draws=40,chains=2,seed=12)$summaries)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_prior_sensitivity(x, d, ~dose, priors = list(wide = list(V0 = diag(10, 2)),
+    tight = list(V0 = diag(1, 2))), draws = 40, chains = 2, seed = 12)$summaries)
 })
 }
-
 \donttest{
 # coda_prior_sensitivity-03: Compare intercept prior scales in hierarchical regression
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_prior_sensitivity(xb,d,~1,group="block",priors=list(wide=list(),tight=list(V0=matrix(.5,1,1))),draws=40,chains=2,warmup=50,seed=12)$summaries)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_prior_sensitivity(xb, d, ~1, group = "block", priors = list(wide = list(),
+    tight = list(V0 = matrix(.5, 1, 1))), draws = 40, chains = 2, warmup = 50, seed = 12)$summaries)
 })
 }
 }

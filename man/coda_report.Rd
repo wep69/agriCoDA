@@ -20,21 +20,33 @@ coda_report(sections, file, title = "agriCoDA analysis report",
 # coda_report-01: Write a self-contained HTML audit report
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-tempfile(fileext=".html"); coda_report(list(Audit=coda_audit(x)),f); print(file.exists(f)); unlink(f)
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- tempfile(fileext = ".html")
+  coda_report(list(Audit = coda_audit(x)), f)
+  print(file.exists(f))
+  unlink(f)
 })
 
 # coda_report-02: Write a portable Markdown report
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-tempfile(fileext=".md"); coda_report(list(Center=coda_center(x)),f,format="md"); print(head(readLines(f))); unlink(f)
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- tempfile(fileext = ".md")
+  coda_report(list(Center = coda_center(x)), f, format = "md")
+  print(head(readLines(f)))
+  unlink(f)
 })
 
 # coda_report-03: Record diagnostics and session provenance
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-tempfile(fileext=".html"); coda_report(list(Diagnostics=coda_model_diagnostics(coda_lm(x,y))),f,include_session=TRUE); print(file.info(f)$size); unlink(f)
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- tempfile(fileext = ".html")
+  coda_report(list(Diagnostics = coda_model_diagnostics(coda_lm(x, y))), f, include_session = TRUE)
+  print(file.info(f)$size)
+  unlink(f)
 })
 }

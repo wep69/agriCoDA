@@ -20,26 +20,34 @@ coda_multiverse(x, scenarios, analysis, data = NULL, baseline = NULL, seed = NUL
 # coda_multiverse-01: Compare replacement assumptions without choosing by p value
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  s<-function(x,data,spec)c(total=coda_total_variation(coda_zero_replace(x,spec,"rounded"))); print(coda_multiverse(xz,list(a=.001,b=.005,c=.01),s)$estimates)
+    package = "agriCoDA"
+  ), local = TRUE)
+  s <- function(x, data, spec) c(total = coda_total_variation(coda_zero_replace(x, spec,
+    "rounded")))
+  print(coda_multiverse(xz, list(a = .001, b = .005, c = .01), s)$estimates)
 })
 }
-
 \donttest{
 # coda_multiverse-02: Compare alternative power geometries using the same distortion metric
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  s<-function(x,data,spec)c(stress=coda_isometry(coda_ilr(x),coda_alpha(x,spec))$stress); print(coda_multiverse(x,list(a=.25,b=.5,c=1),s)$estimates)
+    package = "agriCoDA"
+  ), local = TRUE)
+  s <- function(x, data, spec) c(stress = coda_isometry(coda_ilr(x), coda_alpha(x, spec))$stress)
+  print(coda_multiverse(x, list(a = .25, b = .5, c = 1), s)$estimates)
 })
 }
-
 \donttest{
 # coda_multiverse-03: Compare candidate models on a fixed held-out set
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  s<-function(x,data,spec){f<-coda_lasso(x[1:40,],data$y[1:40],lambda=spec); c(mse=mean((predict(f,x[41:60,])-data$y[41:60])^2))}; print(coda_multiverse(x,list(a=.05,b=.1,c=.2),s,data=data.frame(y=y))$estimates)
+    package = "agriCoDA"
+  ), local = TRUE)
+  s <- function(x, data, spec) {
+    f <- coda_lasso(x[1:40, ], data$y[1:40], lambda = spec)
+    c(mse = mean((predict(f, x[41:60, ]) - data$y[41:60])^2))
+  }
+  print(coda_multiverse(x, list(a = .05, b = .1, c = .2), s, data = data.frame(y = y))$estimates)
 })
 }
 }

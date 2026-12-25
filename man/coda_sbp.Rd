@@ -14,21 +14,28 @@ coda_sbp(partition)
 # coda_sbp-01: Build a balance contrasting A and B against C
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
+    package = "agriCoDA"
+  ), local = TRUE)
   print(coda_sbp(sbp))
 })
 
 # coda_sbp-02: Build an alternative first partition
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  p <- cbind(first=c(1,-1,-1),second=c(0,1,-1)); rownames(p)<-colnames(x); print(coda_sbp(p))
+    package = "agriCoDA"
+  ), local = TRUE)
+  p <- cbind(first = c(1, -1, -1), second = c(0, 1, -1))
+  rownames(p) <- colnames(x)
+  print(coda_sbp(p))
 })
 
 # coda_sbp-03: Verify a balanced four-part partition
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  p <- cbind(first=c(1,1,-1,-1),second=c(1,-1,0,0),third=c(0,0,1,-1)); rownames(p)<-colnames(x4); print(crossprod(coda_sbp(p)))
+    package = "agriCoDA"
+  ), local = TRUE)
+  p <- cbind(first = c(1, 1, -1, -1), second = c(1, -1, 0, 0), third = c(0, 0, 1, -1))
+  rownames(p) <- colnames(x4)
+  print(crossprod(coda_sbp(p)))
 })
 }

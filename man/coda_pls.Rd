@@ -23,26 +23,34 @@ coda_pls(x, y, ncomp = 2L, basis = NULL)
 # coda_pls-01: Fit one supervised latent component
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("pls",quietly=TRUE)) print(coda_pls(x,y,ncomp=1)) else message("Optional dependency unavailable: pls")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("pls", quietly = TRUE)) print(coda_pls(x, y,
+    ncomp = 1)) else message("Optional dependency unavailable: pls")
 })
 }
-
 \donttest{
 # coda_pls-02: Fit two components in four-part data
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("pls",quietly=TRUE)) print(coda_pls(x4,y,ncomp=2)) else message("Optional dependency unavailable: pls")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("pls", quietly = TRUE)) print(coda_pls(x4, y,
+    ncomp = 2)) else message("Optional dependency unavailable: pls")
 })
 }
-
 \donttest{
 # coda_pls-03: Predict held-out continuous responses
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("pls",quietly=TRUE)) {f<-coda_pls(x[1:40,],y[1:40],ncomp=1); print(predict(f,x[41:60,]))} else message("Optional dependency unavailable: pls")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("pls", quietly = TRUE)) {
+    f <- coda_pls(x[1:40, ], y[1:40], ncomp = 1)
+    print(predict(f, x[41:60, ]))
+  } else {
+    message("Optional dependency unavailable: pls")
+  }
 })
 }
 }

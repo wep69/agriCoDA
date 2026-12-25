@@ -22,26 +22,31 @@ coda_dispersion(x, group, permutations = 999L, basis = NULL,
 # coda_dispersion-01: Compare distances to group medians
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("vegan",quietly=TRUE)) print(coda_dispersion(x,d$trt,permutations=49,seed=12)) else message("Optional dependency unavailable: vegan")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("vegan", quietly = TRUE)) print(coda_dispersion(x, d$trt, permutations = 49,
+    seed = 12)) else message("Optional dependency unavailable: vegan")
 })
 }
-
 \donttest{
 # coda_dispersion-02: Use group centroids instead
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("vegan",quietly=TRUE)) print(coda_dispersion(x,d$trt,type="centroid",permutations=49,seed=12)) else message("Optional dependency unavailable: vegan")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("vegan", quietly = TRUE)) print(coda_dispersion(x, d$trt, type = "centroid",
+    permutations = 49, seed = 12)) else message("Optional dependency unavailable: vegan")
 })
 }
-
 \donttest{
 # coda_dispersion-03: Examine four-part profiles with unequal sample sizes
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("vegan",quietly=TRUE)) print(coda_dispersion(x4,rep(c("a","b"),c(20,40)),permutations=49,seed=12,bias_adjust=TRUE)) else message("Optional dependency unavailable: vegan")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("vegan", quietly = TRUE)) print(coda_dispersion(x4, rep(c("a", "b"), c(20,
+    40)), permutations = 49, seed = 12,
+      bias_adjust = TRUE)) else message("Optional dependency unavailable: vegan")
 })
 }
 }

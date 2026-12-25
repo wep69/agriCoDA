@@ -3,7 +3,8 @@
 \title{Joint posterior predictions}
 \description{Joint posterior predictions with explicit assumptions and reproducibility metadata.}
 \usage{
-coda_posterior_predict(object, newdata = NULL, type = c("center", "predictive", "ilr_center"),
+coda_posterior_predict(object, newdata = NULL, type = c("center", "predictive",
+  "ilr_center"),
   new_group = NULL, seed = NULL)
 }
 \arguments{
@@ -20,26 +21,30 @@ coda_posterior_predict(object, newdata = NULL, type = c("center", "predictive", 
 # coda_posterior_predict-01: Return conditional centers on the simplex
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_bayes_regression(x,d,~trt,draws=40,chains=2,seed=12); print(dim(coda_posterior_predict(f,d[1:3,],type="center")))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_bayes_regression(x, d, ~trt, draws = 40, chains = 2, seed = 12)
+  print(dim(coda_posterior_predict(f, d[1:3, ], type = "center")))
 })
 }
-
 \donttest{
 # coda_posterior_predict-02: Include future residual variability
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_bayes(x,draws=40,chains=2,seed=12); print(coda_uncertainty(coda_posterior_predict(f,type="predictive",seed=12)))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_bayes(x, draws = 40, chains = 2, seed = 12)
+  print(coda_uncertainty(coda_posterior_predict(f, type = "predictive", seed = 12)))
 })
 }
-
 \donttest{
 # coda_posterior_predict-03: Keep ILR centers for a linear contrast
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_bayes_regression(x,d,~dose,draws=40,chains=2,seed=12); print(dim(coda_posterior_predict(f,data.frame(dose=c(.2,.8)),type="ilr_center")))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_bayes_regression(x, d, ~dose, draws = 40, chains = 2, seed = 12)
+  print(dim(coda_posterior_predict(f, data.frame(dose = c(.2, .8)), type = "ilr_center")))
 })
 }
 }

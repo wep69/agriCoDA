@@ -36,6 +36,7 @@ local({
 local({
   source(system.file("examples", "contrastive", "fixture.R",
                      package = "agriCoDA"), local = TRUE)
-  f<-coda_mixture_regression(mix,mix_y,degree=2); print(head(predict(f,coda_mixture_design(colnames(mix),degree=10))))
+  f<-coda_mixture_regression(mix,mix_y,degree=2);
+    print(head(predict(f,coda_mixture_design(colnames(mix),degree=10))))
 })
 }

@@ -20,26 +20,30 @@ coda_robust_pca(x, ncomp = 2L, basis = NULL, alpha = 0.75,
 # coda_robust_pca-01: Use MCD scatter for positive profiles
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("MASS",quietly=TRUE)) print(coda_robust_pca(x,seed=12)$variance_fraction) else message("Optional dependency unavailable: MASS")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("MASS", quietly = TRUE)) print(coda_robust_pca(x,
+    seed = 12)$variance_fraction) else message("Optional dependency unavailable: MASS")
 })
 }
-
 \donttest{
 # coda_robust_pca-02: Assess a synthetic outlying observation
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("MASS",quietly=TRUE)) print(coda_robust_pca(rbind(x,c(A=1000,B=1,C=1)),seed=12)$variance_fraction) else message("Optional dependency unavailable: MASS")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("MASS", quietly = TRUE)) print(coda_robust_pca(rbind(x, c(A = 1000, B = 1,
+    C = 1)), seed = 12)$variance_fraction) else message("Optional dependency unavailable: MASS")
 })
 }
-
 \donttest{
 # coda_robust_pca-03: Retain one axis and increase MCD subset fraction
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("MASS",quietly=TRUE)) print(coda_robust_pca(x4,ncomp=1,alpha=.85,seed=12)$scores[1:4,]) else message("Optional dependency unavailable: MASS")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("MASS", quietly = TRUE)) print(coda_robust_pca(x4, ncomp = 1, alpha = .85,
+    seed = 12)$scores[1:4, ]) else message("Optional dependency unavailable: MASS")
 })
 }
 }

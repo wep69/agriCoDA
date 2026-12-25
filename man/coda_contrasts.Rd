@@ -17,21 +17,28 @@ coda_contrasts(object, contrasts = NULL, adjust = "holm", level = 0.95)
 # coda_contrasts-01: Compare all treatment pairs with Holm adjustment
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  m<-coda_emmeans(coda_logistic_regression(x,d,~trt),d,d$trt); print(coda_contrasts(m)$table)
+    package = "agriCoDA"
+  ), local = TRUE)
+  m <- coda_emmeans(coda_logistic_regression(x, d, ~trt), d, d$trt)
+  print(coda_contrasts(m)$table)
 })
 
 # coda_contrasts-02: Test a planned treatment versus average of others
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  m<-coda_emmeans(coda_logistic_regression(x,d,~block+trt),d,d$trt); L<-matrix(c(1,-.5,-.5),1,dimnames=list("planned",rownames(m$L))); print(coda_contrasts(m,L)$table)
+    package = "agriCoDA"
+  ), local = TRUE)
+  m <- coda_emmeans(coda_logistic_regression(x, d, ~ block + trt), d, d$trt)
+  L <- matrix(c(1, -.5, -.5), 1, dimnames = list("planned", rownames(m$L)))
+  print(coda_contrasts(m, L)$table)
 })
 
 # coda_contrasts-03: Compare raw and multiplicity-adjusted contrasts
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  m<-coda_emmeans(coda_logistic_regression(x,d,~trt),d,d$trt); print(coda_contrasts(m,adjust="BH")$table)
+    package = "agriCoDA"
+  ), local = TRUE)
+  m <- coda_emmeans(coda_logistic_regression(x, d, ~trt), d, d$trt)
+  print(coda_contrasts(m, adjust = "BH")$table)
 })
 }

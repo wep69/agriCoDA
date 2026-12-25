@@ -33,26 +33,29 @@ coda_nested_cv(x,
 # coda_nested_cv-01: Compare continuous ridge and logcontrast
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_nested_cv(x,y,candidates,outer_k=3,inner_k=3,refit=FALSE)$metrics)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_nested_cv(x, y, candidates, outer_k = 3, inner_k = 3, refit = FALSE)$metrics)
 })
 }
-
 \donttest{
 # coda_nested_cv-02: Estimate generalization to new groups
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_nested_cv(x,y,candidates,group=d$block,outer_k=3,inner_k=3,refit=FALSE)$metrics)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_nested_cv(x, y, candidates, group = d$block, outer_k = 3, inner_k = 3,
+    refit = FALSE)$metrics)
 })
 }
-
 \donttest{
 # coda_nested_cv-03: Tune binary ridge with nested folds
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_nested_cv(x,binary,bincandidates,family="binomial",outer_k=3,inner_k=3,refit=FALSE)$metrics)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_nested_cv(x, binary, bincandidates, family = "binomial", outer_k = 3, inner_k = 3,
+    refit = FALSE)$metrics)
 })
 }
 }

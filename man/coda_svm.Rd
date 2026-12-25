@@ -19,26 +19,42 @@ coda_svm(x,
 # coda_svm-01: Fit continuous nonlinear prediction
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("e1071",quietly=TRUE)) {f<-coda_svm(x,y); print(head(predict(f,x)))} else message("Optional dependency unavailable: e1071")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("e1071", quietly = TRUE)) {
+    f <- coda_svm(x, y)
+    print(head(predict(f, x)))
+  } else {
+    message("Optional dependency unavailable: e1071")
+  }
 })
 }
-
 \donttest{
 # coda_svm-02: Fit binary probability prediction
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("e1071",quietly=TRUE)) {f<-coda_svm(x,binary,family="binomial"); print(head(predict(f,x)))} else message("Optional dependency unavailable: e1071")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("e1071", quietly = TRUE)) {
+    f <- coda_svm(x, binary, family = "binomial")
+    print(head(predict(f, x)))
+  } else {
+    message("Optional dependency unavailable: e1071")
+  }
 })
 }
-
 \donttest{
 # coda_svm-03: Compare a linear kernel in CLR coordinates
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("e1071",quietly=TRUE)) {f<-coda_svm(x4,y,transform="clr",params=list(kernel="linear")); print(head(predict(f,x4)))} else message("Optional dependency unavailable: e1071")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("e1071", quietly = TRUE)) {
+    f <- coda_svm(x4, y, transform = "clr", params = list(kernel = "linear"))
+    print(head(predict(f, x4)))
+  } else {
+    message("Optional dependency unavailable: e1071")
+  }
 })
 }
 }

@@ -24,26 +24,29 @@ coda_clustered_bootstrap(x, cluster, statistic = .unc_default, data = NULL, B = 
 # coda_clustered_bootstrap-01: Resample complete experimental blocks
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_clustered_bootstrap(x,d$block,B=30,seed=12)$estimate)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_clustered_bootstrap(x, d$block, B = 30, seed = 12)$estimate)
 })
 }
-
 \donttest{
 # coda_clustered_bootstrap-02: Retain copies of sampled cluster IDs
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  b<-coda_clustered_bootstrap(x,d$block,B=10,seed=12,keep_indices=TRUE); print(b$indices[[1]])
+    package = "agriCoDA"
+  ), local = TRUE)
+  b <- coda_clustered_bootstrap(x, d$block, B = 10, seed = 12, keep_indices = TRUE)
+  print(b$indices[[1]])
 })
 }
-
 \donttest{
 # coda_clustered_bootstrap-03: Resample independent clusters within site strata
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  s<-ifelse(as.integer(d$block)<=10,"north","south"); print(coda_clustered_bootstrap(x,d$block,strata=s,B=30,seed=12)$estimate)
+    package = "agriCoDA"
+  ), local = TRUE)
+  s <- ifelse(as.integer(d$block) <= 10, "north", "south")
+  print(coda_clustered_bootstrap(x, d$block, strata = s, B = 30, seed = 12)$estimate)
 })
 }
 }

@@ -21,26 +21,29 @@ coda_grouped_cv(n,
 # coda_grouped_cv-01: Split independent rows into folds
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(lapply(coda_grouped_cv(nrow(x),k=3),function(f)length(f$test)))
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(lapply(coda_grouped_cv(nrow(x), k = 3), function(f) length(f$test)))
 })
 }
-
 \donttest{
 # coda_grouped_cv-02: Check that no block crosses training and test
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_grouped_cv(nrow(x),d$block,k=4); print(sapply(f,function(i)length(intersect(d$block[i$train],d$block[i$test]))))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_grouped_cv(nrow(x), d$block, k = 4)
+  print(sapply(f, function(i) length(intersect(d$block[i$train], d$block[i$test]))))
 })
 }
-
 \donttest{
 # coda_grouped_cv-03: Balance unequal group sizes
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  g<-rep(1:6,c(2,3,4,5,6,7)); print(lapply(coda_grouped_cv(length(g),g,k=3),function(f)length(f$test)))
+    package = "agriCoDA"
+  ), local = TRUE)
+  g <- rep(1:6, c(2, 3, 4, 5, 6, 7))
+  print(lapply(coda_grouped_cv(length(g), g, k = 3), function(f) length(f$test)))
 })
 }
 }

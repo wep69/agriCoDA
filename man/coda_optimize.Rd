@@ -16,21 +16,28 @@ coda_optimize(object, candidates, direction = c("max", "min"))
 # coda_optimize-01: Maximize predicted response on a finite lattice
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_mixture_regression(mix,mix_y); print(coda_optimize(f,mix,"max"))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_mixture_regression(mix, mix_y)
+  print(coda_optimize(f, mix, "max"))
 })
 
 # coda_optimize-02: Minimize predicted response
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_mixture_regression(mix,mix_y); print(coda_optimize(f,mix,"min"))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_mixture_regression(mix, mix_y)
+  print(coda_optimize(f, mix, "min"))
 })
 
 # coda_optimize-03: Maximize under a compositional bound
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_mixture_regression(mix,mix_y); a<-coda_mixture_design(colnames(mix),degree=10,upper=c(.5,1,1)); print(coda_optimize(f,a,"max"))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_mixture_regression(mix, mix_y)
+  a <- coda_mixture_design(colnames(mix), degree = 10, upper = c(.5, 1, 1))
+  print(coda_optimize(f, a, "max"))
 })
 }

@@ -22,26 +22,28 @@ coda_bayes(y, basis = NULL, total = 1, prior = list(), draws = 1000L,
 # coda_bayes-01: Estimate a population center with conjugate draws
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_posterior(coda_bayes(x,draws=40,chains=2,seed=12))$summary)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_posterior(coda_bayes(x, draws = 40, chains = 2, seed = 12))$summary)
 })
 }
-
 \donttest{
 # coda_bayes-02: Use an explicitly tighter prior on intercept
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_posterior(coda_bayes(x,prior=list(V0=matrix(.5,1,1)),draws=40,chains=2,seed=12))$summary)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_posterior(coda_bayes(x, prior = list(V0 = matrix(.5, 1, 1)), draws = 40, chains = 2,
+    seed = 12))$summary)
 })
 }
-
 \donttest{
 # coda_bayes-03: Fit a two-part population model
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_posterior(coda_bayes(two,draws=40,chains=2,seed=12))$summary)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_posterior(coda_bayes(two, draws = 40, chains = 2, seed = 12))$summary)
 })
 }
 }

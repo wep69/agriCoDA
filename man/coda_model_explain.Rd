@@ -21,26 +21,30 @@ coda_model_explain(object,
 # coda_model_explain-01: Perturb a predictor relative to remaining parts
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_ml(x,y); print(coda_model_explain(f,x[1:3,],"A"))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_ml(x, y)
+  print(coda_model_explain(f, x[1:3, ], "A"))
 })
 }
-
 \donttest{
 # coda_model_explain-02: Inspect changes in binary probabilities
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_ml(x,binary,family="binomial"); print(coda_model_explain(f,x[1:3,],"B",factors=c(.5,1,1.5)))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_ml(x, binary, family = "binomial")
+  print(coda_model_explain(f, x[1:3, ], "B", factors = c(.5, 1, 1.5)))
 })
 }
-
 \donttest{
 # coda_model_explain-03: Explain sparse-model changes in a four-part profile
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_ml(x4,y,method="logcontrast"); print(coda_model_explain(f,x4[1:3,],"D"))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_ml(x4, y, method = "logcontrast")
+  print(coda_model_explain(f, x4[1:3, ], "D"))
 })
 }
 }

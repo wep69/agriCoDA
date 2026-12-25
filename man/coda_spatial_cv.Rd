@@ -3,7 +3,8 @@
 \title{Spatial hold-group-out validation}
 \description{Spatial hold-group-out validation.}
 \usage{
-coda_spatial_cv(x, coords, group, range, nugget = 0.05, shrinkage = 0, basis = NULL, total = 1)
+coda_spatial_cv(x, coords, group, range, nugget = 0.05, shrinkage = 0, basis = NULL,
+  total = 1)
 }
 \arguments{
   \item{x}{Numeric matrix/data frame of named parts (rows are observations), or fitted series/block object where required. Positive parts for ILR; complete Hellinger and mixture methods admit zeros.}

@@ -18,26 +18,42 @@ coda_dirichlet_regression(y, data, rhs = ~1, total = 1)
 # coda_dirichlet_regression-01: Estimate a treatment-specific mean composition
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("DirichletReg",quietly=TRUE)) {f<-coda_dirichlet_regression(x,d,~trt); print(head(predict(f,d)))} else message("Optional dependency unavailable: DirichletReg")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("DirichletReg", quietly = TRUE)) {
+    f <- coda_dirichlet_regression(x, d, ~trt)
+    print(head(predict(f, d)))
+  } else {
+    message("Optional dependency unavailable: DirichletReg")
+  }
 })
 }
-
 \donttest{
 # coda_dirichlet_regression-02: Fit a continuous dose effect
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("DirichletReg",quietly=TRUE)) {f<-coda_dirichlet_regression(x,d,~dose,total=100); print(head(predict(f,d)))} else message("Optional dependency unavailable: DirichletReg")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("DirichletReg", quietly = TRUE)) {
+    f <- coda_dirichlet_regression(x, d, ~dose, total = 100)
+    print(head(predict(f, d)))
+  } else {
+    message("Optional dependency unavailable: DirichletReg")
+  }
 })
 }
-
 \donttest{
 # coda_dirichlet_regression-03: Fit an intercept-only reference distribution
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  if(requireNamespace("DirichletReg",quietly=TRUE)) {f<-coda_dirichlet_regression(x,d,~1); print(head(predict(f,d)))} else message("Optional dependency unavailable: DirichletReg")
+    package = "agriCoDA"
+  ), local = TRUE)
+  if (requireNamespace("DirichletReg", quietly = TRUE)) {
+    f <- coda_dirichlet_regression(x, d, ~1)
+    print(head(predict(f, d)))
+  } else {
+    message("Optional dependency unavailable: DirichletReg")
+  }
 })
 }
 }

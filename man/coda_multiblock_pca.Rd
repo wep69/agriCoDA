@@ -20,21 +20,27 @@ coda_multiblock_pca(x, ncomp = 2)
 # coda_multiblock_pca-01: Ordinate equal-inertia blocks
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_multiblock_pca(coda_multiblock(blocks),ncomp=2)$block_contribution)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_multiblock_pca(coda_multiblock(blocks), ncomp = 2)$block_contribution)
 })
 
 # coda_multiblock_pca-02: Retain one component after first-singular weighting
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  print(coda_multiblock_pca(coda_multiblock(blocks,weighting="first_singular"),ncomp=1)$variance_fraction)
+    package = "agriCoDA"
+  ), local = TRUE)
+  print(coda_multiblock_pca(coda_multiblock(blocks, weighting = "first_singular"),
+    ncomp = 1)$variance_fraction)
 })
 
 # coda_multiblock_pca-03: Project held-out aligned blocks
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  b<-lapply(blocks,function(a)a[1:40,]); f<-coda_multiblock_pca(coda_multiblock(b),ncomp=2); print(head(predict(f,lapply(blocks,function(a)a[41:60,]))))
+    package = "agriCoDA"
+  ), local = TRUE)
+  b <- lapply(blocks, function(a) a[1:40, ])
+  f <- coda_multiblock_pca(coda_multiblock(b), ncomp = 2)
+  print(head(predict(f, lapply(blocks, function(a) a[41:60, ]))))
 })
 }

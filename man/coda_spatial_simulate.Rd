@@ -3,7 +3,8 @@
 \title{Joint conditional spatial simulation}
 \description{Joint conditional spatial simulation.}
 \usage{
-coda_spatial_simulate(object, newdata, B = 100, target = c("latent", "observation"), seed = NULL)
+coda_spatial_simulate(object, newdata, B = 100, target = c("latent", "observation"),
+  seed = NULL)
 }
 \arguments{
   \item{object}{Fitted object of the corresponding class.}
@@ -19,26 +20,32 @@ coda_spatial_simulate(object, newdata, B = 100, target = c("latent", "observatio
 # coda_spatial_simulate-01: Simulate latent profiles jointly at new sites
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_kriging(xt,xy,range=5); print(dim(coda_spatial_simulate(f,newxy,B=30,seed=12)))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_kriging(xt, xy, range = 5)
+  print(dim(coda_spatial_simulate(f, newxy, B = 30, seed = 12)))
 })
 }
-
 \donttest{
 # coda_spatial_simulate-02: Simulate new observations including nugget
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_kriging(xt,xy,range=5,nugget=.2); a<-coda_spatial_simulate(f,newxy,B=30,target="observation",seed=12); print(apply(a,c(2,3),sd))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_kriging(xt, xy, range = 5, nugget = .2)
+  a <- coda_spatial_simulate(f, newxy, B = 30, target = "observation", seed = 12)
+  print(apply(a, c(2, 3), sd))
 })
 }
-
 \donttest{
 # coda_spatial_simulate-03: Check closure for percent-scale spatial draws
 local({
   source(system.file("examples", "contrastive", "fixture.R",
-                     package = "agriCoDA"), local = TRUE)
-  f<-coda_kriging(xt,xy,range=5,total=100); a<-coda_spatial_simulate(f,newxy,B=20,seed=12); print(range(apply(a,c(1,2),sum)))
+    package = "agriCoDA"
+  ), local = TRUE)
+  f <- coda_kriging(xt, xy, range = 5, total = 100)
+  a <- coda_spatial_simulate(f, newxy, B = 20, seed = 12)
+  print(range(apply(a, c(1, 2), sum)))
 })
 }
 }
