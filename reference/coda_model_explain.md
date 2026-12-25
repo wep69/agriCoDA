@@ -54,16 +54,16 @@ local({
   print(coda_model_explain(f, x[1:3, ], "A"))
 })
 #> $table
-#>   row part factor prediction        change
-#> 1   1    A    0.5   4.673478 -6.110778e-01
-#> 2   2    A    0.5   4.789261 -6.110778e-01
-#> 3   3    A    0.5   4.827725 -6.110778e-01
-#> 4   1    A    1.0   5.284556  0.000000e+00
-#> 5   2    A    1.0   5.400339  0.000000e+00
-#> 6   3    A    1.0   5.438803 -8.881784e-16
-#> 7   1    A    2.0   5.895634  6.110778e-01
-#> 8   2    A    2.0   6.011417  6.110778e-01
-#> 9   3    A    2.0   6.049881  6.110778e-01
+#>   row part factor prediction     change
+#> 1   1    A    0.5   4.673478 -0.6110778
+#> 2   2    A    0.5   4.789261 -0.6110778
+#> 3   3    A    0.5   4.827725 -0.6110778
+#> 4   1    A    1.0   5.284556  0.0000000
+#> 5   2    A    1.0   5.400339  0.0000000
+#> 6   3    A    1.0   5.438803  0.0000000
+#> 7   1    A    2.0   5.895634  0.6110778
+#> 8   2    A    2.0   6.011417  0.6110778
+#> 9   3    A    2.0   6.049881  0.6110778
 #> 
 #> $interpretation
 #> [1] "Relative perturbation with closure; observational model scenario, not causal or feasible intervention claim."
@@ -104,16 +104,16 @@ local({
   print(coda_model_explain(f, x4[1:3, ], "D"))
 })
 #> $table
-#>   row part factor prediction change
-#> 1   1    D    0.5   5.308402      0
-#> 2   2    D    0.5   5.388258      0
-#> 3   3    D    0.5   5.453042      0
-#> 4   1    D    1.0   5.308402      0
-#> 5   2    D    1.0   5.388258      0
-#> 6   3    D    1.0   5.453042      0
-#> 7   1    D    2.0   5.308402      0
-#> 8   2    D    2.0   5.388258      0
-#> 9   3    D    2.0   5.453042      0
+#>   row part factor prediction       change
+#> 1   1    D    0.5   5.308402 0.000000e+00
+#> 2   2    D    0.5   5.388258 0.000000e+00
+#> 3   3    D    0.5   5.453042 0.000000e+00
+#> 4   1    D    1.0   5.308402 0.000000e+00
+#> 5   2    D    1.0   5.388258 0.000000e+00
+#> 6   3    D    1.0   5.453042 0.000000e+00
+#> 7   1    D    2.0   5.308402 0.000000e+00
+#> 8   2    D    2.0   5.388258 0.000000e+00
+#> 9   3    D    2.0   5.453042 8.881784e-16
 #> 
 #> $interpretation
 #> [1] "Relative perturbation with closure; observational model scenario, not causal or feasible intervention claim."

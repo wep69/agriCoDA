@@ -41,13 +41,15 @@ four-part composition so that three independent ILR coordinates exist.
 The source fixture was generated for numerical checks, not biological
 evidence.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-`f`` ``<-`` `[`read.csv`](https://rdrr.io/r/utils/read.table.html)`(`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``,``"reference_030.csv"``,package``=``"agriCoDA"``)``)`\
-`x`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``f``[`[`c`](https://rdrr.io/r/base/c.html)`(``"A"``,``"B"``,``"C"``,``"D"``)``]``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_audit`](https://wep69.github.io/agriCoDA/reference/coda_audit.md)`(``x``)``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_variation`](https://wep69.github.io/agriCoDA/reference/coda_variation.md)`(``x``)``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_total_variation`](https://wep69.github.io/agriCoDA/reference/coda_total_variation.md)`(``x``)``)`
+``` r
+
+library(agriCoDA)
+f <- read.csv(system.file("extdata","reference_030.csv",package="agriCoDA"))
+x <- as.matrix(f[c("A","B","C","D")])
+print(coda_audit(x))
+print(coda_variation(x))
+print(coda_total_variation(x))
+```
 
 ## 2. Two distribution families with different implications
 
@@ -82,16 +84,18 @@ with a Dirichlet density on proportions is invalid because the measures
 differ. The native density interface uses a common proportion measure
 for these families.
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``260818``)`\
-`df`` ``<-`` `[`coda_dirichlet`](https://wep69.github.io/agriCoDA/reference/coda_dirichlet.md)`(``x``)`\
-`ln`` ``<-`` `[`coda_logistic_normal`](https://wep69.github.io/agriCoDA/reference/coda_logistic_normal.md)`(``x``, shrinkage``=``.05``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(``df``$``alpha``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(``ln``$``mean``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`head`](https://rdrr.io/r/utils/head.html)`(`[`coda_density`](https://wep69.github.io/agriCoDA/reference/coda_density.md)`(``df``,``x``,log``=``TRUE``)``)``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`head`](https://rdrr.io/r/utils/head.html)`(`[`coda_density`](https://wep69.github.io/agriCoDA/reference/coda_density.md)`(``ln``,``x``,log``=``TRUE``)``)``)`\
-`sim`` ``<-`` `[`coda_simulate`](https://wep69.github.io/agriCoDA/reference/coda_simulate.md)`(``ln``,n``=``100``,total``=``1``)`\
-[`stopifnot`](https://rdrr.io/r/base/stopifnot.html)`(`[`all`](https://rdrr.io/r/base/all.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(`[`rowSums`](https://rdrr.io/r/base/colSums.html)`(``sim``)``-``1``)``<``1e-10``)``)`
+``` r
+
+set.seed(260818)
+df <- coda_dirichlet(x)
+ln <- coda_logistic_normal(x, shrinkage=.05)
+print(df$alpha)
+print(ln$mean)
+print(head(coda_density(df,x,log=TRUE)))
+print(head(coda_density(ln,x,log=TRUE)))
+sim <- coda_simulate(ln,n=100,total=1)
+stopifnot(all(abs(rowSums(sim)-1)<1e-10))
+```
 
 When assessing fit, compare replicated distributions of scientifically
 important ratios, tail behavior and overall variability, rather than
@@ -133,15 +137,17 @@ are retained, their product reconstructs centered CLR; a two-axis biplot
 is an approximation. Arrow scaling and visual aspect ratios must be
 documented because arbitrary rescaling changes graphical interpretation.
 
-\
-`p`` ``<-`` `[`coda_pca`](https://wep69.github.io/agriCoDA/reference/coda_pca.md)`(``x``,ncomp``=``2``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(``p``$``variance_fraction``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(``p``$``part_loadings``)`\
-[`coda_biplot`](https://wep69.github.io/agriCoDA/reference/coda_biplot.md)`(``p``)`\
-`full`` ``<-`` `[`coda_pca`](https://wep69.github.io/agriCoDA/reference/coda_pca.md)`(``x``)`\
-`q`` ``<-`` `[`coda_pcoa`](https://wep69.github.io/agriCoDA/reference/coda_pcoa.md)`(``x``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`all.equal`](https://rdrr.io/r/base/all.equal.html)`(`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(`[`dist`](https://rdrr.io/r/stats/dist.html)`(``full``$``scores``)``)``,`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(`[`coda_dist`](https://wep69.github.io/agriCoDA/reference/coda_dist.md)`(``x``)``)``,check.attributes``=``FALSE``)``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`all.equal`](https://rdrr.io/r/base/all.equal.html)`(`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(`[`dist`](https://rdrr.io/r/stats/dist.html)`(``q``$``points``)``)``,`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(`[`coda_dist`](https://wep69.github.io/agriCoDA/reference/coda_dist.md)`(``x``)``)``,check.attributes``=``FALSE``)``)`
+``` r
+
+p <- coda_pca(x,ncomp=2)
+print(p$variance_fraction)
+print(p$part_loadings)
+coda_biplot(p)
+full <- coda_pca(x)
+q <- coda_pcoa(x)
+print(all.equal(as.matrix(dist(full$scores)),as.matrix(coda_dist(x)),check.attributes=FALSE))
+print(all.equal(as.matrix(dist(q$points)),as.matrix(coda_dist(x)),check.attributes=FALSE))
+```
 
 ![Figure 1. Independent covariance PCA of a positive synthetic reference
 fixture. Axis signs are arbitrary; this is not a package runtime
@@ -173,16 +179,18 @@ relative variation, but interpretability depends on the chosen basis and
 on stability. A sparse coordinate is not automatically a selected
 original component.
 
-\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_outliers`](https://wep69.github.io/agriCoDA/reference/coda_outliers.md)`(``x``)``$``flag``)`\
-`if``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"MASS"``,quietly``=``TRUE``)``)`` ``{`\
-`  ``rp`` ``<-`` `[`coda_robust_pca`](https://wep69.github.io/agriCoDA/reference/coda_robust_pca.md)`(``x``,ncomp``=``2``,seed``=``260818``)`\
-`  `[`print`](https://rdrr.io/r/base/print.html)`(``rp``$``variance_fraction``)`\
-`}`` ``else`` `[`message`](https://rdrr.io/r/base/message.html)`(``"SKIP: MASS unavailable"``)`\
-`if``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"elasticnet"``,quietly``=``TRUE``)``)`` ``{`\
-`  ``sp`` ``<-`` `[`coda_sparse_pca`](https://wep69.github.io/agriCoDA/reference/coda_sparse_pca.md)`(``x``,ncomp``=``2``,nonzero``=``2``)`\
-`  `[`print`](https://rdrr.io/r/base/print.html)`(``sp``)`\
-`}`` ``else`` `[`message`](https://rdrr.io/r/base/message.html)`(``"SKIP: elasticnet unavailable"``)`
+``` r
+
+print(coda_outliers(x)$flag)
+if(requireNamespace("MASS",quietly=TRUE)) {
+  rp <- coda_robust_pca(x,ncomp=2,seed=260818)
+  print(rp$variance_fraction)
+} else message("SKIP: MASS unavailable")
+if(requireNamespace("elasticnet",quietly=TRUE)) {
+  sp <- coda_sparse_pca(x,ncomp=2,nonzero=2)
+  print(sp)
+} else message("SKIP: elasticnet unavailable")
+```
 
 ## 5. Clustering, stability and mixtures
 
@@ -213,16 +221,18 @@ uncertainty describe a fitted mixture, not a proof of ecological types.
 Mixture fitting can fail when dimensions or small groups do not support
 the requested covariance model.
 
-\
-`cl`` ``<-`` `[`coda_cluster`](https://wep69.github.io/agriCoDA/reference/coda_cluster.md)`(``x``,k``=``2``,method``=``"ward"``)`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``cl``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(``cl``$``silhouette``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_cluster_stability`](https://wep69.github.io/agriCoDA/reference/coda_cluster_stability.md)`(``cl``,B``=``20``,seed``=``42``)``$``summary``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_cluster_bootstrap`](https://wep69.github.io/agriCoDA/reference/coda_cluster_bootstrap.md)`(``cl``,B``=``20``,seed``=``42``)``$``summary``)`\
-`if``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"mclust"``,quietly``=``TRUE``)``)`` ``{`\
-`  ``gm`` ``<-`` `[`coda_mixture`](https://wep69.github.io/agriCoDA/reference/coda_mixture.md)`(``x``,G``=``1``:``2``,seed``=``42``)`\
-`  `[`print`](https://rdrr.io/r/base/print.html)`(``gm``)`\
-`}`` ``else`` `[`message`](https://rdrr.io/r/base/message.html)`(``"SKIP: mclust unavailable"``)`
+``` r
+
+cl <- coda_cluster(x,k=2,method="ward")
+plot(cl)
+print(cl$silhouette)
+print(coda_cluster_stability(cl,B=20,seed=42)$summary)
+print(coda_cluster_bootstrap(cl,B=20,seed=42)$summary)
+if(requireNamespace("mclust",quietly=TRUE)) {
+  gm <- coda_mixture(x,G=1:2,seed=42)
+  print(gm)
+} else message("SKIP: mclust unavailable")
+```
 
 ## 6. Association with externally defined groups and responses
 
@@ -250,20 +260,22 @@ is described. The examples below use new simulated independent groups,
 not clusters discovered by PCA. This avoids presenting a circular test
 as evidence of group separation.
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``260818``)`\
-`V`` ``<-`` `[`coda_basis`](https://wep69.github.io/agriCoDA/reference/coda_basis.md)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"A"``,``"B"``,``"C"``)``)`\
-`g`` ``<-`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`rep`](https://rdrr.io/r/base/rep.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Control"``,``"Treatment"``)``,each``=``30``)``)`\
-`z`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``120``,sd``=``.5``)``,``60``,``2``,dimnames``=`[`list`](https://rdrr.io/r/base/list.html)`(``NULL``,`[`colnames`](https://rdrr.io/r/base/colnames.html)`(``V``)``)``)`\
-`z``[``,``1``]`` ``<-`` ``z``[``,``1``]``+``.7``*``(``g``==``"Treatment"``)`\
-`xx`` ``<-`` `[`coda_ilr_inv`](https://wep69.github.io/agriCoDA/reference/coda_ilr_inv.md)`(``z``,``V``)`\
-`y`` ``<-`` ``z``[``,``1``]`` ``+`` `[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``60``,sd``=``.4``)`\
-`if``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"vegan"``,quietly``=``TRUE``)``)`` ``{`\
-`  `[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_permanova`](https://wep69.github.io/agriCoDA/reference/coda_permanova.md)`(``xx``,``g``,permutations``=``99``,seed``=``11``)``)`\
-`  `[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_dispersion`](https://wep69.github.io/agriCoDA/reference/coda_dispersion.md)`(``xx``,``g``,permutations``=``99``,seed``=``11``)``)`\
-`}`` ``else`` `[`message`](https://rdrr.io/r/base/message.html)`(``"SKIP: vegan unavailable"``)`\
-`if``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"pls"``,quietly``=``TRUE``)``)`` `[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_pls`](https://wep69.github.io/agriCoDA/reference/coda_pls.md)`(``xx``,``y``,ncomp``=``1``)``)`\
-`if``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"MASS"``,quietly``=``TRUE``)``)`` `[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_discriminant`](https://wep69.github.io/agriCoDA/reference/coda_discriminant.md)`(``xx``,``g``,method``=``"lda"``)``)`
+``` r
+
+set.seed(260818)
+V <- coda_basis(c("A","B","C"))
+g <- factor(rep(c("Control","Treatment"),each=30))
+z <- matrix(rnorm(120,sd=.5),60,2,dimnames=list(NULL,colnames(V)))
+z[,1] <- z[,1]+.7*(g=="Treatment")
+xx <- coda_ilr_inv(z,V)
+y <- z[,1] + rnorm(60,sd=.4)
+if(requireNamespace("vegan",quietly=TRUE)) {
+  print(coda_permanova(xx,g,permutations=99,seed=11))
+  print(coda_dispersion(xx,g,permutations=99,seed=11))
+} else message("SKIP: vegan unavailable")
+if(requireNamespace("pls",quietly=TRUE)) print(coda_pls(xx,y,ncomp=1))
+if(requireNamespace("MASS",quietly=TRUE)) print(coda_discriminant(xx,g,method="lda"))
+```
 
 ## 7. Proportionality and interpretation
 
@@ -278,9 +290,11 @@ heatmap is a useful display but does not provide a significance test. A
 network constructed from thresholded associations is not a causal or
 conditional-dependence network.
 
-\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_proportionality`](https://wep69.github.io/agriCoDA/reference/coda_proportionality.md)`(``xx``,method``=``"variation"``)``)`\
-[`coda_heatmap`](https://wep69.github.io/agriCoDA/reference/coda_heatmap.md)`(``xx``,method``=``"rho"``)`
+``` r
+
+print(coda_proportionality(xx,method="variation"))
+coda_heatmap(xx,method="rho")
+```
 
 **Exercise 1.** Show why the Dirichlet mean does not depend on precision
 if all concentration parameters are multiplied by the same factor. Then
@@ -321,9 +335,11 @@ explicitly.
 
 **Interface (reference, not a call):**
 
-\
-[`coda_biplot`](https://wep69.github.io/agriCoDA/reference/coda_biplot.md)`(``object``, axes ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1L``, ``2L``)``, scaling ``=`` ``0.5``,`\
-`  group ``=`` ``NULL``, labels ``=`` ``TRUE``)`
+``` r
+
+coda_biplot(object, axes = c(1L, 2L), scaling = 0.5,
+  group = NULL, labels = TRUE)
+```
 
 **Arguments.**
 
@@ -345,21 +361,25 @@ order.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-[`coda_biplot`](https://wep69.github.io/agriCoDA/reference/coda_biplot.md)`(`[`coda_pca`](https://wep69.github.io/agriCoDA/reference/coda_pca.md)`(``x``)``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+coda_biplot(coda_pca(x))
+```
 
 ### `coda_cluster()` \| Clustering in Aitchison geometry
 
 **Interface (reference, not a call):**
 
-\
-[`coda_cluster`](https://wep69.github.io/agriCoDA/reference/coda_cluster.md)`(``x``, k ``=`` ``2L``, method ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"ward"``, ``"kmeans"``, ``"pam"``,`\
-`  ``"complete"``, ``"average"``)``, basis ``=`` ``NULL``, nstart ``=`` ``25L``,`\
-`  seed ``=`` ``NULL``, silhouette ``=`` ``TRUE``)`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``x``, ``...``)`
+``` r
+
+coda_cluster(x, k = 2L, method = c("ward", "kmeans", "pam",
+  "complete", "average"), basis = NULL, nstart = 25L,
+  seed = NULL, silhouette = TRUE)
+plot(x, ...)
+```
 
 **Arguments.**
 
@@ -384,18 +404,22 @@ fits.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-[`coda_cluster`](https://wep69.github.io/agriCoDA/reference/coda_cluster.md)`(``x``, k ``=`` ``3``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+coda_cluster(x, k = 3)
+```
 
 ### `coda_cluster_bootstrap()` \| Bootstrap stability of clusters
 
 **Interface (reference, not a call):**
 
-\
-[`coda_cluster_bootstrap`](https://wep69.github.io/agriCoDA/reference/coda_cluster_bootstrap.md)`(``object``, B ``=`` ``100L``, seed ``=`` ``NULL``)`
+``` r
+
+coda_cluster_bootstrap(object, B = 100L, seed = NULL)
+```
 
 **Arguments.**
 
@@ -415,18 +439,22 @@ prediction or confidence intervals.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-[`coda_cluster_bootstrap`](https://wep69.github.io/agriCoDA/reference/coda_cluster_bootstrap.md)`(`[`coda_cluster`](https://wep69.github.io/agriCoDA/reference/coda_cluster.md)`(``x``)``, B ``=`` ``5``, seed ``=`` ``42``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+coda_cluster_bootstrap(coda_cluster(x), B = 5, seed = 42)
+```
 
 ### `coda_cluster_stability()` \| Subsampling stability of clusters
 
 **Interface (reference, not a call):**
 
-\
-[`coda_cluster_stability`](https://wep69.github.io/agriCoDA/reference/coda_cluster_stability.md)`(``object``, B ``=`` ``100L``, fraction ``=`` ``0.8``, seed ``=`` ``NULL``)`
+``` r
+
+coda_cluster_stability(object, B = 100L, fraction = 0.8, seed = NULL)
+```
 
 **Arguments.**
 
@@ -448,18 +476,22 @@ redesigned sampling.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-[`coda_cluster_stability`](https://wep69.github.io/agriCoDA/reference/coda_cluster_stability.md)`(`[`coda_cluster`](https://wep69.github.io/agriCoDA/reference/coda_cluster.md)`(``x``)``, B ``=`` ``5``, seed ``=`` ``42``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+coda_cluster_stability(coda_cluster(x), B = 5, seed = 42)
+```
 
 ### `coda_density()` \| Evaluate fitted compositional density
 
 **Interface (reference, not a call):**
 
-\
-[`coda_density`](https://wep69.github.io/agriCoDA/reference/coda_density.md)`(``object``, ``x``, log ``=`` ``FALSE``)`
+``` r
+
+coda_density(object, x, log = FALSE)
+```
 
 **Arguments.**
 
@@ -478,16 +510,20 @@ proportions).
 
 **Standalone help example (executed during validation).**
 
-\
-`x`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``2``,``3``,``1``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``4``,``2``,``3``)``)`\
-[`coda_density`](https://wep69.github.io/agriCoDA/reference/coda_density.md)`(`[`coda_logistic_normal`](https://wep69.github.io/agriCoDA/reference/coda_logistic_normal.md)`(``x``,``.1``)``,``x``,``TRUE``)`
+``` r
+
+x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
+coda_density(coda_logistic_normal(x,.1),x,TRUE)
+```
 
 ### `coda_dirichlet()` \| Fit a Dirichlet distribution by maximum likelihood
 
 **Interface (reference, not a call):**
 
-\
-[`coda_dirichlet`](https://wep69.github.io/agriCoDA/reference/coda_dirichlet.md)`(``x``, maxit ``=`` ``1000L``)`
+``` r
+
+coda_dirichlet(x, maxit = 1000L)
+```
 
 **Arguments.**
 
@@ -505,18 +541,22 @@ covariates; no confidence intervals in this release.
 
 **Standalone help example (executed during validation).**
 
-\
-`x`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``2``,``3``,``1``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``4``,``2``,``3``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``3``,``1``,``5``)``)`\
-[`coda_dirichlet`](https://wep69.github.io/agriCoDA/reference/coda_dirichlet.md)`(``x``)`
+``` r
+
+x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3),c(3,1,5))
+coda_dirichlet(x)
+```
 
 ### `coda_discriminant()` \| Discriminant analysis of compositions
 
 **Interface (reference, not a call):**
 
-\
-[`coda_discriminant`](https://wep69.github.io/agriCoDA/reference/coda_discriminant.md)`(``x``, ``group``, method ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"lda"``, ``"qda"``)``,`\
-`  basis ``=`` ``NULL``, prior ``=`` ``NULL``)`\
-[`predict`](https://rdrr.io/r/stats/predict.html)`(``object``, ``newdata``, ``...``)`
+``` r
+
+coda_discriminant(x, group, method = c("lda", "qda"),
+  basis = NULL, prior = NULL)
+predict(object, newdata, ...)
+```
 
 **Arguments.**
 
@@ -542,19 +582,23 @@ not validated prediction.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-`if`` ``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"MASS"``, quietly ``=`` ``TRUE``)``)`` `[`coda_discriminant`](https://wep69.github.io/agriCoDA/reference/coda_discriminant.md)`(``x``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``1``:``3``, each ``=`` ``10``)``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+if (requireNamespace("MASS", quietly = TRUE)) coda_discriminant(x, rep(1:3, each = 10))
+```
 
 ### `coda_dispersion()` \| Multivariate group dispersion
 
 **Interface (reference, not a call):**
 
-\
-[`coda_dispersion`](https://wep69.github.io/agriCoDA/reference/coda_dispersion.md)`(``x``, ``group``, permutations ``=`` ``999L``, basis ``=`` ``NULL``,`\
-`  seed ``=`` ``NULL``, type ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"median"``, ``"centroid"``)``, bias_adjust ``=`` ``TRUE``)`
+``` r
+
+coda_dispersion(x, group, permutations = 999L, basis = NULL,
+  seed = NULL, type = c("median", "centroid"), bias_adjust = TRUE)
+```
 
 **Arguments.**
 
@@ -577,19 +621,23 @@ permutation schemes require scientific justification.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-`if`` ``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"vegan"``, quietly ``=`` ``TRUE``)``)`` `[`coda_dispersion`](https://wep69.github.io/agriCoDA/reference/coda_dispersion.md)`(``x``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``1``:``3``, each ``=`` ``10``)``, ``19``, seed ``=`` ``42``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+if (requireNamespace("vegan", quietly = TRUE)) coda_dispersion(x, rep(1:3, each = 10), 19, seed = 42)
+```
 
 ### `coda_heatmap()` \| Heatmap of compositional variation or coordinates
 
 **Interface (reference, not a call):**
 
-\
-[`coda_heatmap`](https://wep69.github.io/agriCoDA/reference/coda_heatmap.md)`(``x``, method ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"variation"``, ``"rho"``, ``"clr"``)``,`\
-`  cluster ``=`` ``TRUE``, ``...``)`
+``` r
+
+coda_heatmap(x, method = c("variation", "rho", "clr"),
+  cluster = TRUE, ...)
+```
 
 **Arguments.**
 
@@ -610,18 +658,22 @@ association.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-[`coda_heatmap`](https://wep69.github.io/agriCoDA/reference/coda_heatmap.md)`(``x``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+coda_heatmap(x)
+```
 
 ### `coda_logistic_normal()` \| Fit a logistic-normal composition distribution
 
 **Interface (reference, not a call):**
 
-\
-[`coda_logistic_normal`](https://wep69.github.io/agriCoDA/reference/coda_logistic_normal.md)`(``x``, shrinkage ``=`` ``0``)`
+``` r
+
+coda_logistic_normal(x, shrinkage = 0)
+```
 
 **Arguments.**
 
@@ -639,18 +691,22 @@ regularization makes the covariance positive definite.
 
 **Standalone help example (executed during validation).**
 
-\
-`x`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``2``,``3``,``1``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``4``,``2``,``3``)``)`\
-[`coda_logistic_normal`](https://wep69.github.io/agriCoDA/reference/coda_logistic_normal.md)`(``x``,``.1``)`
+``` r
+
+x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
+coda_logistic_normal(x,.1)
+```
 
 ### `coda_mixture()` \| Logistic-normal mixture clustering
 
 **Interface (reference, not a call):**
 
-\
-[`coda_mixture`](https://wep69.github.io/agriCoDA/reference/coda_mixture.md)`(``x``, G ``=`` ``1``:``3``, basis ``=`` ``NULL``,`\
-`  modelNames ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"EII"``, ``"VII"``)``, seed ``=`` ``NULL``)`\
-[`predict`](https://rdrr.io/r/stats/predict.html)`(``object``, ``newdata``, ``...``)`
+``` r
+
+coda_mixture(x, G = 1:3, basis = NULL,
+  modelNames = c("EII", "VII"), seed = NULL)
+predict(object, newdata, ...)
+```
 
 **Arguments.**
 
@@ -676,19 +732,23 @@ new positive compositions using predict.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-`if`` ``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"mclust"``, quietly ``=`` ``TRUE``)``)`` `[`coda_mixture`](https://wep69.github.io/agriCoDA/reference/coda_mixture.md)`(``x``, G ``=`` ``1``:``2``, seed ``=`` ``42``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+if (requireNamespace("mclust", quietly = TRUE)) coda_mixture(x, G = 1:2, seed = 42)
+```
 
 ### `coda_outliers()` \| Exploratory compositional outlier flags
 
 **Interface (reference, not a call):**
 
-\
-[`coda_outliers`](https://wep69.github.io/agriCoDA/reference/coda_outliers.md)`(``x``, probability ``=`` ``0.975``, shrinkage ``=`` ``0``,`\
-`  method ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"classical"``,``"mcd"``)``)`
+``` r
+
+coda_outliers(x, probability = 0.975, shrinkage = 0,
+  method = c("classical","mcd"))
+```
 
 **Arguments.**
 
@@ -708,17 +768,21 @@ removed.
 
 **Standalone help example (executed during validation).**
 
-\
-`x`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``2``,``3``,``1``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``4``,``2``,``3``)``)`\
-[`coda_outliers`](https://wep69.github.io/agriCoDA/reference/coda_outliers.md)`(``x``,shrinkage``=``.1``)`
+``` r
+
+x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
+coda_outliers(x,shrinkage=.1)
+```
 
 ### `coda_pca()` \| Principal component analysis in Aitchison geometry
 
 **Interface (reference, not a call):**
 
-\
-[`coda_pca`](https://wep69.github.io/agriCoDA/reference/coda_pca.md)`(``x``, ncomp ``=`` ``NULL``, basis ``=`` ``NULL``)`\
-[`predict`](https://rdrr.io/r/stats/predict.html)`(``object``, ``newdata``, ``...``)`
+``` r
+
+coda_pca(x, ncomp = NULL, basis = NULL)
+predict(object, newdata, ...)
+```
 
 **Arguments.**
 
@@ -743,18 +807,22 @@ predict(object, newdata).
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-[`coda_pca`](https://wep69.github.io/agriCoDA/reference/coda_pca.md)`(``x``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+coda_pca(x)
+```
 
 ### `coda_pcoa()` \| Classical principal coordinates analysis
 
 **Interface (reference, not a call):**
 
-\
-[`coda_pcoa`](https://wep69.github.io/agriCoDA/reference/coda_pcoa.md)`(``x``, ncomp ``=`` ``NULL``, basis ``=`` ``NULL``)`
+``` r
+
+coda_pcoa(x, ncomp = NULL, basis = NULL)
+```
 
 **Arguments.**
 
@@ -773,19 +841,23 @@ limits the number of axes.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-[`coda_pcoa`](https://wep69.github.io/agriCoDA/reference/coda_pcoa.md)`(``x``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+coda_pcoa(x)
+```
 
 ### `coda_permanova()` \| Permutational multivariate analysis of variance
 
 **Interface (reference, not a call):**
 
-\
-[`coda_permanova`](https://wep69.github.io/agriCoDA/reference/coda_permanova.md)`(``x``, ``group``, permutations ``=`` ``999L``, basis ``=`` ``NULL``,`\
-`  seed ``=`` ``NULL``, block ``=`` ``NULL``)`
+``` r
+
+coda_permanova(x, group, permutations = 999L, basis = NULL,
+  seed = NULL, block = NULL)
+```
 
 **Arguments.**
 
@@ -810,19 +882,23 @@ dispersion.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-`if`` ``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"vegan"``, quietly ``=`` ``TRUE``)``)`` `[`coda_permanova`](https://wep69.github.io/agriCoDA/reference/coda_permanova.md)`(``x``, `[`rep`](https://rdrr.io/r/base/rep.html)`(``1``:``3``, each ``=`` ``10``)``, ``19``, seed ``=`` ``42``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+if (requireNamespace("vegan", quietly = TRUE)) coda_permanova(x, rep(1:3, each = 10), 19, seed = 42)
+```
 
 ### `coda_pls()` \| Partial least squares with compositional predictors
 
 **Interface (reference, not a call):**
 
-\
-[`coda_pls`](https://wep69.github.io/agriCoDA/reference/coda_pls.md)`(``x``, ``y``, ncomp ``=`` ``2L``, basis ``=`` ``NULL``)`\
-[`predict`](https://rdrr.io/r/stats/predict.html)`(``object``, ``newdata``, ``...``)`
+``` r
+
+coda_pls(x, y, ncomp = 2L, basis = NULL)
+predict(object, newdata, ...)
+```
 
 **Arguments.**
 
@@ -846,18 +922,22 @@ folds. Predict on new compositions with predict.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-`if`` ``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"pls"``, quietly ``=`` ``TRUE``)``)`` `[`coda_pls`](https://wep69.github.io/agriCoDA/reference/coda_pls.md)`(``x``, `[`seq_len`](https://rdrr.io/r/base/seq.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``x``)``)``, ``1L``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+if (requireNamespace("pls", quietly = TRUE)) coda_pls(x, seq_len(nrow(x)), 1L)
+```
 
 ### `coda_proportionality()` \| Logratio variation or symmetric proportionality
 
 **Interface (reference, not a call):**
 
-\
-[`coda_proportionality`](https://wep69.github.io/agriCoDA/reference/coda_proportionality.md)`(``x``, method ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"rho"``, ``"variation"``)``)`
+``` r
+
+coda_proportionality(x, method = c("rho", "variation"))
+```
 
 **Arguments.**
 
@@ -876,19 +956,23 @@ interaction or causation.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-[`coda_proportionality`](https://wep69.github.io/agriCoDA/reference/coda_proportionality.md)`(``x``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+coda_proportionality(x)
+```
 
 ### `coda_robust_pca()` \| MCD covariance principal component analysis
 
 **Interface (reference, not a call):**
 
-\
-[`coda_robust_pca`](https://wep69.github.io/agriCoDA/reference/coda_robust_pca.md)`(``x``, ncomp ``=`` ``2L``, basis ``=`` ``NULL``, alpha ``=`` ``0.75``,`\
-`  seed ``=`` ``NULL``)`
+``` r
+
+coda_robust_pca(x, ncomp = 2L, basis = NULL, alpha = 0.75,
+  seed = NULL)
+```
 
 **Arguments.**
 
@@ -910,18 +994,22 @@ are deleted from the returned scores.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-`if`` ``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"MASS"``, quietly ``=`` ``TRUE``)``)`` `[`coda_robust_pca`](https://wep69.github.io/agriCoDA/reference/coda_robust_pca.md)`(``x``, seed ``=`` ``42``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+if (requireNamespace("MASS", quietly = TRUE)) coda_robust_pca(x, seed = 42)
+```
 
 ### `coda_simulate()` \| Generate compositions from a fitted distribution
 
 **Interface (reference, not a call):**
 
-\
-[`coda_simulate`](https://wep69.github.io/agriCoDA/reference/coda_simulate.md)`(``object``, n ``=`` ``100L``, total ``=`` ``1``)`
+``` r
+
+coda_simulate(object, n = 100L, total = 1)
+```
 
 **Arguments.**
 
@@ -939,17 +1027,21 @@ than adding pseudocounts.
 
 **Standalone help example (executed during validation).**
 
-\
-`x`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``1``,``2``,``3``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``2``,``3``,``1``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``4``,``2``,``3``)``)`\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``1``)`\
-[`coda_simulate`](https://wep69.github.io/agriCoDA/reference/coda_simulate.md)`(`[`coda_logistic_normal`](https://wep69.github.io/agriCoDA/reference/coda_logistic_normal.md)`(``x``,``.1``)``,``5``)`
+``` r
+
+x <- rbind(c(1,2,3),c(2,3,1),c(4,2,3))
+set.seed(1)
+coda_simulate(coda_logistic_normal(x,.1),5)
+```
 
 ### `coda_sparse_pca()` \| Sparse PCA of ILR coordinates
 
 **Interface (reference, not a call):**
 
-\
-[`coda_sparse_pca`](https://wep69.github.io/agriCoDA/reference/coda_sparse_pca.md)`(``x``, ncomp ``=`` ``2L``, nonzero ``=`` ``2L``, basis ``=`` ``NULL``)`
+``` r
+
+coda_sparse_pca(x, ncomp = 2L, nonzero = 2L, basis = NULL)
+```
 
 **Arguments.**
 
@@ -971,11 +1063,13 @@ are reported.
 
 **Standalone help example (executed during validation).**
 
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``17``)`\
-`x`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`exp`](https://rdrr.io/r/base/Log.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``90``)``)``, ``30``, ``3``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``)`\
-`if`` ``(`[`requireNamespace`](https://rdrr.io/r/base/ns-load.html)`(``"elasticnet"``, quietly ``=`` ``TRUE``)``)`` `[`coda_sparse_pca`](https://wep69.github.io/agriCoDA/reference/coda_sparse_pca.md)`(``x``, ``1L``, ``1L``)`
+``` r
+
+set.seed(17)
+x <- matrix(exp(rnorm(90)), 30, 3,
+            dimnames = list(NULL, c("A", "B", "C")))
+if (requireNamespace("elasticnet", quietly = TRUE)) coda_sparse_pca(x, 1L, 1L)
+```
 
 ### `coda_dist()` \| Aitchison distance
 
@@ -984,8 +1078,10 @@ are reported.
 
 **Interface (reference, not a call):**
 
-\
-[`coda_dist`](https://wep69.github.io/agriCoDA/reference/coda_dist.md)`(``x``)`
+``` r
+
+coda_dist(x)
+```
 
 **Arguments.**
 
@@ -1000,8 +1096,10 @@ coordinates equal Aitchison distances.
 
 **Standalone help example (executed during validation).**
 
-\
-[`coda_dist`](https://wep69.github.io/agriCoDA/reference/coda_dist.md)`(`[`rbind`](https://rdrr.io/r/base/cbind.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``2``, ``3``, ``5``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``3``, ``3``)``)``)`
+``` r
+
+coda_dist(rbind(c(2, 3, 5), c(4, 3, 3)))
+```
 
 ### `coda_center()` \| Aitchison center
 
@@ -1010,8 +1108,10 @@ coordinates equal Aitchison distances.
 
 **Interface (reference, not a call):**
 
-\
-[`coda_center`](https://wep69.github.io/agriCoDA/reference/coda_center.md)`(``x``, total ``=`` ``1``)`
+``` r
+
+coda_center(x, total = 1)
+```
 
 **Arguments.**
 
@@ -1027,8 +1127,10 @@ means, not arithmetic mean proportions.
 
 **Standalone help example (executed during validation).**
 
-\
-[`coda_center`](https://wep69.github.io/agriCoDA/reference/coda_center.md)`(`[`rbind`](https://rdrr.io/r/base/cbind.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``2``, ``3``, ``5``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``3``, ``3``)``)``)`
+``` r
+
+coda_center(rbind(c(2, 3, 5), c(4, 3, 3)))
+```
 
 ### `coda_variation()` \| Logratio variation matrix
 
@@ -1037,8 +1139,10 @@ means, not arithmetic mean proportions.
 
 **Interface (reference, not a call):**
 
-\
-[`coda_variation`](https://wep69.github.io/agriCoDA/reference/coda_variation.md)`(``x``)`
+``` r
+
+coda_variation(x)
+```
 
 **Arguments.**
 
@@ -1054,8 +1158,10 @@ variances use n-1.
 
 **Standalone help example (executed during validation).**
 
-\
-[`coda_variation`](https://wep69.github.io/agriCoDA/reference/coda_variation.md)`(`[`rbind`](https://rdrr.io/r/base/cbind.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``2``, ``3``, ``5``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``3``, ``3``)``)``)`
+``` r
+
+coda_variation(rbind(c(2, 3, 5), c(4, 3, 3)))
+```
 
 ### `coda_total_variation()` \| Total compositional variation
 
@@ -1064,8 +1170,10 @@ variances use n-1.
 
 **Interface (reference, not a call):**
 
-\
-[`coda_total_variation`](https://wep69.github.io/agriCoDA/reference/coda_total_variation.md)`(``x``)`
+``` r
+
+coda_total_variation(x)
+```
 
 **Arguments.**
 
@@ -1081,8 +1189,10 @@ number of parts.
 
 **Standalone help example (executed during validation).**
 
-\
-[`coda_total_variation`](https://wep69.github.io/agriCoDA/reference/coda_total_variation.md)`(`[`rbind`](https://rdrr.io/r/base/cbind.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``2``, ``3``, ``5``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``4``, ``3``, ``3``)``)``)`
+``` r
+
+coda_total_variation(rbind(c(2, 3, 5), c(4, 3, 3)))
+```
 
 ### `coda_basis()` \| Construct an orthonormal Helmert basis
 
@@ -1091,8 +1201,10 @@ number of parts.
 
 **Interface (reference, not a call):**
 
-\
-[`coda_basis`](https://wep69.github.io/agriCoDA/reference/coda_basis.md)`(``parts``)`
+``` r
+
+coda_basis(parts)
+```
 
 **Arguments.**
 
@@ -1108,9 +1220,11 @@ supplied to ILR.
 
 **Standalone help example (executed during validation).**
 
-\
-`v`` ``<-`` `[`coda_basis`](https://wep69.github.io/agriCoDA/reference/coda_basis.md)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)`\
-[`crossprod`](https://rdrr.io/r/base/crossprod.html)`(``v``)`
+``` r
+
+v <- coda_basis(c("A", "B", "C"))
+crossprod(v)
+```
 
 ## References and further reading
 

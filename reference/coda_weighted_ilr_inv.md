@@ -76,5 +76,5 @@ local({
   z <- coda_weighted_ilr(x4, c(A = 1, B = 2, C = 3, D = 4))
   print(max(abs(coda_weighted_ilr_inv(z) - coda_close(x4))))
 })
-#> [1] 2.220446e-16
+#> [1] 3.330669e-16
 ```

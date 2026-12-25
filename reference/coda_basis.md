@@ -53,10 +53,10 @@ local({
                      package = "agriCoDA"), local = TRUE)
   v <- coda_basis(colnames(x4)); print(crossprod(v)); print(colSums(v))
 })
-#>      ilr1 ilr2 ilr3
-#> ilr1    1    0    0
-#> ilr2    0    1    0
-#> ilr3    0    0    1
+#>               ilr1          ilr2          ilr3
+#> ilr1  1.000000e+00  2.451427e-17 -8.898096e-18
+#> ilr2  2.451427e-17  1.000000e+00 -1.109716e-17
+#> ilr3 -8.898096e-18 -1.109716e-17  1.000000e+00
 #>         ilr1         ilr2         ilr3 
 #> 0.000000e+00 0.000000e+00 5.551115e-17 
 ```

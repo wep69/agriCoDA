@@ -86,5 +86,5 @@ local({
   print(file.info(f)$size)
   unlink(f)
 })
-#> [1] 7369
+#> [1] 7416
 ```

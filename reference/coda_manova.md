@@ -44,7 +44,7 @@ local({
 #> trt          2 0.092754   1.3860      4    114 0.24322  
 #> Residuals   57                                          
 #> ---
-#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 # coda_manova-02: Use Wilks for a blocked treatment model
 local({
@@ -60,7 +60,7 @@ local({
 #> trt          2 0.86975   1.3369      4     74 0.26430  
 #> Residuals   38                                         
 #> ---
-#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
 # coda_manova-03: Handle a two-part response as univariate F
 local({
@@ -75,5 +75,5 @@ local({
 #> trt        2  2.3085 1.15425  2.8448 0.06643 .
 #> Residuals 57 23.1270 0.40574                  
 #> ---
-#> Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+#> Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 ```

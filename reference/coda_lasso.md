@@ -67,8 +67,8 @@ local({
                      package = "agriCoDA"), local = TRUE)
   print(coda_lasso(x4,y,lambda=.5)$coefficients)
 })
-#>            A            B            C            D 
-#> 2.220446e-16 0.000000e+00 0.000000e+00 0.000000e+00 
+#> A B C D 
+#> 0 0 0 0 
 # }
 
 # \donttest{

@@ -76,9 +76,9 @@ local({
   print(coda_sensitivity(x, list(default = coda_basis(colnames(x)), balance = coda_sbp(sbp)),
     s)$change)
 })
-#>                total
-#> default 0.000000e+00
-#> balance 1.110223e-16
+#>         total
+#> default     0
+#> balance     0
 # }
 # \donttest{
 # coda_sensitivity-03: Evaluate reference-dependent ALR coordinate magnitude

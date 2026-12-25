@@ -8,14 +8,14 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/wep69/agriCoDA/blob/HEAD/inst/CITATION)
+[`inst/CITATION`](https://github.com/wep69/agriCoDA/blob/main/inst/CITATION)
 
 Pereira WE (2026). *agriCoDA: Compositional Data Analysis for
 Agricultural and Environmental Sciences*. R package version 1.0.0.
 
-@Manual{,\
-  title = {agriCoDA: Compositional Data Analysis for Agricultural and Environmental Sciences},\
-  author = {Walter Esfrain Pereira},\
-  year = {2026},\
-  note = {R package version 1.0.0},\
-}
+    @Manual{,
+      title = {agriCoDA: Compositional Data Analysis for Agricultural and Environmental Sciences},
+      author = {Walter Esfrain Pereira},
+      year = {2026},
+      note = {R package version 1.0.0},
+    }

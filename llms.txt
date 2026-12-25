@@ -34,9 +34,11 @@ complete functionality.
 
 ### Option 1 - `remotes` (recommended for most users)
 
-\
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"remotes"``)`\
-`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"wep69/agriCoDA"``, dependencies ``=`` ``TRUE``, build_vignettes ``=`` ``TRUE``)`
+``` r
+
+install.packages("remotes")
+remotes::install_github("wep69/agriCoDA", dependencies = TRUE, build_vignettes = TRUE)
+```
 
 - `dependencies = TRUE` installs the packages in `Suggests` used by the
   examples, tests and optional engines.
@@ -44,52 +46,64 @@ complete functionality.
   (requires `knitr`, `rmarkdown` and Pandoc). For a faster installation
   without building vignettes:
 
-\
-`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"wep69/agriCoDA"``, dependencies ``=`` ``TRUE``, build_vignettes ``=`` ``FALSE``)`
+``` r
+
+remotes::install_github("wep69/agriCoDA", dependencies = TRUE, build_vignettes = FALSE)
+```
 
 ### Option 2 - `pak`
 
-\
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`\
-`pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"wep69/agriCoDA"``, dependencies ``=`` ``TRUE``)`
+``` r
+
+install.packages("pak")
+pak::pak("wep69/agriCoDA", dependencies = TRUE)
+```
 
 `pak` caches downloads and resolves dependencies in parallel. To install
 a local clone or a downloaded source tarball with `pak`:
 
-\
-`pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"."``, dependencies ``=`` ``TRUE``)``                    ``# from the cloned agriCoDA directory`\
-`pak``::`[`pkg_install`](https://pak.r-lib.org/reference/pkg_install.html)`(``"local::./agriCoDA_1.0.0.tar.gz"``, dependencies ``=`` ``TRUE``)`
+``` r
+
+pak::local_install(".", dependencies = TRUE)                    # from the cloned agriCoDA directory
+pak::pkg_install("local::./agriCoDA_1.0.0.tar.gz", dependencies = TRUE)
+```
 
 ### Option 3 - Other `remotes` alternatives
 
-\
-`# From a downloaded source tarball or a local source directory`\
-`remotes``::`[`install_local`](https://remotes.r-lib.org/reference/install_local.html)`(``"agriCoDA_1.0.0.tar.gz"``, dependencies ``=`` ``TRUE``, build_vignettes ``=`` ``FALSE``)`\
-`remotes``::`[`install_local`](https://remotes.r-lib.org/reference/install_local.html)`(``"path/to/agriCoDA"``, dependencies ``=`` ``TRUE``)`\
-\
-`# From a URL or from a Git clone with a specific ref (branch, tag or commit)`\
-`remotes``::`[`install_url`](https://remotes.r-lib.org/reference/install_url.html)`(`\
-`  ``"https://github.com/wep69/agriCoDA/archive/refs/heads/main.tar.gz"``,`\
-`  dependencies ``=`` ``TRUE`\
-`)`\
-`remotes``::`[`install_git`](https://remotes.r-lib.org/reference/install_git.html)`(``"https://github.com/wep69/agriCoDA.git"``, dependencies ``=`` ``TRUE``)`\
-`remotes``::`[`install_github`](https://remotes.r-lib.org/reference/install_github.html)`(``"wep69/agriCoDA"``, ref ``=`` ``"main"``, dependencies ``=`` ``TRUE``)`
+``` r
+
+# From a downloaded source tarball or a local source directory
+remotes::install_local("agriCoDA_1.0.0.tar.gz", dependencies = TRUE, build_vignettes = FALSE)
+remotes::install_local("path/to/agriCoDA", dependencies = TRUE)
+
+# From a URL or from a Git clone with a specific ref (branch, tag or commit)
+remotes::install_url(
+  "https://github.com/wep69/agriCoDA/archive/refs/heads/main.tar.gz",
+  dependencies = TRUE
+)
+remotes::install_git("https://github.com/wep69/agriCoDA.git", dependencies = TRUE)
+remotes::install_github("wep69/agriCoDA", ref = "main", dependencies = TRUE)
+```
 
 ### Option 4 - Base R / command line
 
-\
-`# After downloading or building the source tarball`\
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"agriCoDA_1.0.0.tar.gz"``, repos ``=`` ``NULL``, type ``=`` ``"source"``)`\
-\
-`# Or from a terminal, from the cloned repository`\
-`# R CMD build agriCoDA`\
-`# R CMD INSTALL agriCoDA_1.0.0.tar.gz`
+``` r
+
+# After downloading or building the source tarball
+install.packages("agriCoDA_1.0.0.tar.gz", repos = NULL, type = "source")
+
+# Or from a terminal, from the cloned repository
+# R CMD build agriCoDA
+# R CMD INSTALL agriCoDA_1.0.0.tar.gz
+```
 
 After installation, check that the package is available:
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-[`packageVersion`](https://rdrr.io/r/utils/packageDescription.html)`(``"agriCoDA"``)`
+``` r
+
+library(agriCoDA)
+packageVersion("agriCoDA")
+```
 
 Documentation site: <https://wep69.github.io/agriCoDA/>.
 
@@ -119,28 +133,30 @@ variances between pairs of parts) and the total variation;
 maps the compositions to two orthonormal coordinates without loss of
 Aitchison geometry.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-\
-`soil`` ``<-`` `[`read.csv`](https://rdrr.io/r/utils/read.table.html)`(`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"soil_texture_example.csv"``, package ``=`` ``"agriCoDA"``)``)`\
-`x`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``soil``[`[`c`](https://rdrr.io/r/base/c.html)`(``"sand"``, ``"silt"``, ``"clay"``)``]``)`\
-[`rownames`](https://rdrr.io/r/base/colnames.html)`(``x``)`` ``<-`` ``soil``$``site`\
-\
-`comp`` ``<-`` `[`coda_data`](https://wep69.github.io/agriCoDA/reference/coda_data.md)`(``x``, units ``=`` ``"%"``, total ``=`` ``100``)`\
-`audit`` ``<-`` `[`coda_audit`](https://wep69.github.io/agriCoDA/reference/coda_audit.md)`(``comp``)`\
-`eda`` ``<-`` `[`coda_eda`](https://wep69.github.io/agriCoDA/reference/coda_eda.md)`(``x``, total ``=`` ``100``)`\
-`ilr`` ``<-`` `[`coda_ilr`](https://wep69.github.io/agriCoDA/reference/coda_ilr.md)`(``x``)`\
-\
-[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
-`  site ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`rownames`](https://rdrr.io/r/base/colnames.html)`(``x``)``, ``"centroid"``)``,`\
-`  sand ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``x``[``, ``"sand"``]``, `[`round`](https://rdrr.io/r/base/Round.html)`(``eda``$``center``[[``"sand"``]``]``, ``2``)``)``,`\
-`  silt ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``x``[``, ``"silt"``]``, `[`round`](https://rdrr.io/r/base/Round.html)`(``eda``$``center``[[``"silt"``]``]``, ``2``)``)``,`\
-`  clay ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``x``[``, ``"clay"``]``, `[`round`](https://rdrr.io/r/base/Round.html)`(``eda``$``center``[[``"clay"``]``]``, ``2``)``)``,`\
-`  ilr1 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`round`](https://rdrr.io/r/base/Round.html)`(``ilr``[``, ``1``]``, ``3``)``, ``0``)``,`\
-`  ilr2 ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(`[`round`](https://rdrr.io/r/base/Round.html)`(``ilr``[``, ``2``]``, ``3``)``, ``0``)`\
-`)`\
-[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``part ``=`` `[`rownames`](https://rdrr.io/r/base/colnames.html)`(``eda``$``variation``)``, `[`round`](https://rdrr.io/r/base/Round.html)`(``eda``$``variation``, ``3``)``, check.names ``=`` ``FALSE``)`\
-[`coda_ternary`](https://wep69.github.io/agriCoDA/reference/coda_ternary.md)`(``x``, main ``=`` ``"Soil texture (synthetic samples)"``)`
+``` r
+
+library(agriCoDA)
+
+soil <- read.csv(system.file("extdata", "soil_texture_example.csv", package = "agriCoDA"))
+x <- as.matrix(soil[c("sand", "silt", "clay")])
+rownames(x) <- soil$site
+
+comp <- coda_data(x, units = "%", total = 100)
+audit <- coda_audit(comp)
+eda <- coda_eda(x, total = 100)
+ilr <- coda_ilr(x)
+
+data.frame(
+  site = c(rownames(x), "centroid"),
+  sand = c(x[, "sand"], round(eda$center[["sand"]], 2)),
+  silt = c(x[, "silt"], round(eda$center[["silt"]], 2)),
+  clay = c(x[, "clay"], round(eda$center[["clay"]], 2)),
+  ilr1 = c(round(ilr[, 1], 3), 0),
+  ilr2 = c(round(ilr[, 2], 3), 0)
+)
+data.frame(part = rownames(eda$variation), round(eda$variation, 3), check.names = FALSE)
+coda_ternary(x, main = "Soil texture (synthetic samples)")
+```
 
 **Table 1.** Audited texture samples, ILR coordinates and compositional
 centroid
@@ -196,35 +212,37 @@ ChiPower coordinates against the ILR reference geometry
 ([`coda_transform_benchmark()`](https://wep69.github.io/agriCoDA/reference/coda_transform_benchmark.md)).
 Zero replacement is a sensitivity baseline, not a missingness model.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-\
-`raw`` ``<-`` `[`rbind`](https://rdrr.io/r/base/cbind.html)`(`\
-`  `[`c`](https://rdrr.io/r/base/c.html)`(``A ``=`` ``2``, B ``=`` ``0``, C ``=`` ``5``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``A ``=`` ``4``, B ``=`` ``1``, C ``=`` ``3``)``,`\
-`  `[`c`](https://rdrr.io/r/base/c.html)`(``A ``=`` ``1``, B ``=`` ``4``, C ``=`` ``8``)``, `[`c`](https://rdrr.io/r/base/c.html)`(``A ``=`` ``3``, B ``=`` ``2``, C ``=`` ``1``)``,`\
-`  `[`c`](https://rdrr.io/r/base/c.html)`(``A ``=`` ``0``, B ``=`` ``3``, C ``=`` ``6``)`\
-`)`\
-`zero_map`` ``<-`` `[`coda_zero_audit`](https://wep69.github.io/agriCoDA/reference/coda_zero_audit.md)`(``raw``)`\
-`prepared`` ``<-`` `[`coda_zero_replace`](https://wep69.github.io/agriCoDA/reference/coda_zero_replace.md)`(``raw``, delta ``=`` ``0.01``, mechanism ``=`` ``"rounded"``)`\
-`sensitivity`` ``<-`` `[`coda_zero_sensitivity`](https://wep69.github.io/agriCoDA/reference/coda_zero_sensitivity.md)`(``raw``, `[`c`](https://rdrr.io/r/base/c.html)`(``0.001``, ``0.01``, ``0.05``)``, ``"rounded"``)`\
-`bench`` ``<-`` `[`coda_transform_benchmark`](https://wep69.github.io/agriCoDA/reference/coda_transform_benchmark.md)`(`\
-`  ``prepared``$``composition``,`\
-`  methods ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"ilr"``, ``"clr"``, ``"alr"``, ``"alpha"``, ``"chipower"``)``,`\
-`  powers ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``0.25``, ``0.5``, ``1``)`\
-`)`\
-\
-`sensitivity``$``summary`\
-`bench``$``ranking``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"id"``, ``"method"``, ``"power"``, ``"stress"``, ``"unscaled_error"``, ``"procrustes"``, ``"status"``)``]`\
-\
-[`par`](https://rdrr.io/r/graphics/par.html)`(``mfrow ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``1``, ``2``)``, mar ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``5.2``, ``4.2``, ``3.2``, ``1.2``)``)`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``sensitivity``$``summary``$``delta``, ``sensitivity``$``summary``$``total_variation``,`\
-`     log ``=`` ``"x"``, type ``=`` ``"b"``, pch ``=`` ``19``, col ``=`` ``"#1b6ca8"``, lwd ``=`` ``2``,`\
-`     xlab ``=`` ``"Replacement delta (log scale)"``, ylab ``=`` ``"Total variation"``,`\
-`     main ``=`` ``"Zero-replacement sensitivity"``)`\
-`ok`` ``<-`` ``bench``$``ranking``[``bench``$``ranking``$``status`` ``==`` ``"ok"``, ``]`\
-[`barplot`](https://rdrr.io/r/graphics/barplot.html)`(`[`rev`](https://rdrr.io/r/base/rev.html)`(``ok``$``stress``)``, names.arg ``=`` `[`rev`](https://rdrr.io/r/base/rev.html)`(``ok``$``id``)``, las ``=`` ``2``, cex.names ``=`` ``0.75``,`\
-`        col ``=`` ``"#246B52"``, ylab ``=`` ``"Procrustes stress"``,`\
-`        main ``=`` ``"Distance geometry vs ILR reference"``)`
+``` r
+
+library(agriCoDA)
+
+raw <- rbind(
+  c(A = 2, B = 0, C = 5), c(A = 4, B = 1, C = 3),
+  c(A = 1, B = 4, C = 8), c(A = 3, B = 2, C = 1),
+  c(A = 0, B = 3, C = 6)
+)
+zero_map <- coda_zero_audit(raw)
+prepared <- coda_zero_replace(raw, delta = 0.01, mechanism = "rounded")
+sensitivity <- coda_zero_sensitivity(raw, c(0.001, 0.01, 0.05), "rounded")
+bench <- coda_transform_benchmark(
+  prepared$composition,
+  methods = c("ilr", "clr", "alr", "alpha", "chipower"),
+  powers = c(0.25, 0.5, 1)
+)
+
+sensitivity$summary
+bench$ranking[, c("id", "method", "power", "stress", "unscaled_error", "procrustes", "status")]
+
+par(mfrow = c(1, 2), mar = c(5.2, 4.2, 3.2, 1.2))
+plot(sensitivity$summary$delta, sensitivity$summary$total_variation,
+     log = "x", type = "b", pch = 19, col = "#1b6ca8", lwd = 2,
+     xlab = "Replacement delta (log scale)", ylab = "Total variation",
+     main = "Zero-replacement sensitivity")
+ok <- bench$ranking[bench$ranking$status == "ok", ]
+barplot(rev(ok$stress), names.arg = rev(ok$id), las = 2, cex.names = 0.75,
+        col = "#246B52", ylab = "Procrustes stress",
+        main = "Distance geometry vs ILR reference")
+```
 
 **Table 3.** Sensitivity to multiplicative replacement with `delta` =
 0.001, 0.01 and 0.05 (`sensitivity$summary`).
@@ -286,26 +304,28 @@ k = 2) and checked for subsampling stability
 The biplot displays observation scores and part loadings in the first
 two principal axes.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-\
-`f`` ``<-`` `[`read.csv`](https://rdrr.io/r/utils/read.table.html)`(`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"reference_030.csv"``, package ``=`` ``"agriCoDA"``)``)`\
-`x`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``f``[`[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``, ``"D"``)``]``)`\
-\
-`pca`` ``<-`` `[`coda_pca`](https://wep69.github.io/agriCoDA/reference/coda_pca.md)`(``x``, ncomp ``=`` ``3``)`\
-`cl`` ``<-`` `[`coda_cluster`](https://wep69.github.io/agriCoDA/reference/coda_cluster.md)`(``x``, k ``=`` ``2``, method ``=`` ``"ward"``, seed ``=`` ``42``)`\
-`stab`` ``<-`` `[`coda_cluster_stability`](https://wep69.github.io/agriCoDA/reference/coda_cluster_stability.md)`(``cl``, B ``=`` ``100``, seed ``=`` ``42``)`\
-\
-[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
-`  component ``=`` `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``pca``$``scores``)``,`\
-`  eigenvalue ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(``pca``$``eigenvalues``, ``4``)``,`\
-`  variance_fraction ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(``pca``$``variance_fraction``, ``4``)``,`\
-`  cumulative ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(`[`cumsum`](https://rdrr.io/r/base/cumsum.html)`(``pca``$``variance_fraction``)``, ``4``)`\
-`)`\
-`stab``$``summary`\
-[`coda_biplot`](https://wep69.github.io/agriCoDA/reference/coda_biplot.md)`(``pca``, group ``=`` ``cl``$``cluster``)`\
-[`legend`](https://rdrr.io/r/graphics/legend.html)`(``"topright"``, legend ``=`` `[`paste`](https://rdrr.io/r/base/paste.html)`(``"Cluster"``, `[`sort`](https://rdrr.io/r/base/sort.html)`(`[`unique`](https://rdrr.io/r/base/unique.html)`(``cl``$``cluster``)``)``)``,`\
-`       col ``=`` `[`sort`](https://rdrr.io/r/base/sort.html)`(`[`unique`](https://rdrr.io/r/base/unique.html)`(``cl``$``cluster``)``)``, pch ``=`` ``19``, bty ``=`` ``"n"``)`
+``` r
+
+library(agriCoDA)
+
+f <- read.csv(system.file("extdata", "reference_030.csv", package = "agriCoDA"))
+x <- as.matrix(f[c("A", "B", "C", "D")])
+
+pca <- coda_pca(x, ncomp = 3)
+cl <- coda_cluster(x, k = 2, method = "ward", seed = 42)
+stab <- coda_cluster_stability(cl, B = 100, seed = 42)
+
+data.frame(
+  component = colnames(pca$scores),
+  eigenvalue = round(pca$eigenvalues, 4),
+  variance_fraction = round(pca$variance_fraction, 4),
+  cumulative = round(cumsum(pca$variance_fraction), 4)
+)
+stab$summary
+coda_biplot(pca, group = cl$cluster)
+legend("topright", legend = paste("Cluster", sort(unique(cl$cluster))),
+       col = sort(unique(cl$cluster)), pch = 19, bty = "n")
+```
 
 **Table 5.** PCA eigenvalues and variance fractions in ILR coordinates
 (`pca$eigenvalues`, `pca$variance_fraction`).
@@ -357,33 +377,35 @@ the adjusted compositional centers and
 [`coda_contrasts()`](https://wep69.github.io/agriCoDA/reference/coda_contrasts.md)
 global Hotelling-type contrasts with Holm adjustment.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``404``)`\
-`d`` ``<-`` `[`expand.grid`](https://rdrr.io/r/base/expand.grid.html)`(``trt ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``)``, block ``=`` `[`factor`](https://rdrr.io/r/base/factor.html)`(``1``:``20``)``)`\
-`d``$``id`` ``<-`` `[`seq_len`](https://rdrr.io/r/base/seq.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``d``)``)`\
-`V`` ``<-`` `[`coda_basis`](https://wep69.github.io/agriCoDA/reference/coda_basis.md)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"leaf"``, ``"stem"``, ``"root"``)``)`\
-`z`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``d``)`` ``*`` ``2``, sd ``=`` ``0.5``)``, `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``d``)``, ``2``,`\
-`            dimnames ``=`` `[`list`](https://rdrr.io/r/base/list.html)`(``NULL``, `[`colnames`](https://rdrr.io/r/base/colnames.html)`(``V``)``)``)`\
-`z``[``, ``1``]`` ``<-`` ``z``[``, ``1``]`` ``+`` ``0.5`` ``*`` `[`as.integer`](https://rdrr.io/r/base/integer.html)`(``d``$``trt``)`\
-`Y`` ``<-`` `[`coda_ilr_inv`](https://wep69.github.io/agriCoDA/reference/coda_ilr_inv.md)`(``z``, ``V``, total ``=`` ``100``)`\
-\
-`spec`` ``<-`` `[`coda_design`](https://wep69.github.io/agriCoDA/reference/coda_design.md)`(``d``, ``"DBC"``, ``"trt"``, ``"id"``, block ``=`` ``"block"``)`\
-`fit`` ``<-`` `[`coda_experiment`](https://wep69.github.io/agriCoDA/reference/coda_experiment.md)`(``Y``, ``spec``, total ``=`` ``100``)`\
-`man`` ``<-`` `[`coda_manova`](https://wep69.github.io/agriCoDA/reference/coda_manova.md)`(``fit``, test ``=`` ``"Pillai"``)`\
-`means`` ``<-`` `[`coda_emmeans`](https://wep69.github.io/agriCoDA/reference/coda_emmeans.md)`(``fit``, ``spec``$``data``, group ``=`` ``spec``$``data``$``trt``)`\
-`contr`` ``<-`` `[`coda_contrasts`](https://wep69.github.io/agriCoDA/reference/coda_contrasts.md)`(``means``, adjust ``=`` ``"holm"``)`\
-\
-`man``$``table`\
-[`round`](https://rdrr.io/r/base/Round.html)`(``means``$``centers``, ``2``)`\
-`contr``$``table`\
-\
-`trt_cols`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"#1b9e77"``, ``"#d95f02"``, ``"#7570b3"``)`\
-`xy`` ``<-`` `[`coda_ternary`](https://wep69.github.io/agriCoDA/reference/coda_ternary.md)`(``means``$``centers``, col ``=`` ``trt_cols``, pch ``=`` ``19``, cex ``=`` ``1.8``,`\
-`                   main ``=`` ``"Adjusted treatment centers (RCBD, total = 100)"``)`\
-[`text`](https://rdrr.io/r/graphics/text.html)`(``xy``, labels ``=`` `[`rownames`](https://rdrr.io/r/base/colnames.html)`(``means``$``centers``)``, pos ``=`` ``3``, font ``=`` ``2``)`\
-[`legend`](https://rdrr.io/r/graphics/legend.html)`(``"topright"``, legend ``=`` `[`levels`](https://rdrr.io/r/base/levels.html)`(``d``$``trt``)``, col ``=`` ``trt_cols``, pch ``=`` ``19``, bty ``=`` ``"n"``)`
+``` r
+
+library(agriCoDA)
+
+set.seed(404)
+d <- expand.grid(trt = factor(c("A", "B", "C")), block = factor(1:20))
+d$id <- seq_len(nrow(d))
+V <- coda_basis(c("leaf", "stem", "root"))
+z <- matrix(rnorm(nrow(d) * 2, sd = 0.5), nrow(d), 2,
+            dimnames = list(NULL, colnames(V)))
+z[, 1] <- z[, 1] + 0.5 * as.integer(d$trt)
+Y <- coda_ilr_inv(z, V, total = 100)
+
+spec <- coda_design(d, "DBC", "trt", "id", block = "block")
+fit <- coda_experiment(Y, spec, total = 100)
+man <- coda_manova(fit, test = "Pillai")
+means <- coda_emmeans(fit, spec$data, group = spec$data$trt)
+contr <- coda_contrasts(means, adjust = "holm")
+
+man$table
+round(means$centers, 2)
+contr$table
+
+trt_cols <- c("#1b9e77", "#d95f02", "#7570b3")
+xy <- coda_ternary(means$centers, col = trt_cols, pch = 19, cex = 1.8,
+                   main = "Adjusted treatment centers (RCBD, total = 100)")
+text(xy, labels = rownames(means$centers), pos = 3, font = 2)
+legend("topright", legend = levels(d$trt), col = trt_cols, pch = 19, bty = "n")
+```
 
 **Table 7.** Pillai MANOVA table for the fixed model
 `leaf/stem/root ~ block + trt` (`man$table`; sequential type I sums of
@@ -446,42 +468,44 @@ on three target locations, and by spatial cross-validation that holds
 out entire x-bands
 ([`coda_spatial_cv()`](https://wep69.github.io/agriCoDA/reference/coda_spatial_cv.md)).
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-\
-`f`` ``<-`` `[`read.csv`](https://rdrr.io/r/utils/read.table.html)`(`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"reference_070.csv"``, package ``=`` ``"agriCoDA"``)``)`\
-`x`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``f``[`[`c`](https://rdrr.io/r/base/c.html)`(``"A"``, ``"B"``, ``"C"``)``]``)`\
-`xy`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``f``[`[`c`](https://rdrr.io/r/base/c.html)`(``"x"``, ``"y"``)``]``)`\
-\
-`vg`` ``<-`` `[`coda_variogram`](https://wep69.github.io/agriCoDA/reference/coda_variogram.md)`(``x``, ``xy``, breaks ``=`` `[`seq`](https://rdrr.io/r/base/seq.html)`(``0``, ``10``, by ``=`` ``2.5``)``)`\
-`fit`` ``<-`` `[`coda_kriging`](https://wep69.github.io/agriCoDA/reference/coda_kriging.md)`(``x``, ``xy``, range ``=`` ``3``, nugget ``=`` ``0.1``)`\
-\
-`grid`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(`[`expand.grid`](https://rdrr.io/r/base/expand.grid.html)`(`\
-`  x ``=`` `[`seq`](https://rdrr.io/r/base/seq.html)`(`[`min`](https://rdrr.io/r/base/Extremes.html)`(``xy``[``, ``1``]``)``, `[`max`](https://rdrr.io/r/base/Extremes.html)`(``xy``[``, ``1``]``)``, length.out ``=`` ``40``)``,`\
-`  y ``=`` `[`seq`](https://rdrr.io/r/base/seq.html)`(`[`min`](https://rdrr.io/r/base/Extremes.html)`(``xy``[``, ``2``]``)``, `[`max`](https://rdrr.io/r/base/Extremes.html)`(``xy``[``, ``2``]``)``, length.out ``=`` ``32``)`\
-`)``)`\
-`pred_grid`` ``<-`` `[`predict`](https://rdrr.io/r/stats/predict.html)`(``fit``, ``grid``, joint ``=`` ``TRUE``)`\
-\
-`targets`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(`[`read.csv`](https://rdrr.io/r/utils/read.table.html)`(`\
-`  `[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``, ``"reference_070_expected.csv"``, package ``=`` ``"agriCoDA"``)`\
-`)``[`[`c`](https://rdrr.io/r/base/c.html)`(``"x"``, ``"y"``)``]``)`\
-`pred_sites`` ``<-`` `[`predict`](https://rdrr.io/r/stats/predict.html)`(``fit``, ``targets``, joint ``=`` ``TRUE``)`\
-\
-`spatial_groups`` ``<-`` `[`cut`](https://rdrr.io/r/base/cut.html)`(``xy``[``, ``1``]``, `[`quantile`](https://rdrr.io/r/stats/quantile.html)`(``xy``[``, ``1``]``, `[`seq`](https://rdrr.io/r/base/seq.html)`(``0``, ``1``, length.out ``=`` ``4``)``)``,`\
-`                      include.lowest ``=`` ``TRUE``)`\
-`cv`` ``<-`` `[`coda_spatial_cv`](https://wep69.github.io/agriCoDA/reference/coda_spatial_cv.md)`(``x``, ``xy``, ``spatial_groups``, range ``=`` ``3``, nugget ``=`` ``0.1``)`\
-\
-`vg``$``table`\
-[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`\
-`  target ``=`` `[`seq_len`](https://rdrr.io/r/base/seq.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``targets``)``)``,`\
-`  `[`round`](https://rdrr.io/r/base/Round.html)`(``pred_sites``$``center``, ``3``)``,`\
-`  variance_factor ``=`` `[`round`](https://rdrr.io/r/base/Round.html)`(``pred_sites``$``variance_factor``, ``3``)`\
-`)`\
-`cv``$``rmse`\
-`cv``$``by_group`\
-\
-[`coda_map`](https://wep69.github.io/agriCoDA/reference/coda_map.md)`(``pred_grid``, part ``=`` ``"C"``)`\
-[`points`](https://rdrr.io/r/graphics/points.html)`(``xy``, pch ``=`` ``3``, cex ``=`` ``0.7``)`
+``` r
+
+library(agriCoDA)
+
+f <- read.csv(system.file("extdata", "reference_070.csv", package = "agriCoDA"))
+x <- as.matrix(f[c("A", "B", "C")])
+xy <- as.matrix(f[c("x", "y")])
+
+vg <- coda_variogram(x, xy, breaks = seq(0, 10, by = 2.5))
+fit <- coda_kriging(x, xy, range = 3, nugget = 0.1)
+
+grid <- as.matrix(expand.grid(
+  x = seq(min(xy[, 1]), max(xy[, 1]), length.out = 40),
+  y = seq(min(xy[, 2]), max(xy[, 2]), length.out = 32)
+))
+pred_grid <- predict(fit, grid, joint = TRUE)
+
+targets <- as.matrix(read.csv(
+  system.file("extdata", "reference_070_expected.csv", package = "agriCoDA")
+)[c("x", "y")])
+pred_sites <- predict(fit, targets, joint = TRUE)
+
+spatial_groups <- cut(xy[, 1], quantile(xy[, 1], seq(0, 1, length.out = 4)),
+                      include.lowest = TRUE)
+cv <- coda_spatial_cv(x, xy, spatial_groups, range = 3, nugget = 0.1)
+
+vg$table
+data.frame(
+  target = seq_len(nrow(targets)),
+  round(pred_sites$center, 3),
+  variance_factor = round(pred_sites$variance_factor, 3)
+)
+cv$rmse
+cv$by_group
+
+coda_map(pred_grid, part = "C")
+points(xy, pch = 3, cex = 0.7)
+```
 
 **Table 10.** Trace variogram of the 16 synthetic sites (`vg$table`).
 
@@ -610,8 +634,10 @@ enabled during validation (63 chunks, 0 errors or warnings).
 - **Walter Esfrain Pereira** — author, maintainer, copyright holder
   (ORCID `0000-0003-1085-0191`, e-mail `walterufpb@yahoo.com.br`)
 
-\
-[`citation`](https://rdrr.io/r/utils/citation.html)`(``"agriCoDA"``)`
+``` r
+
+citation("agriCoDA")
+```
 
 ## License
 

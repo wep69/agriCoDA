@@ -85,12 +85,14 @@ After this tutorial the reader should be able to:
 | Real data | Does the workflow match the measurement and sampling process? | [`coda_size_shape()`](https://wep69.github.io/agriCoDA/reference/coda_size_shape.md), [`coda_eda()`](https://wep69.github.io/agriCoDA/reference/coda_eda.md) | Case studies |
 | Reproduction | What evidence supports this result? | [`coda_assumption_audit()`](https://wep69.github.io/agriCoDA/reference/coda_assumption_audit.md), [`coda_report()`](https://wep69.github.io/agriCoDA/reference/coda_report.md) | Validation |
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-[`packageVersion`](https://rdrr.io/r/utils/packageDescription.html)`(``"agriCoDA"``)`\
-`registry`` ``<-`` `[`coda_methods`](https://wep69.github.io/agriCoDA/reference/coda_methods.md)`(``)`\
-[`table`](https://rdrr.io/r/base/table.html)`(``registry``$``module``)`\
-[`coda_methods`](https://wep69.github.io/agriCoDA/reference/coda_methods.md)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"geometry"``, ``"transformations"``)``)`
+``` r
+
+library(agriCoDA)
+packageVersion("agriCoDA")
+registry <- coda_methods()
+table(registry$module)
+coda_methods(c("geometry", "transformations"))
+```
 
 Optional methods delegate estimation to packages such as MASS, vegan,
 pls, DirichletReg, nnet, nlme, posterior, ranger, xgboost and e1071.
@@ -1135,24 +1137,26 @@ PCA are appropriate for descriptive logratio structure. The example also
 creates a deliberately modified copy to investigate what a rounded zero
 would do; it must not be represented as the original dataset.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-`soil`` ``<-`` `[`read.csv`](https://rdrr.io/r/utils/read.table.html)`(`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``,``"soil_texture_example.csv"``,package``=``"agriCoDA"``)``)`\
-`parts`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"sand"``,``"silt"``,``"clay"``)`\
-`x`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``soil``[``parts``]``)``; `[`rownames`](https://rdrr.io/r/base/colnames.html)`(``x``)`` ``<-`` ``soil``$``site`\
-`obj`` ``<-`` `[`coda_data`](https://wep69.github.io/agriCoDA/reference/coda_data.md)`(``soil``,parts``=``parts``,total``=``100``,units``=``"%"``)`\
-`audit`` ``<-`` `[`coda_audit`](https://wep69.github.io/agriCoDA/reference/coda_audit.md)`(``obj``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``audit``)`\
-`ed`` ``<-`` `[`coda_eda`](https://wep69.github.io/agriCoDA/reference/coda_eda.md)`(``x``,total``=``100``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``ed``$``center``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``ed``$``variation``)`\
-`z`` ``<-`` `[`coda_ilr`](https://wep69.github.io/agriCoDA/reference/coda_ilr.md)`(``x``)``;`[`stopifnot`](https://rdrr.io/r/base/stopifnot.html)`(`[`all`](https://rdrr.io/r/base/all.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(`[`rowSums`](https://rdrr.io/r/base/colSums.html)`(`[`coda_ilr_inv`](https://wep69.github.io/agriCoDA/reference/coda_ilr_inv.md)`(``z``,total``=``100``)``)``-``100``)``<``1e-10``)``)`\
-`p`` ``<-`` `[`coda_pca`](https://wep69.github.io/agriCoDA/reference/coda_pca.md)`(``x``,ncomp``=``2``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``p``$``variance_fraction``)`\
-[`coda_ternary`](https://wep69.github.io/agriCoDA/reference/coda_ternary.md)`(``x``,main``=``"Synthetic texture samples"``)`\
-[`coda_biplot`](https://wep69.github.io/agriCoDA/reference/coda_biplot.md)`(``p``)`\
-`cl`` ``<-`` `[`coda_cluster`](https://wep69.github.io/agriCoDA/reference/coda_cluster.md)`(``x``,k``=``2``,method``=``"ward"``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``cl``$``centers``)`\
-`raw`` ``<-`` ``x``;``raw``[``1``,``"clay"``]`` ``<-`` ``0`\
-`zs`` ``<-`` `[`coda_zero_sensitivity`](https://wep69.github.io/agriCoDA/reference/coda_zero_sensitivity.md)`(``raw``,`[`c`](https://rdrr.io/r/base/c.html)`(``.001``,``.01``,``.03``)``,``"rounded"``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``zs``$``summary``)`\
-`path`` ``<-`` `[`tempfile`](https://rdrr.io/r/base/tempfile.html)`(``fileext``=``".html"``)`\
-[`coda_report`](https://wep69.github.io/agriCoDA/reference/coda_report.md)`(`[`list`](https://rdrr.io/r/base/list.html)`(``Question``=``"Relative texture, descriptive synthetic example"``,Audit``=``audit``,Center``=``ed``$``center``,Variation``=``ed``$``variation``,PCA``=``p``$``variance_fraction``,Cluster_centers``=``cl``$``centers``,Zero_sensitivity``=``zs``$``summary``)``,``path``,title``=``"Soil texture workflow"``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(``path``)`
+``` r
+
+library(agriCoDA)
+soil <- read.csv(system.file("extdata","soil_texture_example.csv",package="agriCoDA"))
+parts <- c("sand","silt","clay")
+x <- as.matrix(soil[parts]); rownames(x) <- soil$site
+obj <- coda_data(soil,parts=parts,total=100,units="%")
+audit <- coda_audit(obj);print(audit)
+ed <- coda_eda(x,total=100);print(ed$center);print(ed$variation)
+z <- coda_ilr(x);stopifnot(all(abs(rowSums(coda_ilr_inv(z,total=100))-100)<1e-10))
+p <- coda_pca(x,ncomp=2);print(p$variance_fraction)
+coda_ternary(x,main="Synthetic texture samples")
+coda_biplot(p)
+cl <- coda_cluster(x,k=2,method="ward");print(cl$centers)
+raw <- x;raw[1,"clay"] <- 0
+zs <- coda_zero_sensitivity(raw,c(.001,.01,.03),"rounded");print(zs$summary)
+path <- tempfile(fileext=".html")
+coda_report(list(Question="Relative texture, descriptive synthetic example",Audit=audit,Center=ed$center,Variation=ed$variation,PCA=p$variance_fraction,Cluster_centers=cl$centers,Zero_sensitivity=zs$summary),path,title="Soil texture workflow")
+print(path)
+```
 
 Interpret the center and variation in terms of ratios. A four-row
 teaching dataset does not support a claim of a stable soil typology; the
@@ -1177,30 +1181,32 @@ common residual covariance. Compare the reduced block-only model with
 the full treatment model, then examine planned pairwise contrasts and a
 separately justified relevance margin.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``404``)`\
-`d`` ``<-`` `[`expand.grid`](https://rdrr.io/r/base/expand.grid.html)`(``trt``=`[`factor`](https://rdrr.io/r/base/factor.html)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"A"``,``"B"``,``"C"``)``)``,block``=`[`factor`](https://rdrr.io/r/base/factor.html)`(``1``:``20``)``)``;``d``$``id``<-`[`seq_len`](https://rdrr.io/r/base/seq.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``d``)``)`\
-`V`` ``<-`` `[`coda_basis`](https://wep69.github.io/agriCoDA/reference/coda_basis.md)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"leaf"``,``"stem"``,``"root"``)``)`\
-`z`` ``<-`` `[`matrix`](https://rdrr.io/r/base/matrix.html)`(`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``d``)``*``2``,sd``=``.5``)``,`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``d``)``,``2``,dimnames``=`[`list`](https://rdrr.io/r/base/list.html)`(``NULL``,`[`colnames`](https://rdrr.io/r/base/colnames.html)`(``V``)``)``)`\
-`z``[``,``1``]`` ``<-`` ``z``[``,``1``]``+``.5``*`[`as.integer`](https://rdrr.io/r/base/integer.html)`(``d``$``trt``)`\
-`Y`` ``<-`` `[`coda_ilr_inv`](https://wep69.github.io/agriCoDA/reference/coda_ilr_inv.md)`(``z``,``V``,total``=``100``)`\
-`spec`` ``<-`` `[`coda_design`](https://wep69.github.io/agriCoDA/reference/coda_design.md)`(``d``,``"DBC"``,``"trt"``,``"id"``,block``=``"block"``)`\
-`fit`` ``<-`` `[`coda_experiment`](https://wep69.github.io/agriCoDA/reference/coda_experiment.md)`(``Y``,``spec``,total``=``100``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_assumption_audit`](https://wep69.github.io/agriCoDA/reference/coda_assumption_audit.md)`(``Y``,design``=``spec``)``)``;`[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_model_diagnostics`](https://wep69.github.io/agriCoDA/reference/coda_model_diagnostics.md)`(``fit``)``)`\
-`red`` ``<-`` `[`coda_logistic_regression`](https://wep69.github.io/agriCoDA/reference/coda_logistic_regression.md)`(``Y``,``spec``$``data``,``~``block``,total``=``100``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_model_compare`](https://wep69.github.io/agriCoDA/reference/coda_model_compare.md)`(``red``,``fit``,test``=``"Pillai"``)``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_manova`](https://wep69.github.io/agriCoDA/reference/coda_manova.md)`(``fit``,test``=``"Pillai"``)``)`\
-`means`` ``<-`` `[`coda_emmeans`](https://wep69.github.io/agriCoDA/reference/coda_emmeans.md)`(``fit``,``spec``$``data``,group``=``spec``$``data``$``trt``)`\
-`cc`` ``<-`` `[`coda_contrasts`](https://wep69.github.io/agriCoDA/reference/coda_contrasts.md)`(``means``,adjust``=``"holm"``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``means``$``centers``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``cc``$``table``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``cc``$``clr_difference``)`\
-`pa`` ``<-`` ``means``$``centers``[``1``,,drop``=``FALSE``]``; ``pb`` ``<-`` ``means``$``centers``[``2``,,drop``=``FALSE``]``; `[`rownames`](https://rdrr.io/r/base/colnames.html)`(``pb``)`` ``<-`` `[`rownames`](https://rdrr.io/r/base/colnames.html)`(``pa``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_relevance`](https://wep69.github.io/agriCoDA/reference/coda_relevance.md)`(``pa``,``pb``,threshold``=``.3``)``)`\
-[`coda_ternary`](https://wep69.github.io/agriCoDA/reference/coda_ternary.md)`(``Y``,col``=`[`as.integer`](https://rdrr.io/r/base/integer.html)`(``d``$``trt``)``,main``=``"Synthetic randomized block allocation"``)`\
-`# A scalar equivalence illustration, distinct from the joint contrast above.`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_equivalence`](https://wep69.github.io/agriCoDA/reference/coda_equivalence.md)`(``.15``,``.5``,se``=``.1``,df``=``30``)``)`\
-`path``<-`[`tempfile`](https://rdrr.io/r/base/tempfile.html)`(``fileext``=``".html"``)`\
-[`coda_report`](https://wep69.github.io/agriCoDA/reference/coda_report.md)`(`[`list`](https://rdrr.io/r/base/list.html)`(``Design``=``"Synthetic complete blocks"``,Diagnostics``=`[`coda_model_diagnostics`](https://wep69.github.io/agriCoDA/reference/coda_model_diagnostics.md)`(``fit``)``,Centers``=``means``$``centers``,Contrasts``=``cc``$``table``,Limits``=``"Relative allocation only; independent Gaussian fixed model assumed."``)``,``path``,title``=``"Biomass allocation experiment"``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(``path``)`
+``` r
+
+library(agriCoDA)
+set.seed(404)
+d <- expand.grid(trt=factor(c("A","B","C")),block=factor(1:20));d$id<-seq_len(nrow(d))
+V <- coda_basis(c("leaf","stem","root"))
+z <- matrix(rnorm(nrow(d)*2,sd=.5),nrow(d),2,dimnames=list(NULL,colnames(V)))
+z[,1] <- z[,1]+.5*as.integer(d$trt)
+Y <- coda_ilr_inv(z,V,total=100)
+spec <- coda_design(d,"DBC","trt","id",block="block")
+fit <- coda_experiment(Y,spec,total=100)
+print(coda_assumption_audit(Y,design=spec));print(coda_model_diagnostics(fit))
+red <- coda_logistic_regression(Y,spec$data,~block,total=100)
+print(coda_model_compare(red,fit,test="Pillai"))
+print(coda_manova(fit,test="Pillai"))
+means <- coda_emmeans(fit,spec$data,group=spec$data$trt)
+cc <- coda_contrasts(means,adjust="holm");print(means$centers);print(cc$table);print(cc$clr_difference)
+pa <- means$centers[1,,drop=FALSE]; pb <- means$centers[2,,drop=FALSE]; rownames(pb) <- rownames(pa)
+print(coda_relevance(pa,pb,threshold=.3))
+coda_ternary(Y,col=as.integer(d$trt),main="Synthetic randomized block allocation")
+# A scalar equivalence illustration, distinct from the joint contrast above.
+print(coda_equivalence(.15,.5,se=.1,df=30))
+path<-tempfile(fileext=".html")
+coda_report(list(Design="Synthetic complete blocks",Diagnostics=coda_model_diagnostics(fit),Centers=means$centers,Contrasts=cc$table,Limits="Relative allocation only; independent Gaussian fixed model assumed."),path,title="Biomass allocation experiment")
+print(path)
+```
 
 The scalar equivalence example has hypothetical inputs and is not an
 equivalence result for the fitted experiment. For joint equivalence, use
@@ -1226,22 +1232,24 @@ predictions. All preprocessing and model selection is performed within
 the training data by the native nested interface. We report pooled
 out-of-fold errors, not the training fit of the final model.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-`f`` ``<-`` `[`read.csv`](https://rdrr.io/r/utils/read.table.html)`(`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``,``"reference_060.csv"``,package``=``"agriCoDA"``)``)`\
-`x`` ``<-`` `[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``f``[`[`c`](https://rdrr.io/r/base/c.html)`(``"A"``,``"B"``,``"C"``,``"D"``,``"E"``)``]``)``;``y``<-``f``$``y`\
-`g`` ``<-`` `[`rep`](https://rdrr.io/r/base/rep.html)`(`[`seq_len`](https://rdrr.io/r/base/seq.html)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``x``)``/``4``)``,each``=``4``)`\
-`folds`` ``<-`` `[`coda_grouped_cv`](https://wep69.github.io/agriCoDA/reference/coda_grouped_cv.md)`(`[`nrow`](https://rdrr.io/r/base/nrow.html)`(``x``)``,``g``,k``=``3``,seed``=``17``)`\
-[`stopifnot`](https://rdrr.io/r/base/stopifnot.html)`(`[`all`](https://rdrr.io/r/base/all.html)`(`[`vapply`](https://rdrr.io/r/base/lapply.html)`(``folds``,``function``(``k``)`[`length`](https://rdrr.io/r/base/length.html)`(`[`intersect`](https://rdrr.io/r/base/sets.html)`(``g``[``k``$``train``]``,``g``[``k``$``test``]``)``)``==``0L``,`[`logical`](https://rdrr.io/r/base/logical.html)`(``1``)``)``)``)`\
-`models`` ``<-`` `[`list`](https://rdrr.io/r/base/list.html)`(``ridge``=`[`list`](https://rdrr.io/r/base/list.html)`(``method``=``"ridge"``,params``=`[`list`](https://rdrr.io/r/base/list.html)`(``lambda``=``.1``)``)``,elastic``=`[`list`](https://rdrr.io/r/base/list.html)`(``method``=``"logcontrast"``,params``=`[`list`](https://rdrr.io/r/base/list.html)`(``lambda``=``.08``,alpha``=``.5``)``)``,balance``=`[`list`](https://rdrr.io/r/base/list.html)`(``method``=``"balance"``,params``=`[`list`](https://rdrr.io/r/base/list.html)`(``max_size``=``3``,complexity``=``.02``)``)``)`\
-`cv`` ``<-`` `[`coda_nested_cv`](https://wep69.github.io/agriCoDA/reference/coda_nested_cv.md)`(``x``,``y``,``models``,group``=``g``,outer_folds``=``folds``,inner_k``=``2``,refit``=``TRUE``,seed``=``19``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(``cv``$``metrics``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``cv``$``chosen``)``;`[`print`](https://rdrr.io/r/base/print.html)`(`[`head`](https://rdrr.io/r/utils/head.html)`(``cv``$``predictions``)``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``cv``$``history``[[``1``]``]``$``selected_parts``)`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``cv``$``predictions``$``observed``,``cv``$``predictions``$``predicted``,xlab``=``"Synthetic observed response"``,ylab``=``"Out-of-fold prediction"``,pch``=``19``)``;`[`abline`](https://rdrr.io/r/graphics/abline.html)`(``0``,``1``,lty``=``2``)`\
-`# A relative scenario on the final refit, not causal evidence.`\
-`if``(`[`inherits`](https://rdrr.io/r/base/class.html)`(``cv``$``final_model``,``"agri_coda_ml"``)``)`` ``{`\
-`  ``selected`` ``<-`` ``cv``$``final_model``$``recipe``$``parts``[``1``]`\
-`  `[`print`](https://rdrr.io/r/base/print.html)`(`[`head`](https://rdrr.io/r/utils/head.html)`(`[`coda_model_explain`](https://wep69.github.io/agriCoDA/reference/coda_model_explain.md)`(``cv``$``final_model``,``x``[``1``:``4``,,drop``=``FALSE``]``,``selected``)``$``table``)``)`\
-`}`
+``` r
+
+library(agriCoDA)
+f <- read.csv(system.file("extdata","reference_060.csv",package="agriCoDA"))
+x <- as.matrix(f[c("A","B","C","D","E")]);y<-f$y
+g <- rep(seq_len(nrow(x)/4),each=4)
+folds <- coda_grouped_cv(nrow(x),g,k=3,seed=17)
+stopifnot(all(vapply(folds,function(k)length(intersect(g[k$train],g[k$test]))==0L,logical(1))))
+models <- list(ridge=list(method="ridge",params=list(lambda=.1)),elastic=list(method="logcontrast",params=list(lambda=.08,alpha=.5)),balance=list(method="balance",params=list(max_size=3,complexity=.02)))
+cv <- coda_nested_cv(x,y,models,group=g,outer_folds=folds,inner_k=2,refit=TRUE,seed=19)
+print(cv$metrics);print(cv$chosen);print(head(cv$predictions));print(cv$history[[1]]$selected_parts)
+plot(cv$predictions$observed,cv$predictions$predicted,xlab="Synthetic observed response",ylab="Out-of-fold prediction",pch=19);abline(0,1,lty=2)
+# A relative scenario on the final refit, not causal evidence.
+if(inherits(cv$final_model,"agri_coda_ml")) {
+  selected <- cv$final_model$recipe$parts[1]
+  print(head(coda_model_explain(cv$final_model,x[1:4,,drop=FALSE],selected)$table))
+}
+```
 
 The out-of-fold predictions are the appropriate data for estimating the
 performance of the complete selection procedure. A new observation may
@@ -1266,21 +1274,23 @@ are interpolation to specified locations and forecasting future regular
 time steps. Each is evaluated in a matching geometry and validation
 scheme.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-`f`` ``<-`` `[`read.csv`](https://rdrr.io/r/utils/read.table.html)`(`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``,``"reference_070.csv"``,package``=``"agriCoDA"``)``)``;``x``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``f``[`[`c`](https://rdrr.io/r/base/c.html)`(``"A"``,``"B"``,``"C"``)``]``)``;``xy``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``f``[`[`c`](https://rdrr.io/r/base/c.html)`(``"x"``,``"y"``)``]``)`\
-`e`` ``<-`` `[`read.csv`](https://rdrr.io/r/utils/read.table.html)`(`[`system.file`](https://rdrr.io/r/base/system.file.html)`(``"extdata"``,``"reference_070_expected.csv"``,package``=``"agriCoDA"``)``)``;``targets``<-`[`as.matrix`](https://rdrr.io/r/base/matrix.html)`(``e``[`[`c`](https://rdrr.io/r/base/c.html)`(``"x"``,``"y"``)``]``)`\
-`vg`` ``<-`` `[`coda_variogram`](https://wep69.github.io/agriCoDA/reference/coda_variogram.md)`(``x``,``xy``,breaks``=`[`seq`](https://rdrr.io/r/base/seq.html)`(``0``,``15``,by``=``2.5``)``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``vg``$``table``)`\
-`sp`` ``<-`` `[`coda_kriging`](https://wep69.github.io/agriCoDA/reference/coda_kriging.md)`(``x``,``xy``,range``=``3``,nugget``=``.1``)``;``pr``<-`[`predict`](https://rdrr.io/r/stats/predict.html)`(``sp``,``targets``,joint``=``TRUE``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``pr``$``center``)``;`[`coda_map`](https://wep69.github.io/agriCoDA/reference/coda_map.md)`(``pr``,``"C"``)`\
-`ss`` ``<-`` `[`coda_spatial_simulate`](https://wep69.github.io/agriCoDA/reference/coda_spatial_simulate.md)`(``sp``,``targets``,B``=``100``,seed``=``707``)``;`[`print`](https://rdrr.io/r/base/print.html)`(`[`apply`](https://rdrr.io/r/base/apply.html)`(``ss``[``,,``"C"``]``,``2``,``quantile``,`[`c`](https://rdrr.io/r/base/c.html)`(``.025``,``.975``)``)``)`\
-`g`` ``<-`` `[`cut`](https://rdrr.io/r/base/cut.html)`(``xy``[``,``1``]``,`[`quantile`](https://rdrr.io/r/stats/quantile.html)`(``xy``[``,``1``]``,`[`seq`](https://rdrr.io/r/base/seq.html)`(``0``,``1``,length.out``=``4``)``)``,include.lowest``=``TRUE``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_spatial_cv`](https://wep69.github.io/agriCoDA/reference/coda_spatial_cv.md)`(``x``,``xy``,``g``,range``=``3``,nugget``=``.1``)``$``rmse``)`\
-[`set.seed`](https://rdrr.io/r/base/Random.html)`(``707``)``;``V``<-`[`coda_basis`](https://wep69.github.io/agriCoDA/reference/coda_basis.md)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"A"``,``"B"``,``"C"``)``)``;``z``<-`[`matrix`](https://rdrr.io/r/base/matrix.html)`(``0``,``64``,``2``,dimnames``=`[`list`](https://rdrr.io/r/base/list.html)`(``NULL``,`[`colnames`](https://rdrr.io/r/base/colnames.html)`(``V``)``)``)`\
-`for``(``i`` ``in`` ``2``:``64``)``z``[``i``,``]``<-``.5``*``z``[``i``-``1``,``]``+`[`rnorm`](https://rdrr.io/r/stats/Normal.html)`(``2``,sd``=``.3``)`\
-`ts`` ``<-`` `[`coda_ts`](https://wep69.github.io/agriCoDA/reference/coda_ts.md)`(`[`coda_ilr_inv`](https://wep69.github.io/agriCoDA/reference/coda_ilr_inv.md)`(``z``,``V``)``,``1``:``64``)``;``varfit``<-`[`coda_dynamic`](https://wep69.github.io/agriCoDA/reference/coda_dynamic.md)`(``ts``,lag``=``2``,lambda``=``1``,shrinkage``=``.1``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(``varfit``$``spectral_radius``)``;``fc``<-`[`coda_forecast`](https://wep69.github.io/agriCoDA/reference/coda_forecast.md)`(``varfit``,h``=``6``,B``=``100``,seed``=``707``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``fc``$``center``)`\
-[`print`](https://rdrr.io/r/base/print.html)`(`[`coda_temporal_cv`](https://wep69.github.io/agriCoDA/reference/coda_temporal_cv.md)`(``ts``,initial``=``32``,h``=``2``,lag``=``2``,lambda``=``1``)``$``rmse``)`\
-`w``<-`[`coda_wavelet`](https://wep69.github.io/agriCoDA/reference/coda_wavelet.md)`(``ts``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``w``$``energy``)``;`[`stopifnot`](https://rdrr.io/r/base/stopifnot.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(`[`sum`](https://rdrr.io/r/base/sum.html)`(``w``$``energy``)``+``w``$``approximation_energy``-``w``$``total_energy``)``<``1e-8``)`
+``` r
+
+library(agriCoDA)
+f <- read.csv(system.file("extdata","reference_070.csv",package="agriCoDA"));x<-as.matrix(f[c("A","B","C")]);xy<-as.matrix(f[c("x","y")])
+e <- read.csv(system.file("extdata","reference_070_expected.csv",package="agriCoDA"));targets<-as.matrix(e[c("x","y")])
+vg <- coda_variogram(x,xy,breaks=seq(0,15,by=2.5));print(vg$table)
+sp <- coda_kriging(x,xy,range=3,nugget=.1);pr<-predict(sp,targets,joint=TRUE);print(pr$center);coda_map(pr,"C")
+ss <- coda_spatial_simulate(sp,targets,B=100,seed=707);print(apply(ss[,,"C"],2,quantile,c(.025,.975)))
+g <- cut(xy[,1],quantile(xy[,1],seq(0,1,length.out=4)),include.lowest=TRUE)
+print(coda_spatial_cv(x,xy,g,range=3,nugget=.1)$rmse)
+set.seed(707);V<-coda_basis(c("A","B","C"));z<-matrix(0,64,2,dimnames=list(NULL,colnames(V)))
+for(i in 2:64)z[i,]<-.5*z[i-1,]+rnorm(2,sd=.3)
+ts <- coda_ts(coda_ilr_inv(z,V),1:64);varfit<-coda_dynamic(ts,lag=2,lambda=1,shrinkage=.1)
+print(varfit$spectral_radius);fc<-coda_forecast(varfit,h=6,B=100,seed=707);print(fc$center)
+print(coda_temporal_cv(ts,initial=32,h=2,lag=2,lambda=1)$rmse)
+w<-coda_wavelet(ts);print(w$energy);stopifnot(abs(sum(w$energy)+w$approximation_energy-w$total_energy)<1e-8)
+```
 
 For a real site survey, justify the coordinate projection, variogram
 model and range, and use an external or nested fit if range is
@@ -1304,17 +1314,19 @@ include independent replicates and record process variables, batch and
 observed response units. The final optimization is a finite grid, not
 proof of a continuous global optimum.
 
-\
-[`library`](https://rdrr.io/r/base/library.html)`(`[`agriCoDA`](https://wep69.github.io/agriCoDA/)`)`\
-`g`` ``<-`` `[`coda_mixture_design`](https://wep69.github.io/agriCoDA/reference/coda_mixture_design.md)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"Compost"``,``"Soil"``,``"Sand"``)``,degree``=``4``)`\
-`y`` ``<-`` `[`drop`](https://rdrr.io/r/base/drop.html)`(``g`[`%*%`](https://rdrr.io/r/base/matmult.html)[`c`](https://rdrr.io/r/base/c.html)`(``2``,``3``,``4``)``)``+``8``*``g``[``,``"Compost"``]``*``g``[``,``"Soil"``]`\
-`m`` ``<-`` `[`coda_mixture_regression`](https://wep69.github.io/agriCoDA/reference/coda_mixture_regression.md)`(``g``,``y``,degree``=``2``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``m``$``coefficients``)`\
-[`stopifnot`](https://rdrr.io/r/base/stopifnot.html)`(`[`max`](https://rdrr.io/r/base/Extremes.html)`(`[`abs`](https://rdrr.io/r/base/MathFun.html)`(`[`predict`](https://rdrr.io/r/stats/predict.html)`(``m``,``g``)``-``y``)``)``<``1e-8``)`\
-`cand`` ``<-`` `[`coda_mixture_design`](https://wep69.github.io/agriCoDA/reference/coda_mixture_design.md)`(`[`colnames`](https://rdrr.io/r/base/colnames.html)`(``g``)``,degree``=``30``,lower``=`[`c`](https://rdrr.io/r/base/c.html)`(``0``,``.1``,``.1``)``,upper``=`[`c`](https://rdrr.io/r/base/c.html)`(``.8``,``.9``,``.9``)``)`\
-`best`` ``<-`` `[`coda_optimize`](https://wep69.github.io/agriCoDA/reference/coda_optimize.md)`(``m``,``cand``,direction``=``"max"``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``best``$``composition``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``best``$``value``)`\
-`response``<-`[`predict`](https://rdrr.io/r/stats/predict.html)`(``m``,``cand``)``;``cost``<-`[`drop`](https://rdrr.io/r/base/drop.html)`(``cand`[`%*%`](https://rdrr.io/r/base/matmult.html)[`c`](https://rdrr.io/r/base/c.html)`(``600``,``300``,``150``)``)`\
-`front``<-`[`coda_pareto`](https://wep69.github.io/agriCoDA/reference/coda_pareto.md)`(`[`cbind`](https://rdrr.io/r/base/cbind.html)`(``Response``=``response``,Cost``=``cost``)``,`[`c`](https://rdrr.io/r/base/c.html)`(``"max"``,``"min"``)``)``;`[`print`](https://rdrr.io/r/base/print.html)`(``front``$``objectives``)`\
-[`plot`](https://rdrr.io/r/graphics/plot.default.html)`(``cost``,``response``,pch``=``16``,xlab``=``"Hypothetical cost"``,ylab``=``"Hypothetical response"``)``;`[`points`](https://rdrr.io/r/graphics/points.html)`(``cost``[``front``$``index``]``,``response``[``front``$``index``]``,pch``=``1``,cex``=``1.5``)`
+``` r
+
+library(agriCoDA)
+g <- coda_mixture_design(c("Compost","Soil","Sand"),degree=4)
+y <- drop(g%*%c(2,3,4))+8*g[,"Compost"]*g[,"Soil"]
+m <- coda_mixture_regression(g,y,degree=2);print(m$coefficients)
+stopifnot(max(abs(predict(m,g)-y))<1e-8)
+cand <- coda_mixture_design(colnames(g),degree=30,lower=c(0,.1,.1),upper=c(.8,.9,.9))
+best <- coda_optimize(m,cand,direction="max");print(best$composition);print(best$value)
+response<-predict(m,cand);cost<-drop(cand%*%c(600,300,150))
+front<-coda_pareto(cbind(Response=response,Cost=cost),c("max","min"));print(front$objectives)
+plot(cost,response,pch=16,xlab="Hypothetical cost",ylab="Hypothetical response");points(cost[front$index],response[front$index],pch=1,cex=1.5)
+```
 
 The lower and upper bounds are hypothetical. A real formulation may
 require minimum porosity, water retention, nutrient constraints, pH
@@ -1392,31 +1404,42 @@ Before releasing a result, document the following. These checks are not
 interchangeable: an excellent fit cannot repair an invalid experimental
 unit, and a good diagnostic cannot restore lost original magnitude.
 
-- [ ] Scientific definition of the whole, parts and units; original
-  totals preserved.
-- [ ] Unit of observation, randomization, sampling frame and dependence.
-- [ ] Mechanism for zeros, censoring and missing values; decisions and
-  exclusions recorded.
-- [ ] Geometry, closure constant, basis, weights and reference;
-  applicability of inverse.
-- [ ] Estimand, likelihood or loss, model structure, covariance and
-  identifiability.
-- [ ] Diagnostics, convergence and failure records; no undocumented
-  deletion.
-- [ ] Effect direction, magnitude, interval type and multiplicity family
-  where applicable.
-- [ ] Resampling unit, seeds, replicate counts and Monte Carlo accuracy.
-- [ ] Training-only preprocessing, tuning and independent evaluation
-  target.
-- [ ] Parameter versus future-observation uncertainty distinguished.
-- [ ] Scientific justification for equivalence, relevance and
-  optimization thresholds.
-- [ ] Provenance of data, figures and numerical outputs; simulated and
-  observed values identified.
-- [ ] Package/backend versions, code, session information and
-  reproducible report.
-- [ ] Explicit limitations on interpretation, transport, causality and
-  extrapolation.
+Scientific definition of the whole, parts and units; original totals
+preserved.
+
+Unit of observation, randomization, sampling frame and dependence.
+
+Mechanism for zeros, censoring and missing values; decisions and
+exclusions recorded.
+
+Geometry, closure constant, basis, weights and reference; applicability
+of inverse.
+
+Estimand, likelihood or loss, model structure, covariance and
+identifiability.
+
+Diagnostics, convergence and failure records; no undocumented deletion.
+
+Effect direction, magnitude, interval type and multiplicity family where
+applicable.
+
+Resampling unit, seeds, replicate counts and Monte Carlo accuracy.
+
+Training-only preprocessing, tuning and independent evaluation target.
+
+Parameter versus future-observation uncertainty distinguished.
+
+Scientific justification for equivalence, relevance and optimization
+thresholds.
+
+Provenance of data, figures and numerical outputs; simulated and
+observed values identified.
+
+Package/backend versions, code, session information and reproducible
+report.
+
+Explicit limitations on interpretation, transport, causality and
+extrapolation.
 
 The package’s native report provides a convenient portable container,
 but cannot write a scientifically defensible conclusion automatically.

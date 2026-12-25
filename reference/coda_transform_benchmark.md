@@ -58,7 +58,7 @@ local({
 })
 #>              id   method power       stress unscaled_error procrustes status
 #> 1           ilr      ilr    NA 0.000000e+00   0.000000e+00  1.0000000     ok
-#> 2           clr      clr    NA 2.375552e-16   1.338763e-16  1.0000000     ok
+#> 2           clr      clr    NA 2.342023e-16   1.348749e-16  1.0000000     ok
 #> 3 chipower:0.25 chipower  0.25 4.783667e-02   5.078039e-02  0.9976601     ok
 #> 4    alpha:0.25    alpha  0.25 5.049092e-02   5.269300e-02  0.9974623     ok
 #> 5  chipower:0.5 chipower  0.50 9.210459e-02   1.023865e-01  0.9910606     ok

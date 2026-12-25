@@ -102,7 +102,7 @@ local({
   f <- coda_kriging(xt, xy, range = 5, nugget = 0)
   print(max(abs(predict(f, xy)$center - coda_close(xt))))
 })
-#> [1] 8.326673e-16
+#> [1] 4.996004e-16
 
 # coda_kriging-03: Predict new observations with nugget and joint covariance
 local({

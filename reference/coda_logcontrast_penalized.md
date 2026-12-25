@@ -79,7 +79,7 @@ local({
                      package = "agriCoDA"), local = TRUE)
   f<-coda_logcontrast_penalized(x4,y,lambda=.1,alpha=1); print(sum(f$coefficients))
 })
-#> [1] 4.440892e-16
+#> [1] 0
 # }
 
 # \donttest{
