@@ -876,7 +876,7 @@ if (requireNamespace("MASS", quietly = TRUE)) coda_robust_pca(x, seed = 42)
 
 The bibliographic core is taken from the 1.0.0 release's recorded reference checks; technical documentation links are retained as sources for verification. The entire historical bibliography has not been newly audited for this documentation update.
 
-- R datasets documentation: Edgar Anderson's Iris Data. [https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html)
+- R datasets documentation for Edgar Anderson's Iris Data: `?datasets::iris` in a local R session.
 - scikit-learn documentation: load_iris. [https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html)
 - robCompositions package reference manual, including external GEMAS data. [https://CRAN.R-project.org/package=robCompositions](https://CRAN.R-project.org/package=robCompositions)
 - Aitchison, J. (1982). The Statistical Analysis of Compositional Data. *Journal of the Royal Statistical Society: Series B*, 44(2), 139–160. [https://doi.org/10.1111/j.2517-6161.1982.tb01195.x](https://doi.org/10.1111/j.2517-6161.1982.tb01195.x)

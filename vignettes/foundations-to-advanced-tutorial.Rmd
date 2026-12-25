@@ -618,7 +618,7 @@ The bibliographic core is taken from the 1.0.0 release's recorded reference chec
 - Tsagris, M., Preston, S., & Wood, A. T. (2011). A data-based power transformation for compositional data. Preprint. [https://arxiv.org/abs/1106.1451](https://arxiv.org/abs/1106.1451)
 - NIST/SEMATECH. Two-sample Hotelling T-squared test (technical reference). [https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/2samphot.htm](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/2samphot.htm)
 - NIST/SEMATECH. Simplex-lattice designs (technical reference). [https://www.itl.nist.gov/div898/handbook/pri/section5/pri542.htm](https://www.itl.nist.gov/div898/handbook/pri/section5/pri542.htm)
-- R datasets documentation: Edgar Anderson's Iris Data. [https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html)
+- R datasets documentation for Edgar Anderson's Iris Data: `?datasets::iris` in a local R session.
 - scikit-learn documentation: load_iris. [https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html)
 - robCompositions package reference manual, including external GEMAS data. [https://CRAN.R-project.org/package=robCompositions](https://CRAN.R-project.org/package=robCompositions)
 - zCompositions package documentation. [https://search.r-project.org/CRAN/refmans/zCompositions/html/00Index.html](https://search.r-project.org/CRAN/refmans/zCompositions/html/00Index.html)
