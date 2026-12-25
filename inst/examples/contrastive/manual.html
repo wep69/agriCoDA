@@ -1898,7 +1898,7 @@ equal Aitchison distances.</p>
 <div class="sourceCode" id="cb268"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb268-1"><a href="#cb268-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">coda_dist</span>(two))</span></code></pre></div>
 <h4 id="example-3-check-independence-of-row-totals">Example 3: Check
 independence of row totals</h4>
-<div class="sourceCode" id="cb269"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb269-1"><a href="#cb269-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">isTRUE</span>(<span class="fu">all.equal</span>(<span class="fu">coda_dist</span>(x), <span class="fu">coda_dist</span>(x<span class="sc">*</span><span class="dv">2</span>))))</span></code></pre></div>
+<div class="sourceCode" id="cb269"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb269-1"><a href="#cb269-1" aria-hidden="true" tabindex="-1"></a>stopifnot(isTRUE(all.equal(as.numeric(coda_dist(x)), as.numeric(coda_dist(x*2)))))</span></code></pre></div>
 <h3 id="coda_perturb"><code>coda_perturb()</code></h3>
 <p>Aitchison perturbation</p>
 <p>Aitchison perturbation.</p>

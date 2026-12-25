@@ -3000,7 +3000,7 @@ print(coda_dist(two))
 
 
 ```r
-stopifnot(isTRUE(all.equal(coda_dist(x), coda_dist(x*2))))
+stopifnot(isTRUE(all.equal(as.numeric(coda_dist(x)), as.numeric(coda_dist(x*2)))))
 ```
 
 

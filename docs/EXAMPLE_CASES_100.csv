@@ -127,7 +127,7 @@ coda_dispersion,multivariate-models,coda_dispersion-02,2,Use group centroids ins
 coda_dispersion,multivariate-models,coda_dispersion-03,3,Examine four-part profiles with unequal sample sizes,vegan,"if(requireNamespace(""vegan"",quietly=TRUE)) print(coda_dispersion(x4,rep(c(""a"",""b""),c(20,40)),permutations=49,seed=12,bias_adjust=TRUE)) else message(""Optional dependency unavailable: vegan"")",NOT_RUN
 coda_dist,geometry,coda_dist-01,1,Compare soil profiles in Aitchison geometry,,"print(coda_dist(x[1:4, ]))",NOT_RUN
 coda_dist,geometry,coda_dist-02,2,Compare paired allocation profiles with two parts,,print(coda_dist(two)),NOT_RUN
-coda_dist,geometry,coda_dist-03,3,Check independence of row totals,,"stopifnot(isTRUE(all.equal(coda_dist(x), coda_dist(x*2))))",NOT_RUN
+coda_dist,geometry,coda_dist-03,3,Check independence of row totals,,"stopifnot(isTRUE(all.equal(as.numeric(coda_dist(x)), as.numeric(coda_dist(x*2)))))",NOT_RUN
 coda_dynamic,temporal,coda_dynamic-01,1,Fit a first-order VAR,,"ts1 <- coda_ts(xt, 1:32); print(coda_dynamic(ts1,lag=1)$spectral_radius)",NOT_RUN
 coda_dynamic,temporal,coda_dynamic-02,2,Regularize a second-order VAR,,"ts1 <- coda_ts(xt, 1:32); print(coda_dynamic(ts1,lag=2,lambda=1)$spectral_radius)",NOT_RUN
 coda_dynamic,temporal,coda_dynamic-03,3,Use isotropic innovation covariance shrinkage,,"ts1 <- coda_ts(xt, 1:32); print(coda_dynamic(ts1,lag=1,lambda=.2,shrinkage=.2))",NOT_RUN
