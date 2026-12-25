@@ -50,7 +50,7 @@ local({
                      package = "agriCoDA"), local = TRUE)
   print(max(abs(coda_weighted_clr(x,c(A=1,B=1,C=1))-coda_clr(x))))
 })
-#> [1] 2.220446e-16
+#> [1] 1.110223e-16
 
 # coda_weighted_clr-03: Check weighted centering for four parts
 local({
@@ -58,5 +58,5 @@ local({
                      package = "agriCoDA"), local = TRUE)
   z<-coda_weighted_clr(x4,c(A=1,B=2,C=3,D=4)); print(range(z%*%attr(z,"weights")))
 })
-#> [1] -2.220446e-16  5.551115e-16
+#> [1] -2.430735e-16  3.012938e-16
 ```

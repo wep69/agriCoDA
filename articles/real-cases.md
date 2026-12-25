@@ -1176,8 +1176,9 @@ reference checks; technical documentation links are retained as sources
 for verification. The entire historical bibliography has not been newly
 audited for this documentation update.
 
-- R datasets documentation: Edgar Anderson’s Iris Data.
-  <https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/iris.html>
+- R datasets documentation for Edgar Anderson’s Iris Data:
+  [`?datasets::iris`](https://rdrr.io/r/datasets/iris.html) in a local R
+  session.
 - scikit-learn documentation: load_iris.
   <https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html>
 - robCompositions package reference manual, including external GEMAS
