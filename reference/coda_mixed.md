@@ -356,11 +356,11 @@ local({
 #> 
 #> $rhs
 #> ~trt
-#> <environment: 0x55cbda5affd8>
+#> <environment: 0x559bb9963f00>
 #> 
 #> $random
 #> ~1 | block
-#> <environment: 0x55cbda5affd8>
+#> <environment: 0x559bb9963f00>
 #> 
 #> $correlation
 #> NULL
@@ -655,11 +655,11 @@ local({
 #> 
 #> $rhs
 #> ~dose
-#> <environment: 0x55cbdd6d5318>
+#> <environment: 0x559bb3bd0740>
 #> 
 #> $random
 #> ~1 | block
-#> <environment: 0x55cbdd6d5318>
+#> <environment: 0x559bb3bd0740>
 #> 
 #> $correlation
 #> NULL
@@ -1024,15 +1024,15 @@ local({
 #> 
 #> $rhs
 #> ~trt * time
-#> <environment: 0x55cbde571630>
+#> <environment: 0x559bb7182b30>
 #> 
 #> $random
 #> ~1 | unit
-#> <environment: 0x55cbde571630>
+#> <environment: 0x559bb7182b30>
 #> 
 #> $correlation
 #> ~time | unit
-#> <environment: 0x55cbde571630>
+#> <environment: 0x559bb7182b30>
 #> 
 #> $kind
 #> [1] "coordinate_mixed"
