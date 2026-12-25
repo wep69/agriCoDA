@@ -8,25 +8,26 @@ Authors@R: c(
            comment = c(ORCID = "0000-0003-1085-0191")))
 Description: Provides a lightweight foundation for compositional data analysis,
     including validated data containers, closure, log-ratio transformations,
-    orthonormal bases, balances, 'Aitchison' geometry, exploratory summaries and
-    ternary visualization, explicit zero replacement, missing data reference
-    imputation, power transformations, weighted geometry, comparative
-    diagnostics, fitted compositional distributions, multivariate ordination,
-    clustering and stability, and optional engines for sparse and robust
-    principal component analysis, Gaussian mixtures, partial least squares,
-    discriminant analysis and permutation tests, log-contrast regression, joint
-    logistic-normal linear models, explicit experimental designs, compositional
-    contrasts and optional 'Dirichlet', multinomial and coordinate-wise mixed
-    models, plus explicit bootstrap, conjugate Bayesian and joint
-    random-intercept isometric log-ratio models, uncertainty propagation,
-    equivalence and sensitivity audits, plus constrained log-contrast
-    regularization, balance learning, fold-local supervised learning, grouped
-    nested validation and relative high-throughput workflows, plus separable
-    spatial prediction, vector autoregressive models, multi-block ordination,
-    complete compositions, size-shape analysis and mixture experiments, with a
-    method registry and portable reporting. Preserves original totals and makes
-    pre-processing decisions explicit. Intended for scientific workflows in
-    agriculture and environmental sciences.
+    unit-length orthogonal bases, balances, 'Aitchison' geometry, exploratory
+    summaries and ternary visualization, explicit zero replacement, missing
+    data reference imputation, power transformations, weighted geometry,
+    comparative diagnostics, fitted distributions on the simplex,
+    multivariate ordination, clustering and stability, and optional engines
+    for sparse and robust principal component analysis, normal mixture models,
+    partial least squares, discriminant analysis and permutation tests,
+    log-contrast regression, joint logistic-normal linear models, explicit
+    experimental designs, contrasts of compositions and optional 'Dirichlet',
+    'multinomial' and coordinate-wise mixed models, plus explicit bootstrap,
+    conjugate 'Bayesian' and joint random-intercept isometric log-ratio
+    models, uncertainty propagation, equivalence and sensitivity audits, plus
+    constrained log-contrast regularization, balance learning, fold-local
+    supervised learning, grouped nested validation and relative
+    high-throughput workflows, plus separable spatial prediction, vector
+    time-series models, multi-block ordination, complete compositions,
+    size-shape analysis and mixture experiments, with a method registry and
+    portable reporting. Preserves original totals and makes preparation
+    decisions explicit. Intended for scientific workflows in agriculture and
+    environmental sciences.
 License: GPL-3
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
