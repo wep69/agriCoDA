@@ -400,7 +400,7 @@ local({
 #> 
 #> $rhs
 #> ~trt
-#> <environment: 0x55edd8d5f4e8>
+#> <environment: 0x55a88d1b0778>
 #> 
 #> $random
 #> NULL
@@ -811,7 +811,7 @@ local({
 #> 
 #> $rhs
 #> ~block + trt
-#> <environment: 0x55edd9657698>
+#> <environment: 0x55a88db4b9b8>
 #> 
 #> $random
 #> NULL
@@ -1214,7 +1214,7 @@ local({
 #> 
 #> $rhs
 #> ~block + a * b
-#> <environment: 0x55edd9ea00d8>
+#> <environment: 0x55a88e3937f8>
 #> 
 #> $random
 #> NULL

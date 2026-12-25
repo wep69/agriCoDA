@@ -592,6 +592,14 @@ enabled during validation (63 chunks, 0 errors or warnings).
   `system.file("examples", "contrastive", "manual.html", package = "agriCoDA")`.
 - **Documentation site:** <https://wep69.github.io/agriCoDA/> (built
   with pkgdown from the same README and reference pages).
+- **Infographics and cheatsheet:** a dense English infographic series
+  (20 panels covering all 147 exported functions, with a single-PDF
+  atlas) is in
+  [`inst/infographics/image-en/`](https://github.com/wep69/agriCoDA/tree/main/inst/infographics/image-en)
+  ([atlas
+  PDF](https://github.com/wep69/agriCoDA/blob/main/inst/infographics/image-en/agriCoDA-infographics-en-1.0.0-atlas.pdf));
+  the function cheatsheet (147/147, 10 pages) is at
+  [`inst/cheatsheets/agriCoDA-cheatsheet.pdf`](https://github.com/wep69/agriCoDA/blob/main/inst/cheatsheets/agriCoDA-cheatsheet.pdf).
 - **Standalone example scripts:** `inst/examples/` contains the 12
   tutorial scripts and five workflow scripts (17 files), all executed
   during validation.
