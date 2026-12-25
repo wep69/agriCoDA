@@ -1,0 +1,20 @@
+pandoc: '3.14'
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  experiment: experiment.html
+  foundations-to-advanced-tutorial: foundations-to-advanced-tutorial.html
+  fundamentals: fundamentals.html
+  multiblock-mixtures: multiblock-mixtures.html
+  multivariate-analysis: multivariate-analysis.html
+  omics-interpretability: omics-interpretability.html
+  prediction: prediction.html
+  preprocessing-transformations: preprocessing-transformations.html
+  real-cases: real-cases.html
+  release-validation: release-validation.html
+  spatial-temporal: spatial-temporal.html
+  uncertainty: uncertainty.html
+last_built: 2026-12-25T01:33Z
+urls:
+  reference: https://wep69.github.io/agriCoDA/reference
+  article: https://wep69.github.io/agriCoDA/articles
